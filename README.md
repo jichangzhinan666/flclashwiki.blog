@@ -182,30 +182,30 @@ FlClash 客户端以 GPL-3.0 协议开源，上游 README 写明开源无广告�
 
 > **推广披露**：下表「官网直达」均为**推广返佣链接**，通过它们购买，本站可能获得佣金。表格顺序是**编辑收录顺序，不是速度或质量排名**。品牌资料由站长提供并核对（数据核对 2026-12-09，资料更新 2026-12-23），本站**没有做过测速或稳定性实测**。价格、优惠与条款以服务商结算页为准。
 
-共 20 家。「FlClash 兼容」一栏指资料中标明可以导入 Clash / FlClash；多数品牌的订阅链接需要联系客服获取或开通，具体见下一节。
+共 20 家。「可导入 FlClash」指资料中标明可以导入 Clash / FlClash；多数品牌的订阅链接需要联系客服获取或开通，具体见下一节。
 
-| # | 品牌 | 线路 / 协议 | 起步价格 · 流量 | FlClash 兼容 | 优惠码 | 退款 | 链接 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | **灵动云**<br>LingDongYun / LingDong Cloud | IEPL 专线<br>Shadowsocks | ¥20（月付）· 100 GB/月 | 可导入 | `ld888`<br>8 折 | 支持退款 | [官网直达](https://varnexa.lingdongaff.com/#/?code=LUCcoYub)<br>[详情](https://flclashwiki.blog/airports/lingdongyun/) |
-| 02 | **暮光加速**<br>Twilight | IPLC 专线<br>VLESS | ¥20（月付）· 120 GB/月 | 可导入 | `mm88`<br>8 折 | 支持退款 | [官网直达](https://varnexa.twilightaff.com/#/?code=J541nwG0)<br>[详情](https://flclashwiki.blog/airports/twilight/) |
-| 03 | **微风网络**<br>Breezenet | IPLC 专线<br>VLESS | ¥25（月付）· 200 GB/月 | 可导入 | `weifeng90`<br>9 折 | 不支持退款 | [官网直达](https://edp01.breezenetaff.com/#/?code=ERPDWCI0)<br>[详情](https://flclashwiki.blog/airports/breezenet/) |
-| 04 | **飞猫云**<br>FlyCat Cloud | IPLC 专线<br>VLESS / Shadowsocks | ¥25（月付）· 150 GB/月 | 可导入 | `flycat888`<br>8 折 | 需联系客服 | [官网直达](https://flycat1.flycatvipaff.cc/#/?code=Sy0560Tc)<br>[详情](https://flclashwiki.blog/airports/flycat/) |
-| 05 | **大佬云**<br>DalaoYun | IEPL 专线<br>VLESS | ¥19.99（月付）· 120 GB/月 | 可导入 | `dly888`<br>7 折 | 需联系客服 | [官网直达](https://a01vipaff.dalaoyunaff.com/#/?code=VNBNRLZL)<br>[详情](https://flclashwiki.blog/airports/dalaoyun/) |
-| 06 | **飞V**<br>FlyV | IEPL 专线<br>Shadowsocks | ¥25（月付）· 150 GB/月 | 可导入 | `fly20`<br>8 折（例如入门方案月付折后约 ¥20） | 需联系客服 | [官网直达](https://varnexa.flyvaff.com/#/?code=RQu8TVtE)<br>[详情](https://flclashwiki.blog/airports/flyv/) |
-| 07 | **浪网**<br>WaveNet | IEPL 专线<br>VLESS | ¥30（月付）· 150 GB/月 | 可导入 | `lw888`<br>8 折 | 需联系客服 | [官网直达](https://varnexa.wavenetaff.com/#/?code=auP9Tve0)<br>[详情](https://flclashwiki.blog/airports/wavenet/) |
-| 08 | **隐形人**<br>Invisible Network | IEPL 专线<br>VLESS | ¥24（月付）· 144 GB/月 | 可导入 | `yxr888`<br>8 折 | 支持退款 | [官网直达](https://varnexa.invisibleaff.com/#/?code=EK3xs9ZO)<br>[详情](https://flclashwiki.blog/airports/invisible/) |
-| 09 | **梯子云**<br>LadderCloud | IEPL 专线<br>VLESS | ¥25（月付）· 125 GB/月 | 可导入 | `tzy888`<br>8 折 | 未公开 | [官网直达](https://tiziy01.ladderaff.com/#/?code=LGBPYVFE)<br>[详情](https://flclashwiki.blog/airports/laddercloud/) |
-| 10 | **无忧连接**<br>WuyouLink | IEPL 专线<br>VLESS / Trojan | ¥25（月付）· 160 GB/月 | 可导入 | `wuyou666`<br>8 折 | 需联系客服 | [官网直达](https://wep01.worryfreeaff.com/#/?code=FCliUHlf)<br>[详情](https://flclashwiki.blog/airports/wuyoulink/) |
-| 11 | **Firefly** | IPLC 专线<br>VLESS | ¥25（月付）· 150 GB/月 | 可导入 | `firefly`<br>8 折 | 需联系客服 | [官网直达](https://vip02.fireflyaff.com/#/?code=xoDD1QBg)<br>[详情](https://flclashwiki.blog/airports/firefly/) |
-| 12 | **全球云**<br>QuanQiu Cloud | IPLC 专线<br>VLESS / Shadowsocks | ¥20（月付）· 120 GB/月 | 可导入 | `qq88`<br>8 折 | 未公开 | [官网直达](https://n3oplhjnm.quanqiugttt1.club/#/?code=dNDKX0yU)<br>[详情](https://flclashwiki.blog/airports/quanqiucloud/) |
-| 13 | **唯兔云**<br>OnlyRabbit | IEPL 专线<br>VLESS / Shadowsocks | ¥14.9（月付）· 100 GB/月 | 可导入 | `rabbit`<br>9 折 | 需联系客服 | [官网直达](https://fast.v2yunvipaff.com/#/?code=j6Rl9xQZ)<br>[详情](https://flclashwiki.blog/airports/onlyrabbit/) |
-| 14 | **灵猫网络**<br>CivetNet | IPLC 专线<br>VLESS / Shadowsocks | ¥25（月付）· 150 GB/月 | 可导入 | `lingmao`<br>8 折 | 需联系客服 | [官网直达](https://vip02.civetaff.com/#/?code=V5tYYZpW)<br>[详情](https://flclashwiki.blog/airports/civetnet/) |
-| 15 | **跨界云**<br>KuaJie | IPLC 专线<br>VLESS / Shadowsocks | ¥20（月付）· 120 GB/月 | 可导入 | `kuajie`<br>8 折 | 需联系客服 | [官网直达](https://vip02.kuajieaff.com/#/?code=RRYaGiux)<br>[详情](https://flclashwiki.blog/airports/kuajie/) |
-| 16 | **闪跃**<br>FlashLeap | IPLC 专线<br>VLESS | ¥24（月付）· 150 GB/月 | 可导入 | `shanyue`<br>8 折 | 需联系客服 | [官网直达](https://vip02.flashleapaff.com/#/?code=lD8lLXqy)<br>[详情](https://flclashwiki.blog/airports/flashleap/) |
-| 17 | **Sogo云**<br>SOGO Cloud | IEPL 专线<br>VLESS / Shadowsocks | ¥25（月付）· 150 GB/月 | 可导入 | `SOGO10000`<br>8 折 | 不支持退款 | [官网直达](https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM)<br>[详情](https://flclashwiki.blog/airports/sogocloud/) |
-| 18 | **星岛梦**<br>StarDream | IEPL 专线<br>Shadowsocks | ¥25（月付）· 150 GB/月 | 可导入 | `nmw888`<br>9 折 | 需联系客服 | [官网直达](https://vip05.xdmaffvip.com/#/?code=hwCvKvoe)<br>[详情](https://flclashwiki.blog/airports/stardream/) |
-| 19 | **光速云**<br>LightSpeed | IEPL 专线<br>VLESS / Shadowsocks | ¥25（月付）· 168 GB/月 | 可导入 | `AMM`<br>8 折 | 需联系客服 | [官网直达](https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A)<br>[详情](https://flclashwiki.blog/airports/lightspeed/) |
-| 20 | **神行加速**<br>ShenXing（ShenXingYun） | IPLC 专线<br>VLESS | ¥19.88（月付）· 100 GB/月 | 可导入 | `sx0077`<br>7 折 | 未公开 | [官网直达](https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs)<br>[详情](https://flclashwiki.blog/airports/shenxing/) |
+| # | 品牌 | 线路 · 协议 · 兼容 | 起步价格 · 流量 | 优惠码 · 退款 | 链接（含推广） |
+| --- | --- | --- | --- | --- | --- |
+| 01 | **灵动云**<br>LingDongYun / LingDong Cloud | IEPL 专线<br>Shadowsocks<br>可导入 FlClash | ¥20（月付）· 100 GB/月 | `ld888` 8 折<br>退款：支持退款 | [官网直达](https://varnexa.lingdongaff.com/#/?code=LUCcoYub)<br>[套餐详情](https://flclashwiki.blog/airports/lingdongyun/) |
+| 02 | **暮光加速**<br>Twilight | IPLC 专线<br>VLESS<br>可导入 FlClash | ¥20（月付）· 120 GB/月 | `mm88` 8 折<br>退款：支持退款 | [官网直达](https://varnexa.twilightaff.com/#/?code=J541nwG0)<br>[套餐详情](https://flclashwiki.blog/airports/twilight/) |
+| 03 | **微风网络**<br>Breezenet | IPLC 专线<br>VLESS<br>可导入 FlClash | ¥25（月付）· 200 GB/月 | `weifeng90` 9 折<br>退款：不支持退款 | [官网直达](https://edp01.breezenetaff.com/#/?code=ERPDWCI0)<br>[套餐详情](https://flclashwiki.blog/airports/breezenet/) |
+| 04 | **飞猫云**<br>FlyCat Cloud | IPLC 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥25（月付）· 150 GB/月 | `flycat888` 8 折<br>退款：需联系客服 | [官网直达](https://flycat1.flycatvipaff.cc/#/?code=Sy0560Tc)<br>[套餐详情](https://flclashwiki.blog/airports/flycat/) |
+| 05 | **大佬云**<br>DalaoYun | IEPL 专线<br>VLESS<br>可导入 FlClash | ¥19.99（月付）· 120 GB/月 | `dly888` 7 折<br>退款：需联系客服 | [官网直达](https://a01vipaff.dalaoyunaff.com/#/?code=VNBNRLZL)<br>[套餐详情](https://flclashwiki.blog/airports/dalaoyun/) |
+| 06 | **飞V**<br>FlyV | IEPL 专线<br>Shadowsocks<br>可导入 FlClash | ¥25（月付）· 150 GB/月 | `fly20` 8 折（例如入门方案月付折后约 ¥20）<br>退款：需联系客服 | [官网直达](https://varnexa.flyvaff.com/#/?code=RQu8TVtE)<br>[套餐详情](https://flclashwiki.blog/airports/flyv/) |
+| 07 | **浪网**<br>WaveNet | IEPL 专线<br>VLESS<br>可导入 FlClash | ¥30（月付）· 150 GB/月 | `lw888` 8 折<br>退款：需联系客服 | [官网直达](https://varnexa.wavenetaff.com/#/?code=auP9Tve0)<br>[套餐详情](https://flclashwiki.blog/airports/wavenet/) |
+| 08 | **隐形人**<br>Invisible Network | IEPL 专线<br>VLESS<br>可导入 FlClash | ¥24（月付）· 144 GB/月 | `yxr888` 8 折<br>退款：支持退款 | [官网直达](https://varnexa.invisibleaff.com/#/?code=EK3xs9ZO)<br>[套餐详情](https://flclashwiki.blog/airports/invisible/) |
+| 09 | **梯子云**<br>LadderCloud | IEPL 专线<br>VLESS<br>可导入 FlClash | ¥25（月付）· 125 GB/月 | `tzy888` 8 折<br>退款：未公开 | [官网直达](https://tiziy01.ladderaff.com/#/?code=LGBPYVFE)<br>[套餐详情](https://flclashwiki.blog/airports/laddercloud/) |
+| 10 | **无忧连接**<br>WuyouLink | IEPL 专线<br>VLESS / Trojan<br>可导入 FlClash | ¥25（月付）· 160 GB/月 | `wuyou666` 8 折<br>退款：需联系客服 | [官网直达](https://wep01.worryfreeaff.com/#/?code=FCliUHlf)<br>[套餐详情](https://flclashwiki.blog/airports/wuyoulink/) |
+| 11 | **Firefly** | IPLC 专线<br>VLESS<br>可导入 FlClash | ¥25（月付）· 150 GB/月 | `firefly` 8 折<br>退款：需联系客服 | [官网直达](https://vip02.fireflyaff.com/#/?code=xoDD1QBg)<br>[套餐详情](https://flclashwiki.blog/airports/firefly/) |
+| 12 | **全球云**<br>QuanQiu Cloud | IPLC 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥20（月付）· 120 GB/月 | `qq88` 8 折<br>退款：未公开 | [官网直达](https://n3oplhjnm.quanqiugttt1.club/#/?code=dNDKX0yU)<br>[套餐详情](https://flclashwiki.blog/airports/quanqiucloud/) |
+| 13 | **唯兔云**<br>OnlyRabbit | IEPL 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥14.9（月付）· 100 GB/月 | `rabbit` 9 折<br>退款：需联系客服 | [官网直达](https://fast.v2yunvipaff.com/#/?code=j6Rl9xQZ)<br>[套餐详情](https://flclashwiki.blog/airports/onlyrabbit/) |
+| 14 | **灵猫网络**<br>CivetNet | IPLC 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥25（月付）· 150 GB/月 | `lingmao` 8 折<br>退款：需联系客服 | [官网直达](https://vip02.civetaff.com/#/?code=V5tYYZpW)<br>[套餐详情](https://flclashwiki.blog/airports/civetnet/) |
+| 15 | **跨界云**<br>KuaJie | IPLC 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥20（月付）· 120 GB/月 | `kuajie` 8 折<br>退款：需联系客服 | [官网直达](https://vip02.kuajieaff.com/#/?code=RRYaGiux)<br>[套餐详情](https://flclashwiki.blog/airports/kuajie/) |
+| 16 | **闪跃**<br>FlashLeap | IPLC 专线<br>VLESS<br>可导入 FlClash | ¥24（月付）· 150 GB/月 | `shanyue` 8 折<br>退款：需联系客服 | [官网直达](https://vip02.flashleapaff.com/#/?code=lD8lLXqy)<br>[套餐详情](https://flclashwiki.blog/airports/flashleap/) |
+| 17 | **Sogo云**<br>SOGO Cloud | IEPL 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥25（月付）· 150 GB/月 | `SOGO10000` 8 折<br>退款：不支持退款 | [官网直达](https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM)<br>[套餐详情](https://flclashwiki.blog/airports/sogocloud/) |
+| 18 | **星岛梦**<br>StarDream | IEPL 专线<br>Shadowsocks<br>可导入 FlClash | ¥25（月付）· 150 GB/月 | `nmw888` 9 折<br>退款：需联系客服 | [官网直达](https://vip05.xdmaffvip.com/#/?code=hwCvKvoe)<br>[套餐详情](https://flclashwiki.blog/airports/stardream/) |
+| 19 | **光速云**<br>LightSpeed | IEPL 专线<br>VLESS / Shadowsocks<br>可导入 FlClash | ¥25（月付）· 168 GB/月 | `AMM` 8 折<br>退款：需联系客服 | [官网直达](https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A)<br>[套餐详情](https://flclashwiki.blog/airports/lightspeed/) |
+| 20 | **神行加速**<br>ShenXing（ShenXingYun） | IPLC 专线<br>VLESS<br>可导入 FlClash | ¥19.88（月付）· 100 GB/月 | `sx0077` 7 折<br>退款：未公开 | [官网直达](https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs)<br>[套餐详情](https://flclashwiki.blog/airports/shenxing/) |
 
 怎么挑：[适用于 FlClash 的机场订阅如何选择](https://flclashwiki.blog/guides/airport-selection/)　·　[按系统、预算与协议筛选](https://flclashwiki.blog/compatibility/)　·　[套餐横向对比](https://flclashwiki.blog/compare/)
 

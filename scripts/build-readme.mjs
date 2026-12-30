@@ -60,13 +60,15 @@ const brandRows = sortedBrands
   .map((b) => {
     const rank = String(b.rank || b.editorialOrder).padStart(2, '0');
     const name = b.englishName && b.englishName !== b.name ? `**${cell(b.name)}**<br>${cell(b.englishName)}` : `**${cell(b.name)}**`;
-    const line = [b.lineTypes?.[0], (b.protocols || []).slice(0, 2).join(' / ')].filter(Boolean).join('<br>');
-    const compat = b.clashSupported ? '可导入' : '待核实';
-    const promo = b.promoCode ? `\`${cell(b.promoCode)}\`<br>${cell(b.promoDiscount || '')}` : '无';
-    const refund = cell(b.refundCategory || '未公开');
+    const compat = b.clashSupported ? '可导入 FlClash' : 'FlClash 兼容待核实';
+    const line = [b.lineTypes?.[0], (b.protocols || []).slice(0, 2).join(' / '), compat].filter(Boolean).join('<br>');
+    const refund = `退款：${cell(b.refundCategory || '未公开')}`;
+    const promo = b.promoCode
+      ? `\`${cell(b.promoCode)}\` ${cell(b.promoDiscount || '')}<br>${refund}`
+      : `无优惠码<br>${refund}`;
     const link = b.affiliateUrl ? `[官网直达](${b.affiliateUrl})` : '—';
-    const detail = `[详情](${SITE}/airports/${b.slug}/)`;
-    return `| ${rank} | ${name} | ${cell(line)} | ${cell(priceCell(b))} | ${compat} | ${promo} | ${refund} | ${link}<br>${detail} |`;
+    const detail = `[套餐详情](${SITE}/airports/${b.slug}/)`;
+    return `| ${rank} | ${name} | ${cell(line)} | ${cell(priceCell(b))} | ${promo} | ${link}<br>${detail} |`;
   })
   .join('\n');
 
@@ -228,10 +230,10 @@ ${faqBlock}
 
 > **推广披露**：下表「官网直达」均为**推广返佣链接**，通过它们购买，本站可能获得佣金。表格顺序是**编辑收录顺序，不是速度或质量排名**。品牌资料由站长提供并核对（数据核对 ${sourceVerifiedAt}，资料更新 ${sourceUpdatedAt}），本站**没有做过测速或稳定性实测**。价格、优惠与条款以服务商结算页为准。
 
-共 ${sortedBrands.length} 家。「FlClash 兼容」一栏指资料中标明可以导入 Clash / FlClash；多数品牌的订阅链接需要联系客服获取或开通，具体见下一节。
+共 ${sortedBrands.length} 家。「可导入 FlClash」指资料中标明可以导入 Clash / FlClash；多数品牌的订阅链接需要联系客服获取或开通，具体见下一节。
 
-| # | 品牌 | 线路 / 协议 | 起步价格 · 流量 | FlClash 兼容 | 优惠码 | 退款 | 链接 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| # | 品牌 | 线路 · 协议 · 兼容 | 起步价格 · 流量 | 优惠码 · 退款 | 链接（含推广） |
+| --- | --- | --- | --- | --- | --- |
 ${brandRows}
 
 怎么挑：[适用于 FlClash 的机场订阅如何选择](${SITE}/guides/airport-selection/)　·　[按系统、预算与协议筛选](${SITE}/compatibility/)　·　[套餐横向对比](${SITE}/compare/)

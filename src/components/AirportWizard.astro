@@ -1,0 +1,229 @@
+---
+import type { Brand } from '../lib/types';
+
+interface Props {
+  brands: Brand[];
+}
+const { brands } = Astro.props;
+const serialized = JSON.stringify(
+  brands.map((b) => {
+    const periodic = b.plans.filter((p) => p.category === 'periodic' || !p.category);
+    const lowest = [...periodic].sort(
+      (a, c) => a.cyclePriceCny / Math.max(1, a.cycleMonths) - c.cyclePriceCny / Math.max(1, c.cycleMonths)
+    )[0];
+    return {
+      slug: b.slug,
+      rank: b.rank || b.editorialOrder,
+      name: b.name,
+      affiliateUrl: b.affiliateUrl || '',
+      protocols: b.protocols,
+      lineTypes: b.lineTypes,
+      nodeCount: b.nodeCount || '',
+      promoCode: b.promoCode || '',
+      promoDiscount: b.promoDiscount || '',
+      refundCategory: b.refundCategory || '需联系客服',
+      verificationStatus: b.verificationStatus,
+      minMonthly: lowest ? lowest.cyclePriceCny / Math.max(1, lowest.cycleMonths) : 0,
+      minTrafficText: lowest ? `${lowest.trafficAmount} ${lowest.trafficUnit}` : '待核实',
+      platforms: b.supportedOs || '',
+      plans: b.plans.map((p) => ({
+        cyclePriceCny: p.cyclePriceCny,
+        cycleMonths: p.cycleMonths,
+        trafficAmount: p.trafficAmount,
+        trafficUnit: p.trafficUnit,
+      })),
+    };
+  })
+);
+---
+<div class="wizard-card card" data-airport-wizard>
+  <div class="wizard-head">
+    <div>
+      <span class="badge badge-sakura">星语选购向导 · 纯规则筛选</span>
+      <h3 style="margin:8px 0 4px;">按系统、预算、流量与协议筛选匹配项</h3>
+      <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">
+        基于已核实的 {brands.length} 家品牌字段进行确定性筛选，明确展示匹配原因与优惠码，不使用 AI 编造适配结论。
+      </p>
+    </div>
+  </div>
+
+  <form class="wizard-form" data-wizard-form>
+    <div>
+      <label class="form-label" for="wz-platform">常用系统</label>
+      <select id="wz-platform" name="platform" class="form-control">
+        <option value="all">不限平台</option>
+        <option value="Windows">Windows</option>
+        <option value="macOS">macOS</option>
+        <option value="Android">Android</option>
+        <option value="iOS">iOS</option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="wz-budget">起步月付上限（元/月）</label>
+      <input id="wz-budget" name="budget" type="number" min="0" step="5" placeholder="例如：25（留空不限）" class="form-control" />
+    </div>
+    <div>
+      <label class="form-label" for="wz-traffic">最低月流量（GB）</label>
+      <input id="wz-traffic" name="traffic" type="number" min="0" step="50" placeholder="例如：150（留空不限）" class="form-control" />
+    </div>
+    <div>
+      <label class="form-label" for="wz-protocol">偏好协议</label>
+      <select id="wz-protocol" name="protocol" class="form-control">
+        <option value="all">不限协议</option>
+        <option value="VLESS">VLESS</option>
+        <option value="Shadowsocks">Shadowsocks</option>
+        <option value="Trojan">Trojan</option>
+        <option value="Hysteria2">Hysteria2</option>
+      </select>
+    </div>
+    <div class="wizard-submit-col">
+      <button type="submit" class="btn btn-primary" style="width:100%;">筛选匹配结果</button>
+    </div>
+  </form>
+
+  <div class="wizard-results" data-wizard-results aria-live="polite"></div>
+  <script type="application/json" data-wizard-data set:html={serialized} />
+</div>
+
+<style>
+  .wizard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .wizard-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 160px;
+    gap: 12px;
+    align-items: end;
+  }
+  .wizard-results {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-soft);
+    border: 1px solid var(--border-soft);
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+  :global(.wz-grid) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  :global(.wz-item) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  :global(.wz-item-head) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  :global(.wz-item-meta) {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 1024px) {
+    .wizard-form {
+      grid-template-columns: 1fr 1fr;
+    }
+    .wizard-submit-col {
+      grid-column: 1 / -1;
+    }
+    :global(.wz-grid) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .wizard-form,
+    :global(.wz-grid) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-airport-wizard]').forEach(function (root) {
+      var form = root.querySelector('[data-wizard-form]');
+      var out = root.querySelector('[data-wizard-results]');
+      var dataEl = root.querySelector('[data-wizard-data]');
+      if (!form || !out || !dataEl) return;
+
+      var brands = [];
+      try { brands = JSON.parse(dataEl.textContent || '[]'); } catch (e) {}
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function runFilter() {
+        var fd = new FormData(form);
+        var platform = String(fd.get('platform') || 'all');
+        var budget = Number(fd.get('budget') || 0);
+        var traffic = Number(fd.get('traffic') || 0);
+        var protocol = String(fd.get('protocol') || 'all');
+
+        var matched = brands.filter(function (b) {
+          if (platform !== 'all' && (b.platforms || '').toLowerCase().indexOf(platform.toLowerCase()) === -1) {
+            // Note: keep only if explicitly matched
+            return false;
+          }
+          if (protocol !== 'all' && !(b.protocols || []).some(function (p) { return p.toLowerCase() === protocol.toLowerCase(); })) {
+            return false;
+          }
+          if (budget > 0 && b.minMonthly > budget) {
+            return false;
+          }
+          if (traffic > 0) {
+            var ok = (b.plans || []).some(function (p) {
+              var mul = p.trafficUnit === 'TB' ? 1000 : p.trafficUnit === 'TiB' ? 1099.5 : p.trafficUnit === 'GiB' ? 1.074 : 1;
+              return p.trafficAmount * mul >= traffic;
+            });
+            if (!ok) return false;
+          }
+          return true;
+        });
+
+        var condText = '条件：平台 ' + esc(platform === 'all' ? '不限' : platform) +
+          ' · 预算 ' + esc(budget > 0 ? '≤ ¥' + budget + '/月' : '不限') +
+          ' · 流量 ' + esc(traffic > 0 ? '≥ ' + traffic + ' GB' : '不限') +
+          ' · 协议 ' + esc(protocol === 'all' ? '不限' : protocol);
+
+        if (matched.length === 0) {
+          out.innerHTML = '<strong>没有完全符合条件的品牌（0 条）。</strong> ' + condText + '，请放宽预算、流量或协议限制重试。';
+          return;
+        }
+
+        var show = matched.slice(0, 9);
+        out.innerHTML = '<strong>找到 ' + matched.length + ' 家匹配品牌</strong> <span style="font-size:0.84rem;color:var(--text-muted);">（' + condText + '）</span>' +
+          '<div class="wz-grid">' +
+          show.map(function (b) {
+            return '<div class="wz-item">' +
+              '<div class="wz-item-head">' +
+              '<a href="/airports/' + esc(b.slug) + '/"><strong>#' + String(b.rank).padStart(2, '0') + ' ' + esc(b.name) + '</strong></a>' +
+              '<span style="font-size:0.8rem;font-weight:700;color:var(--sn-purple);">¥' + b.minMonthly.toFixed(b.minMonthly % 1 ? 2 : 0) + ' 起</span>' +
+              '</div>' +
+              '<div class="wz-item-meta">' + esc(b.protocols.join('/')) + ' · ' + esc(b.minTrafficText) + ' · ' + esc(b.refundCategory) + '</div>' +
+              '<div class="wz-item-meta">' + (b.promoCode ? '优惠码 <code>' + esc(b.promoCode) + '</code>（' + esc(b.promoDiscount) + '）' : '以结算页为准') + '</div>' +
+              '</div>';
+          }).join('') +
+          '</div>' +
+          (matched.length > show.length ? '<p style="margin:10px 0 0;font-size:0.84rem;">还有 ' + (matched.length - show.length) + ' 家匹配项，请前往 <a href="/airports/">全部机场目录</a> 查看。</p>' : '');
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        runFilter();
+      });
+      runFilter();
+    });
+  })();
+</script>

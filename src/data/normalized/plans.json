@@ -1,0 +1,4314 @@
+[
+  {
+    "id": "lingdongyun-periodic-1",
+    "brandSlug": "lingdongyun",
+    "name": "拂风",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 20,
+    "firstPaymentTotalCny": 20,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 20
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 57
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 108
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 204
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 384
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 540
+      }
+    ],
+    "trafficAmount": 100,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "100 GB/月，月付 ¥20｜季付 ¥57｜半年付 ¥108｜年付 ¥204｜两年付 ¥384｜三年付 ¥540",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-periodic-2",
+    "brandSlug": "lingdongyun",
+    "name": "驭浪",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 50,
+    "firstPaymentTotalCny": 50,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 50
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 142.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 270
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 510
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 960
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 1350
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥50｜季付 ¥142.5｜半年付 ¥270｜年付 ¥510｜两年付 ¥960｜三年付 ¥1350",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-periodic-3",
+    "brandSlug": "lingdongyun",
+    "name": "破晓",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 100,
+    "firstPaymentTotalCny": 100,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 100
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 285
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 540
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1020
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 1920
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 2700
+      }
+    ],
+    "trafficAmount": 700,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "700 GB/月，月付 ¥100｜季付 ¥285｜半年付 ¥540｜年付 ¥1020｜两年付 ¥1920｜三年付 ¥2700",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-periodic-4",
+    "brandSlug": "lingdongyun",
+    "name": "凌霄",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 180,
+    "firstPaymentTotalCny": 180,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 180
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 513
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 972
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1836
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 3456
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 4860
+      }
+    ],
+    "trafficAmount": 1500,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "1500 GB/月，月付 ¥180｜季付 ¥513｜半年付 ¥972｜年付 ¥1836｜两年付 ¥3456｜三年付 ¥4860",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-annualMini-5",
+    "brandSlug": "lingdongyun",
+    "name": "穿云（IPLC 专线）",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 99,
+    "firstPaymentTotalCny": 99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 99
+      }
+    ],
+    "trafficAmount": 70,
+    "trafficUnit": "GB",
+    "validityNote": "每 30 天刷新流量",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "70 GB/月，¥99/年（每 30 天刷新）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-oneTime-6",
+    "brandSlug": "lingdongyun",
+    "name": "闲云",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 199,
+    "firstPaymentTotalCny": 199,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 199
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "150 GB，¥199",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-oneTime-7",
+    "brandSlug": "lingdongyun",
+    "name": "惊云",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 499,
+    "firstPaymentTotalCny": 499,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 499
+      }
+    ],
+    "trafficAmount": 400,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "400 GB，¥499",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-oneTime-8",
+    "brandSlug": "lingdongyun",
+    "name": "飞云",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 899,
+    "firstPaymentTotalCny": 899,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 899
+      }
+    ],
+    "trafficAmount": 800,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "800 GB，¥899",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lingdongyun-custom-9",
+    "brandSlug": "lingdongyun",
+    "name": "至尊私人定制",
+    "category": "custom",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 680,
+    "firstPaymentTotalCny": 680,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 680
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "独享定制周期套餐（交付与细节以客服确认为准）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点统一 1x 倍率",
+    "rawLine": "500 GB/月，¥680/月（独立带宽、专属公网 IP，约 2–3 个工作日交付）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-periodic-1",
+    "brandSlug": "twilight",
+    "name": "基础版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 20,
+    "firstPaymentTotalCny": 20,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 20
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 57
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 108
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 204
+      }
+    ],
+    "trafficAmount": 120,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "120 GB/月，月付 ¥20｜季付 ¥57｜半年付 ¥108｜年付 ¥204",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-periodic-2",
+    "brandSlug": "twilight",
+    "name": "标准版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 40,
+    "firstPaymentTotalCny": 40,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 40
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 114
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 216
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 408
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥40｜季付 ¥114｜半年付 ¥216｜年付 ¥408",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-periodic-3",
+    "brandSlug": "twilight",
+    "name": "旗舰版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 100,
+    "firstPaymentTotalCny": 100,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 100
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 285
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 540
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1020
+      }
+    ],
+    "trafficAmount": 700,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "700 GB/月，月付 ¥100｜季付 ¥285｜半年付 ¥540｜年付 ¥1020",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-periodic-4",
+    "brandSlug": "twilight",
+    "name": "至尊版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 180,
+    "firstPaymentTotalCny": 180,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 180
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 513
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 972
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1836
+      }
+    ],
+    "trafficAmount": 1500,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1500 GB/月，月付 ¥180｜季付 ¥513｜半年付 ¥972｜年付 ¥1836",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-oneTime-5",
+    "brandSlug": "twilight",
+    "name": "轻量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 219,
+    "firstPaymentTotalCny": 219,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 219
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB，¥219",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-oneTime-6",
+    "brandSlug": "twilight",
+    "name": "标准包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 529,
+    "firstPaymentTotalCny": 529,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 529
+      }
+    ],
+    "trafficAmount": 400,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "400 GB，¥529",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "twilight-oneTime-7",
+    "brandSlug": "twilight",
+    "name": "大容量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 959,
+    "firstPaymentTotalCny": 959,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 959
+      }
+    ],
+    "trafficAmount": 800,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "800 GB，¥959",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-periodic-1",
+    "brandSlug": "breezenet",
+    "name": "乘风（Riding）",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 67
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 127
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 240
+      }
+    ],
+    "trafficAmount": 200,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "200 GB/月，月付 ¥25｜季付 ¥67｜半年付 ¥127｜年付 ¥240",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-periodic-2",
+    "brandSlug": "breezenet",
+    "name": "破风（Breaking）",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 55,
+    "firstPaymentTotalCny": 55,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 55
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 148
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 280
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 528
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "500 GB/月，月付 ¥55｜季付 ¥148｜半年付 ¥280｜年付 ¥528",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-periodic-3",
+    "brandSlug": "breezenet",
+    "name": "御风（Mastery）",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 125,
+    "firstPaymentTotalCny": 125,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 125
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 337
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 637
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 998
+      }
+    ],
+    "trafficAmount": 1200,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "1200 GB/月，月付 ¥125｜季付 ¥337｜半年付 ¥637｜年付 ¥998",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-annualMini-4",
+    "brandSlug": "breezenet",
+    "name": "清风（Breeze）",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 99,
+    "firstPaymentTotalCny": 99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 99
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "60 GB/月，¥99/年（从购买日起每月自动重置）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-oneTime-5",
+    "brandSlug": "breezenet",
+    "name": "微风·不限时",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 100,
+    "firstPaymentTotalCny": 100,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 100
+      }
+    ],
+    "trafficAmount": 100,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "100 GB，¥100",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-oneTime-6",
+    "brandSlug": "breezenet",
+    "name": "信风·不限时",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 200,
+    "firstPaymentTotalCny": 200,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 200
+      }
+    ],
+    "trafficAmount": 270,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "270 GB，¥200",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "breezenet-oneTime-7",
+    "brandSlug": "breezenet",
+    "name": "长风·不限时",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 370,
+    "firstPaymentTotalCny": 370,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 370
+      }
+    ],
+    "trafficAmount": 570,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数，所有设备共用同一份流量",
+    "rateMultiplier": "1x 倍率",
+    "rawLine": "570 GB，¥370",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flycat-periodic-1",
+    "brandSlug": "flycat",
+    "name": "星耀版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 67
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 127
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 240
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率，高峰不降速",
+    "rawLine": "150 GB/月，月付 ¥25｜季付 ¥67｜半年付 ¥127｜年付 ¥240",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flycat-periodic-2",
+    "brandSlug": "flycat",
+    "name": "星环版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 45,
+    "firstPaymentTotalCny": 45,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 45
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 121
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 229
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 432
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率，高峰不降速",
+    "rawLine": "300 GB/月，月付 ¥45｜季付 ¥121｜半年付 ¥229｜年付 ¥432",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flycat-periodic-3",
+    "brandSlug": "flycat",
+    "name": "银河版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 85,
+    "firstPaymentTotalCny": 85,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 85
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 229
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 433
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 816
+      }
+    ],
+    "trafficAmount": 600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率，高峰不降速",
+    "rawLine": "600 GB/月，月付 ¥85｜季付 ¥229｜半年付 ¥433｜年付 ¥816",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flycat-periodic-4",
+    "brandSlug": "flycat",
+    "name": "宇宙版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 150,
+    "firstPaymentTotalCny": 150,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 150
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 400
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 750
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1360
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率，高峰不降速",
+    "rawLine": "1000 GB/月，月付 ¥150｜季付 ¥400｜半年付 ¥750｜年付 ¥1360",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flycat-annualMini-5",
+    "brandSlug": "flycat",
+    "name": "学生版",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 84,
+    "firstPaymentTotalCny": 84,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 84
+      }
+    ],
+    "trafficAmount": 50,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率，高峰不降速",
+    "rawLine": "50 GB/月，¥84/年（每月自动刷新）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "dalaoyun-periodic-1",
+    "brandSlug": "dalaoyun",
+    "name": "初云·福利版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 19.99,
+    "firstPaymentTotalCny": 19.99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 19.99
+      }
+    ],
+    "trafficAmount": 120,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "周期套餐全节点 1x 倍率",
+    "rawLine": "120 GB/月，¥19.99/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "dalaoyun-periodic-2",
+    "brandSlug": "dalaoyun",
+    "name": "初云·进阶版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "周期套餐全节点 1x 倍率",
+    "rawLine": "150 GB/月，¥25/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "dalaoyun-periodic-3",
+    "brandSlug": "dalaoyun",
+    "name": "凌云·基础版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 43,
+    "firstPaymentTotalCny": 43,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 43
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 123
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 408
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "周期套餐全节点 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥43｜季付 ¥123｜年付 ¥408",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "dalaoyun-periodic-4",
+    "brandSlug": "dalaoyun",
+    "name": "御云·高级版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 73,
+    "firstPaymentTotalCny": 73,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 73
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 210
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 696
+      }
+    ],
+    "trafficAmount": 600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "周期套餐全节点 1x 倍率",
+    "rawLine": "600 GB/月，月付 ¥73｜季付 ¥210｜年付 ¥696",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "dalaoyun-oneTime-5",
+    "brandSlug": "dalaoyun",
+    "name": "闲云·随心包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 99,
+    "firstPaymentTotalCny": 99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 99
+      }
+    ],
+    "trafficAmount": 78,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "周期套餐全节点 1x 倍率",
+    "rawLine": "78 GB，¥99",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "dalaoyun-oneTime-6",
+    "brandSlug": "dalaoyun",
+    "name": "悠云·长享包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 199,
+    "firstPaymentTotalCny": 199,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 199
+      }
+    ],
+    "trafficAmount": 160,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "周期套餐全节点 1x 倍率",
+    "rawLine": "160 GB，¥199",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-periodic-1",
+    "brandSlug": "flyv",
+    "name": "入门方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "150 GB/月，¥25/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-periodic-2",
+    "brandSlug": "flyv",
+    "name": "进阶方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 50,
+    "firstPaymentTotalCny": 50,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 50
+      }
+    ],
+    "trafficAmount": 380,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "380 GB/月，¥50/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-periodic-3",
+    "brandSlug": "flyv",
+    "name": "高端方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 110,
+    "firstPaymentTotalCny": 110,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 110
+      }
+    ],
+    "trafficAmount": 800,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "800 GB/月，¥110/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-periodic-4",
+    "brandSlug": "flyv",
+    "name": "商业方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 190,
+    "firstPaymentTotalCny": 190,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 190
+      }
+    ],
+    "trafficAmount": 1.8,
+    "trafficUnit": "TB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "1.8 TB/月，¥190/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-annualMini-5",
+    "brandSlug": "flyv",
+    "name": "入门方案",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 71.25,
+    "firstPaymentTotalCny": 71.25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 71.25
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 135
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 255
+      }
+    ],
+    "trafficAmount": 0,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "季付 ¥71.25｜半年付 ¥135｜年付 ¥255",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-annualMini-6",
+    "brandSlug": "flyv",
+    "name": "进阶方案",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 142.5,
+    "firstPaymentTotalCny": 142.5,
+    "cycleOptions": [
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 142.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 270
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 510
+      }
+    ],
+    "trafficAmount": 0,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "季付 ¥142.5｜半年付 ¥270｜年付 ¥510",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-annualMini-7",
+    "brandSlug": "flyv",
+    "name": "高端方案",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 313.5,
+    "firstPaymentTotalCny": 313.5,
+    "cycleOptions": [
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 313.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 594
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1122
+      }
+    ],
+    "trafficAmount": 0,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "季付 ¥313.5｜半年付 ¥594｜年付 ¥1122",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-annualMini-8",
+    "brandSlug": "flyv",
+    "name": "商业方案",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 541.5,
+    "firstPaymentTotalCny": 541.5,
+    "cycleOptions": [
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 541.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 1026
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1938
+      }
+    ],
+    "trafficAmount": 0,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "季付 ¥541.5｜半年付 ¥1026｜年付 ¥1938",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flyv-custom-9",
+    "brandSlug": "flyv",
+    "name": "原生 IP · 独享黄金专线",
+    "category": "custom",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 680,
+    "firstPaymentTotalCny": 680,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 680
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "独享定制周期套餐（交付与细节以客服确认为准）",
+    "deviceLimit": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "rateMultiplier": "常规会员套餐全节点统一 1x 倍率",
+    "rawLine": "500 GB/月，¥680/月（适合 TikTok、跨境电商）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-periodic-1",
+    "brandSlug": "wavenet",
+    "name": "入门",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 30,
+    "firstPaymentTotalCny": 30,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 30
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 85.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 162
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 306
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥30｜季付 ¥85.5｜半年付 ¥162｜年付 ¥306",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-periodic-2",
+    "brandSlug": "wavenet",
+    "name": "进阶",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 70,
+    "firstPaymentTotalCny": 70,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 70
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 199.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 378
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 714
+      }
+    ],
+    "trafficAmount": 400,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "400 GB/月，月付 ¥70｜季付 ¥199.5｜半年付 ¥378｜年付 ¥714",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-periodic-3",
+    "brandSlug": "wavenet",
+    "name": "高端",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 120,
+    "firstPaymentTotalCny": 120,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 120
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 342
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 648
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1224
+      }
+    ],
+    "trafficAmount": 800,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "800 GB/月，月付 ¥120｜季付 ¥342｜半年付 ¥648｜年付 ¥1224",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-periodic-4",
+    "brandSlug": "wavenet",
+    "name": "商业",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 200,
+    "firstPaymentTotalCny": 200,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 200
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 570
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 1080
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 2040
+      }
+    ],
+    "trafficAmount": 2000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "2000 GB/月，月付 ¥200｜季付 ¥570｜半年付 ¥1080｜年付 ¥2040",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-oneTime-5",
+    "brandSlug": "wavenet",
+    "name": "小流量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 239,
+    "firstPaymentTotalCny": 239,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 239
+      }
+    ],
+    "trafficAmount": 180,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "180 GB，¥239",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-oneTime-6",
+    "brandSlug": "wavenet",
+    "name": "标准流量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 569,
+    "firstPaymentTotalCny": 569,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 569
+      }
+    ],
+    "trafficAmount": 450,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "450 GB，¥569",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wavenet-oneTime-7",
+    "brandSlug": "wavenet",
+    "name": "精英流量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 1099,
+    "firstPaymentTotalCny": 1099,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 1099
+      }
+    ],
+    "trafficAmount": 900,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "900 GB，¥1099",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-periodic-1",
+    "brandSlug": "invisible",
+    "name": "白银纪元",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 24,
+    "firstPaymentTotalCny": 24,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 24
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 68.4
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 129.6
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 244.8
+      }
+    ],
+    "trafficAmount": 144,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "144 GB/月，月付 ¥24｜季付 ¥68.4｜半年付 ¥129.6｜年付 ¥244.8",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-periodic-2",
+    "brandSlug": "invisible",
+    "name": "黄金序列",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 48,
+    "firstPaymentTotalCny": 48,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 48
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 136.8
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 259.2
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 489.6
+      }
+    ],
+    "trafficAmount": 360,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "360 GB/月，月付 ¥48｜季付 ¥136.8｜半年付 ¥259.2｜年付 ¥489.6",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-periodic-3",
+    "brandSlug": "invisible",
+    "name": "铂金至臻",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 105,
+    "firstPaymentTotalCny": 105,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 105
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 299.25
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 567
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1071
+      }
+    ],
+    "trafficAmount": 750,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "750 GB/月，月付 ¥105｜季付 ¥299.25｜半年付 ¥567｜年付 ¥1071",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-periodic-4",
+    "brandSlug": "invisible",
+    "name": "钻石穹顶",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 185,
+    "firstPaymentTotalCny": 185,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 185
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 527.25
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 999
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1887
+      }
+    ],
+    "trafficAmount": 1600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1600 GB/月，月付 ¥185｜季付 ¥527.25｜半年付 ¥999｜年付 ¥1887",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-annualMini-5",
+    "brandSlug": "invisible",
+    "name": "星耀风暴",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 109,
+    "firstPaymentTotalCny": 109,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 109
+      }
+    ],
+    "trafficAmount": 80,
+    "trafficUnit": "GB",
+    "validityNote": "每 30 天刷新流量",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "80 GB/月，¥109/年（每 30 天刷新）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-oneTime-6",
+    "brandSlug": "invisible",
+    "name": "小流量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 229,
+    "firstPaymentTotalCny": 229,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 229
+      }
+    ],
+    "trafficAmount": 160,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "160 GB，¥229（限 1 台设备）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-oneTime-7",
+    "brandSlug": "invisible",
+    "name": "标准流量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 549,
+    "firstPaymentTotalCny": 549,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 549
+      }
+    ],
+    "trafficAmount": 420,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "420 GB，¥549（限 2 台设备）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-oneTime-8",
+    "brandSlug": "invisible",
+    "name": "精英流量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 1199,
+    "firstPaymentTotalCny": 1199,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 1199
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1000 GB，¥1199（限 3 台设备）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "invisible-custom-9",
+    "brandSlug": "invisible",
+    "name": "王者定制版（独享带宽）",
+    "category": "custom",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 680,
+    "firstPaymentTotalCny": 680,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 680
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "独享定制周期套餐（交付与细节以客服确认为准）",
+    "deviceLimit": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "500 GB/月，¥680/月",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-periodic-1",
+    "brandSlug": "laddercloud",
+    "name": "初阶网络·基础视界",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 71.25
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 135
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 255
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 480
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 675
+      }
+    ],
+    "trafficAmount": 125,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "125 GB/月，月付 ¥25｜季付 ¥71.25｜半年付 ¥135｜年付 ¥255｜两年付 ¥480｜三年付 ¥675",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-periodic-2",
+    "brandSlug": "laddercloud",
+    "name": "中阶加速·极清多线",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 60,
+    "firstPaymentTotalCny": 60,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 60
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 171
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 324
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 612
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 1152
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 1620
+      }
+    ],
+    "trafficAmount": 350,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "350 GB/月，月付 ¥60｜季付 ¥171｜半年付 ¥324｜年付 ¥612｜两年付 ¥1152｜三年付 ¥1620",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-periodic-3",
+    "brandSlug": "laddercloud",
+    "name": "高阶专线·全球智联",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 110,
+    "firstPaymentTotalCny": 110,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 110
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 313.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 594
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1122
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 2112
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 2970
+      }
+    ],
+    "trafficAmount": 750,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "750 GB/月，月付 ¥110｜季付 ¥313.5｜半年付 ¥594｜年付 ¥1122｜两年付 ¥2112｜三年付 ¥2970",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-periodic-4",
+    "brandSlug": "laddercloud",
+    "name": "顶阶商业·全球骨干",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 190,
+    "firstPaymentTotalCny": 190,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 190
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 541.5
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 1026
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1938
+      },
+      {
+        "cycleLabel": "两年付",
+        "cycleMonths": 24,
+        "priceCny": 3648
+      },
+      {
+        "cycleLabel": "三年付",
+        "cycleMonths": 36,
+        "priceCny": 5130
+      }
+    ],
+    "trafficAmount": 1600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "1600 GB/月，月付 ¥190｜季付 ¥541.5｜半年付 ¥1026｜年付 ¥1938｜两年付 ¥3648｜三年付 ¥5130",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-annualMini-5",
+    "brandSlug": "laddercloud",
+    "name": "天梯随行·年度保活方案",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 89,
+    "firstPaymentTotalCny": 89,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 89
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "60 GB/月，¥89/年",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-oneTime-6",
+    "brandSlug": "laddercloud",
+    "name": "永不限时轻量包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 169,
+    "firstPaymentTotalCny": 169,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 169
+      }
+    ],
+    "trafficAmount": 120,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "120 GB，¥169",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-oneTime-7",
+    "brandSlug": "laddercloud",
+    "name": "永不限时标准包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 449,
+    "firstPaymentTotalCny": 449,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 449
+      }
+    ],
+    "trafficAmount": 350,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "350 GB，¥449",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-oneTime-8",
+    "brandSlug": "laddercloud",
+    "name": "永不限时精英包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 849,
+    "firstPaymentTotalCny": 849,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 849
+      }
+    ],
+    "trafficAmount": 700,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "700 GB，¥849",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "laddercloud-custom-9",
+    "brandSlug": "laddercloud",
+    "name": "云端独享·私人定制专线",
+    "category": "custom",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 680,
+    "firstPaymentTotalCny": 680,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 680
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "独享定制周期套餐（交付与细节以客服确认为准）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "rawLine": "500 GB/月，¥680/月（独享公网 IP、独立带宽，约 2–3 个工作日交付）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-periodic-1",
+    "brandSlug": "wuyoulink",
+    "name": "舒心链接",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 67
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 127
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 240
+      }
+    ],
+    "trafficAmount": 160,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "160 GB/月，月付 ¥25｜季付 ¥67｜半年付 ¥127｜年付 ¥240",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-periodic-2",
+    "brandSlug": "wuyoulink",
+    "name": "省心链接",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 45,
+    "firstPaymentTotalCny": 45,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 45
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 121
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 229
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 432
+      }
+    ],
+    "trafficAmount": 350,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "350 GB/月，月付 ¥45｜季付 ¥121｜半年付 ¥229｜年付 ¥432",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-periodic-3",
+    "brandSlug": "wuyoulink",
+    "name": "随心链接",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 77,
+    "firstPaymentTotalCny": 77,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 77
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 207
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 392
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 739
+      }
+    ],
+    "trafficAmount": 600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "600 GB/月，月付 ¥77｜季付 ¥207｜半年付 ¥392｜年付 ¥739",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-periodic-4",
+    "brandSlug": "wuyoulink",
+    "name": "忘忧链接",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 117,
+    "firstPaymentTotalCny": 117,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 117
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 315
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 596
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1123
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "1000 GB/月，月付 ¥117｜季付 ¥315｜半年付 ¥596｜年付 ¥1123",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-periodic-5",
+    "brandSlug": "wuyoulink",
+    "name": "顶级专线·钻石无忧链接（IEPL 专线，原生 IP）",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 79,
+    "firstPaymentTotalCny": 79,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 79
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 230
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 450
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 800
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥79｜季付 ¥230｜半年付 ¥450｜年付 ¥800",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-annualMini-6",
+    "brandSlug": "wuyoulink",
+    "name": "MINI·年付链接（黄金 IPLC 专线）",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 79,
+    "firstPaymentTotalCny": 79,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 79
+      }
+    ],
+    "trafficAmount": 50,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "50 GB/月，¥79/年（每月自动刷新流量）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-oneTime-7",
+    "brandSlug": "wuyoulink",
+    "name": "100G 永久不限时·无忧链接",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 98,
+    "firstPaymentTotalCny": 98,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 98
+      }
+    ],
+    "trafficAmount": 100,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "100 GB，¥98",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-oneTime-8",
+    "brandSlug": "wuyoulink",
+    "name": "300G 永久不限时·无忧链接",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 268,
+    "firstPaymentTotalCny": 268,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 268
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "300 GB，¥268",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-oneTime-9",
+    "brandSlug": "wuyoulink",
+    "name": "1TB 永久不限时·无忧链接",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 680,
+    "firstPaymentTotalCny": 680,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 680
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "1000 GB，¥680",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "wuyoulink-custom-10",
+    "brandSlug": "wuyoulink",
+    "name": "无忧专业级定制套餐",
+    "category": "custom",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 680,
+    "firstPaymentTotalCny": 680,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 680
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "独享定制周期套餐（交付与细节以客服确认为准）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全线 1x 倍率",
+    "rawLine": "500 GB/月，¥680/月（专属定制节点、独享原生 IP、独立带宽，线路与地区需联系客服确认；适合跨境电商、TikTok 直播、社媒推广、远程办公）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "firefly-periodic-1",
+    "brandSlug": "firefly",
+    "name": "Lite",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 67
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 240
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "1.0x",
+    "rawLine": "150 GB/月，月付 ¥25｜季付 ¥67｜年付 ¥240",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "firefly-periodic-2",
+    "brandSlug": "firefly",
+    "name": "Plus",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 45,
+    "firstPaymentTotalCny": 45,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 45
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 121
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 432
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "1.0x",
+    "rawLine": "300 GB/月，月付 ¥45｜季付 ¥121｜年付 ¥432",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "firefly-periodic-3",
+    "brandSlug": "firefly",
+    "name": "Blaze",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 85,
+    "firstPaymentTotalCny": 85,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 85
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 229
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 816
+      }
+    ],
+    "trafficAmount": 600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "1.0x",
+    "rawLine": "600 GB/月，月付 ¥85｜季付 ¥229｜年付 ¥816",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "firefly-periodic-4",
+    "brandSlug": "firefly",
+    "name": "Nova",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 150,
+    "firstPaymentTotalCny": 150,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 150
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 400
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1360
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "1.0x",
+    "rawLine": "1000 GB/月，月付 ¥150｜季付 ¥400｜年付 ¥1360",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "quanqiucloud-periodic-1",
+    "brandSlug": "quanqiucloud",
+    "name": "入门方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 20,
+    "firstPaymentTotalCny": 20,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 20
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 54
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 102
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 192
+      }
+    ],
+    "trafficAmount": 120,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "120 GB/月，月付 ¥20｜季付 ¥54｜半年付 ¥102｜年付 ¥192",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "quanqiucloud-periodic-2",
+    "brandSlug": "quanqiucloud",
+    "name": "进阶方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 40,
+    "firstPaymentTotalCny": 40,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 40
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 108
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 204
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 384
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥40｜季付 ¥108｜半年付 ¥204｜年付 ¥384",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "quanqiucloud-periodic-3",
+    "brandSlug": "quanqiucloud",
+    "name": "高端方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 100,
+    "firstPaymentTotalCny": 100,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 100
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 270
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 510
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 960
+      }
+    ],
+    "trafficAmount": 700,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "700 GB/月，月付 ¥100｜季付 ¥270｜半年付 ¥510｜年付 ¥960",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "quanqiucloud-periodic-4",
+    "brandSlug": "quanqiucloud",
+    "name": "商业方案",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 180,
+    "firstPaymentTotalCny": 180,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 180
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 486
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 918
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1728
+      }
+    ],
+    "trafficAmount": 1500,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1500 GB/月，月付 ¥180｜季付 ¥486｜半年付 ¥918｜年付 ¥1728",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "quanqiucloud-annualMini-5",
+    "brandSlug": "quanqiucloud",
+    "name": "轻量版（全 IPLC 专线）",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 99,
+    "firstPaymentTotalCny": 99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 99
+      }
+    ],
+    "trafficAmount": 59,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "59 GB/月，¥99/年",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "onlyrabbit-periodic-1",
+    "brandSlug": "onlyrabbit",
+    "name": "普通版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 19.9,
+    "firstPaymentTotalCny": 19.9,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 19.9
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 53.9
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 101.9
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 191.9
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥19.9｜季付 ¥53.9｜半年付 ¥101.9｜年付 ¥191.9",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "onlyrabbit-periodic-2",
+    "brandSlug": "onlyrabbit",
+    "name": "进阶版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 29.9,
+    "firstPaymentTotalCny": 29.9,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 29.9
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 80.9
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 152.9
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 286.9
+      }
+    ],
+    "trafficAmount": 200,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "200 GB/月，月付 ¥29.9｜季付 ¥80.9｜半年付 ¥152.9｜年付 ¥286.9",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "onlyrabbit-periodic-3",
+    "brandSlug": "onlyrabbit",
+    "name": "专业版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 59.9,
+    "firstPaymentTotalCny": 59.9,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 59.9
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 161.9
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 305.9
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 547.9
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "500 GB/月，月付 ¥59.9｜季付 ¥161.9｜半年付 ¥305.9｜年付 ¥547.9",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "onlyrabbit-periodic-4",
+    "brandSlug": "onlyrabbit",
+    "name": "至尊版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 119.9,
+    "firstPaymentTotalCny": 119.9,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 119.9
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 323.9
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 611.9
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1150.9
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1000 GB/月，月付 ¥119.9｜季付 ¥323.9｜半年付 ¥611.9｜年付 ¥1150.9",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "onlyrabbit-periodic-5",
+    "brandSlug": "onlyrabbit",
+    "name": "节假日限时",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 14.9,
+    "firstPaymentTotalCny": 14.9,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 14.9
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 40.9
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 75.9
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 149.9
+      }
+    ],
+    "trafficAmount": 100,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "100 GB/月，月付 ¥14.9｜季付 ¥40.9｜半年付 ¥75.9｜年付 ¥149.9（限时开放）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "civetnet-periodic-1",
+    "brandSlug": "civetnet",
+    "name": "Small",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 65
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 195
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥25｜季付 ¥65｜年付 ¥195",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "civetnet-periodic-2",
+    "brandSlug": "civetnet",
+    "name": "Big",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 45,
+    "firstPaymentTotalCny": 45,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 45
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 125
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 295
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥45｜季付 ¥125｜年付 ¥295",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "civetnet-custom-3",
+    "brandSlug": "civetnet",
+    "name": "大流量定制（直播、电商专线）",
+    "category": "custom",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 999,
+    "firstPaymentTotalCny": 999,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 999
+      }
+    ],
+    "trafficAmount": 0,
+    "trafficUnit": "GB",
+    "validityNote": "独享定制周期套餐（交付与细节以客服确认为准）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "¥999/月，细节以客服报价为准",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "kuajie-periodic-1",
+    "brandSlug": "kuajie",
+    "name": "轻云 Lite",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 20,
+    "firstPaymentTotalCny": 20,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 20
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 54
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 192
+      }
+    ],
+    "trafficAmount": 120,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限登录设备数",
+    "rateMultiplier": "所有节点 1x 倍率",
+    "rawLine": "120 GB/月，月付 ¥20｜季付 ¥54｜年付 ¥192",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "kuajie-periodic-2",
+    "brandSlug": "kuajie",
+    "name": "跃云 Leap",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 40,
+    "firstPaymentTotalCny": 40,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 40
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 384
+      }
+    ],
+    "trafficAmount": 330,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限登录设备数",
+    "rateMultiplier": "所有节点 1x 倍率",
+    "rawLine": "330 GB/月，月付 ¥40｜年付 ¥384（没有季付）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "kuajie-periodic-3",
+    "brandSlug": "kuajie",
+    "name": "凌云 Soar",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 90,
+    "firstPaymentTotalCny": 90,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 90
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 864
+      }
+    ],
+    "trafficAmount": 830,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限登录设备数",
+    "rateMultiplier": "所有节点 1x 倍率",
+    "rawLine": "830 GB/月，月付 ¥90｜年付 ¥864（没有季付）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "kuajie-periodic-4",
+    "brandSlug": "kuajie",
+    "name": "无界 Infinity",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 130,
+    "firstPaymentTotalCny": 130,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 130
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1248
+      }
+    ],
+    "trafficAmount": 1800,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限登录设备数",
+    "rateMultiplier": "所有节点 1x 倍率",
+    "rawLine": "1800 GB/月，月付 ¥130｜年付 ¥1248（没有季付）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "kuajie-annualMini-5",
+    "brandSlug": "kuajie",
+    "name": "跨界年付版",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 96,
+    "firstPaymentTotalCny": 96,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 96
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限登录设备数",
+    "rateMultiplier": "所有节点 1x 倍率",
+    "rawLine": "60 GB/月，¥96/年",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flashleap-periodic-1",
+    "brandSlug": "flashleap",
+    "name": "闪动 Flicker",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 24,
+    "firstPaymentTotalCny": 24,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 24
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 64
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 230
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥24｜季付 ¥64｜年付 ¥230",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flashleap-periodic-2",
+    "brandSlug": "flashleap",
+    "name": "飞跃 Leap",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 44,
+    "firstPaymentTotalCny": 44,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 44
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 118
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 422
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥44｜季付 ¥118｜年付 ¥422",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flashleap-periodic-3",
+    "brandSlug": "flashleap",
+    "name": "瞬移 Teleport",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 84,
+    "firstPaymentTotalCny": 84,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 84
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 226
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 806
+      }
+    ],
+    "trafficAmount": 600,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "600 GB/月，月付 ¥84｜季付 ¥226｜年付 ¥806",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flashleap-periodic-4",
+    "brandSlug": "flashleap",
+    "name": "跃迁 Warp",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 134,
+    "firstPaymentTotalCny": 134,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 134
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 369
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1315
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1000 GB/月，月付 ¥134｜季付 ¥369｜年付 ¥1315",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "flashleap-annualMini-5",
+    "brandSlug": "flashleap",
+    "name": "闪跃年付版",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 96,
+    "firstPaymentTotalCny": 96,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 96
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "全套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "60 GB/月，¥96/年",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-periodic-1",
+    "brandSlug": "sogocloud",
+    "name": "基础版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 65
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 120
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 250
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥25｜季付 ¥65｜半年付 ¥120｜年付 ¥250",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-periodic-2",
+    "brandSlug": "sogocloud",
+    "name": "优选版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 45,
+    "firstPaymentTotalCny": 45,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 45
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 125
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 245
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 485
+      }
+    ],
+    "trafficAmount": 350,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "350 GB/月，月付 ¥45｜季付 ¥125｜半年付 ¥245｜年付 ¥485",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-periodic-3",
+    "brandSlug": "sogocloud",
+    "name": "强化版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 80,
+    "firstPaymentTotalCny": 80,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 80
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 230
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 450
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 850
+      }
+    ],
+    "trafficAmount": 550,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "550 GB/月，月付 ¥80｜季付 ¥230｜半年付 ¥450｜年付 ¥850",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-periodic-4",
+    "brandSlug": "sogocloud",
+    "name": "顶配版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 150,
+    "firstPaymentTotalCny": 150,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 150
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 440
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 870
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1750
+      }
+    ],
+    "trafficAmount": 1100,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1100 GB/月，月付 ¥150｜季付 ¥440｜半年付 ¥870｜年付 ¥1750",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-annualMini-5",
+    "brandSlug": "sogocloud",
+    "name": "小包·年付版",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 98,
+    "firstPaymentTotalCny": 98,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 98
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "60 GB/月，¥98/年",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-oneTime-6",
+    "brandSlug": "sogocloud",
+    "name": "基础餐不限时版",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 120,
+    "firstPaymentTotalCny": 120,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 120
+      }
+    ],
+    "trafficAmount": 120,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "120 GB，¥120",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-oneTime-7",
+    "brandSlug": "sogocloud",
+    "name": "优选餐不限时版",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 220,
+    "firstPaymentTotalCny": 220,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 220
+      }
+    ],
+    "trafficAmount": 250,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "250 GB，¥220",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-oneTime-8",
+    "brandSlug": "sogocloud",
+    "name": "强化餐不限时版",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 450,
+    "firstPaymentTotalCny": 450,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 450
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "500 GB，¥450",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "sogocloud-oneTime-9",
+    "brandSlug": "sogocloud",
+    "name": "至尊餐不限时版",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 850,
+    "firstPaymentTotalCny": 850,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 850
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限同时在线设备数",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1000 GB，¥850",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "stardream-periodic-1",
+    "brandSlug": "stardream",
+    "name": "超量150G",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 75
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 135
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 240
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "150 GB/月，月付 ¥25｜季付 ¥75｜半年付 ¥135｜年付 ¥240",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "stardream-periodic-2",
+    "brandSlug": "stardream",
+    "name": "进阶300G",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 50,
+    "firstPaymentTotalCny": 50,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 50
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 145
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 270
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 480
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "300 GB/月，月付 ¥50｜季付 ¥145｜半年付 ¥270｜年付 ¥480",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "stardream-periodic-3",
+    "brandSlug": "stardream",
+    "name": "闪光500G",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 70,
+    "firstPaymentTotalCny": 70,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 70
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 195
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 385
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 699
+      }
+    ],
+    "trafficAmount": 500,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "500 GB/月，月付 ¥70｜季付 ¥195｜半年付 ¥385｜年付 ¥699",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "stardream-periodic-4",
+    "brandSlug": "stardream",
+    "name": "旗舰1T版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 130,
+    "firstPaymentTotalCny": 130,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 130
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 370
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 699
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 1249
+      }
+    ],
+    "trafficAmount": 1000,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "1000 GB/月，月付 ¥130｜季付 ¥370｜半年付 ¥699｜年付 ¥1249",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "stardream-annualMini-5",
+    "brandSlug": "stardream",
+    "name": "贴心小包（全 IPLC 专线）",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 96,
+    "firstPaymentTotalCny": 96,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 96
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率",
+    "rawLine": "60 GB/月，¥96/年",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lightspeed-periodic-1",
+    "brandSlug": "lightspeed",
+    "name": "极速A版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 25,
+    "firstPaymentTotalCny": 25,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 25
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 74
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 94
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 179
+      }
+    ],
+    "trafficAmount": 168,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不降速",
+    "rawLine": "168 GB/月，月付 ¥25｜季付 ¥74｜半年付 ¥94｜年付 ¥179",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lightspeed-periodic-2",
+    "brandSlug": "lightspeed",
+    "name": "流光C版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 34,
+    "firstPaymentTotalCny": 34,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 34
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 96
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 147
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 249
+      }
+    ],
+    "trafficAmount": 268,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不降速",
+    "rawLine": "268 GB/月，月付 ¥34｜季付 ¥96｜半年付 ¥147｜年付 ¥249",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lightspeed-periodic-3",
+    "brandSlug": "lightspeed",
+    "name": "量子B版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 68,
+    "firstPaymentTotalCny": 68,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 68
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 198
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 375
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 667
+      }
+    ],
+    "trafficAmount": 568,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不降速",
+    "rawLine": "568 GB/月，月付 ¥68｜季付 ¥198｜半年付 ¥375｜年付 ¥667",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lightspeed-periodic-4",
+    "brandSlug": "lightspeed",
+    "name": "无界A版",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 138,
+    "firstPaymentTotalCny": 138,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 138
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 398
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 567
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 998
+      }
+    ],
+    "trafficAmount": 938,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不降速",
+    "rawLine": "938 GB/月，月付 ¥138｜季付 ¥398｜半年付 ¥567｜年付 ¥998",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lightspeed-annualMini-5",
+    "brandSlug": "lightspeed",
+    "name": "轻量B版（全 IPLC 专线）",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 99,
+    "firstPaymentTotalCny": 99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 99
+      }
+    ],
+    "trafficAmount": 69,
+    "trafficUnit": "GB",
+    "validityNote": "每 30 天刷新流量",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不降速",
+    "rawLine": "69 GB/月，¥99/年（从购买日起每 30 天自动刷新）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "lightspeed-oneTime-6",
+    "brandSlug": "lightspeed",
+    "name": "致敬斯诺克 147 永久 C 套餐",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 147,
+    "firstPaymentTotalCny": 147,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 147
+      }
+    ],
+    "trafficAmount": 247,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "不限设备，电脑、手机、路由器可同时在线",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不降速",
+    "rawLine": "247 GB，¥147（一次性购买，不按周期刷新）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-periodic-1",
+    "brandSlug": "shenxing",
+    "name": "神行·性价比包",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 19.88,
+    "firstPaymentTotalCny": 19.88,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 19.88
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 53.88
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 101.88
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 190.88
+      }
+    ],
+    "trafficAmount": 100,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "100 GB/月，月付 ¥19.88｜季付 ¥53.88｜半年付 ¥101.88｜年付 ¥190.88",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-periodic-2",
+    "brandSlug": "shenxing",
+    "name": "神行·基础包",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 24.88,
+    "firstPaymentTotalCny": 24.88,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 24.88
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 67.88
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 126.88
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 238.88
+      }
+    ],
+    "trafficAmount": 150,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "150 GB/月，月付 ¥24.88｜季付 ¥67.88｜半年付 ¥126.88｜年付 ¥238.88",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-periodic-3",
+    "brandSlug": "shenxing",
+    "name": "神行·进阶包",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 38.88,
+    "firstPaymentTotalCny": 38.88,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 38.88
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 104.88
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 198.88
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 373.88
+      }
+    ],
+    "trafficAmount": 300,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "300 GB/月，月付 ¥38.88｜季付 ¥104.88｜半年付 ¥198.88｜年付 ¥373.88",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-periodic-4",
+    "brandSlug": "shenxing",
+    "name": "神行·尊享包",
+    "category": "periodic",
+    "cycleLabel": "月付",
+    "cycleMonths": 1,
+    "cyclePriceCny": 68.88,
+    "firstPaymentTotalCny": 68.88,
+    "cycleOptions": [
+      {
+        "cycleLabel": "月付",
+        "cycleMonths": 1,
+        "priceCny": 68.88
+      },
+      {
+        "cycleLabel": "季付",
+        "cycleMonths": 3,
+        "priceCny": 185.88
+      },
+      {
+        "cycleLabel": "半年付",
+        "cycleMonths": 6,
+        "priceCny": 351.88
+      },
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 661.88
+      }
+    ],
+    "trafficAmount": 666,
+    "trafficUnit": "GB",
+    "validityNote": "周期套餐按月/周期刷新，未用完不结转",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "666 GB/月，月付 ¥68.88｜季付 ¥185.88｜半年付 ¥351.88｜年付 ¥661.88",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-annualMini-5",
+    "brandSlug": "shenxing",
+    "name": "神行·年付特惠版",
+    "category": "annualMini",
+    "cycleLabel": "年付",
+    "cycleMonths": 12,
+    "cyclePriceCny": 96,
+    "firstPaymentTotalCny": 96,
+    "cycleOptions": [
+      {
+        "cycleLabel": "年付",
+        "cycleMonths": 12,
+        "priceCny": 96
+      }
+    ],
+    "trafficAmount": 60,
+    "trafficUnit": "GB",
+    "validityNote": "年付按周期刷新流量",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "60 GB/月，¥96/年（折合 ¥8/月；不参与 7 折优惠）",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-oneTime-6",
+    "brandSlug": "shenxing",
+    "name": "神行·不限时小包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 99,
+    "firstPaymentTotalCny": 99,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 99
+      }
+    ],
+    "trafficAmount": 100,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "100 GB，¥99",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-oneTime-7",
+    "brandSlug": "shenxing",
+    "name": "神行·不限时大包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 298,
+    "firstPaymentTotalCny": 298,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 298
+      }
+    ],
+    "trafficAmount": 333,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "333 GB，¥298",
+    "verificationStatus": "已核实"
+  },
+  {
+    "id": "shenxing-oneTime-8",
+    "brandSlug": "shenxing",
+    "name": "神行·不限时至尊包",
+    "category": "oneTime",
+    "cycleLabel": "一次性",
+    "cycleMonths": 1,
+    "cyclePriceCny": 489,
+    "firstPaymentTotalCny": 489,
+    "cycleOptions": [
+      {
+        "cycleLabel": "一次性",
+        "cycleMonths": 1,
+        "priceCny": 489
+      }
+    ],
+    "trafficAmount": 555,
+    "trafficUnit": "GB",
+    "validityNote": "不限时，用完为止（详见流量规则）",
+    "deviceLimit": "全部套餐不限设备",
+    "rateMultiplier": "全节点 1x 倍率，晚高峰不限速",
+    "rawLine": "555 GB，¥489",
+    "verificationStatus": "已核实"
+  }
+]

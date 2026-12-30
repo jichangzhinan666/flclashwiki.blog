@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PlatformSelector from '../components/PlatformSelector.astro';
+import platformsData from '../data/normalized/platforms.json';
+import { SITE, absoluteUrl } from '../lib/site';
+import type { PlatformsData } from '../lib/types';
+
+const platforms = platformsData as PlatformsData;
+const version = platforms.latestTag.replace(/^v/, '');
+const title = 'FlClash 客户端下载与系统兼容性（Windows、Android、macOS、Linux）';
+const description = `FlClash 各平台安装包总览：Windows、macOS、Android、Linux 的架构与格式怎么选，如何用 SHA256SUMS 核对文件。下载入口均指向上游 GitHub Releases，最近核实版本 ${platforms.latestTag}。`;
+
+const platformGuides = [
+  {
+    name: 'Windows',
+    pkg: '安装程序（.exe）或便携压缩包（.zip）',
+    basis: 'x64 / ARM64；Windows 10 及以上',
+    href: '/guides/windows-install/',
+    label: 'Windows 下载与安装指南',
+  },
+  {
+    name: 'macOS',
+    pkg: 'DMG 镜像',
+    basis: 'Apple Silicon 或 Intel；macOS 12 及以上',
+    href: '/guides/macos-install/',
+    label: 'macOS 下载与安装指南',
+  },
+  {
+    name: 'Android',
+    pkg: 'APK',
+    basis: 'arm64 / armv7 / amd64；最低系统版本以发布页为准',
+    href: '/guides/android-guide/',
+    label: 'Android 使用指南',
+  },
+  {
+    name: 'Linux',
+    pkg: 'DEB / RPM / AppImage',
+    basis: '发行版、x64 / ARM64、桌面环境',
+    href: '/guides/linux-install/',
+    label: 'Linux 安装与常见问题',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: absoluteUrl('/download/'),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: platforms.verifiedAt,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '客户端下载', item: absoluteUrl('/download/') },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/download/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '客户端下载' }]} light={true} />
+      <h1>FlClash 客户端下载与系统兼容性</h1>
+      <p>
+        本站<strong>不托管任何安装包</strong>，下面的链接都指向上游仓库 <code>concord-net/FlClash</code>。最近核实版本为 <strong>{platforms.latestTag}</strong>（{platforms.verifiedAt} 核对）；上游之后发布了新版本的话，请以
+        <a href={SITE.releasesLatestUrl} target="_blank" rel="noopener noreferrer">Releases 页面</a> 为准。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">先选平台，再选架构和格式</h2>
+      <p class="section-desc" style="margin-bottom:18px;">
+        上游 README 列出的平台是 Android、Windows、macOS 与 Linux。每个平台都有一篇单独的安装说明，写明怎么选包、首次运行会遇到什么、出问题怎么办。
+      </p>
+
+      <div class="table-scroll" style="margin-bottom:14px;">
+        <table class="data-table">
+          <caption class="sr-only">FlClash 各平台安装包与对应安装指南</caption>
+          <thead>
+            <tr>
+              <th scope="col">平台</th>
+              <th scope="col">常见安装包</th>
+              <th scope="col">选择依据</th>
+              <th scope="col">安装指南</th>
+            </tr>
+          </thead>
+          <tbody>
+            {platformGuides.map((row) => (
+              <tr>
+                <td><strong>{row.name}</strong></td>
+                <td>{row.pkg}</td>
+                <td>{row.basis}</td>
+                <td><a href={row.href}>{row.label}</a></td>
+              </tr>
+            ))}
+            <tr>
+              <td><strong>iOS / iPadOS</strong></td>
+              <td>无</td>
+              <td>上游平台列表与发布页均没有 iOS</td>
+              <td>不提供下载入口</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--text-secondary);font-size:0.94rem;margin:0 0 34px;">
+        分不清 amd64、arm64 和 armv7 的话，先读
+        <a href="/guides/download-and-architecture/">不同系统与 CPU 架构怎么选</a>。也可以直接打开
+        <a href={SITE.upstreamSiteUrl} target="_blank" rel="noopener noreferrer">上游项目网站</a>，README 说明它会为你的设备选好安装包。
+      </p>
+
+      <div class="callout callout-info" style="margin-bottom:24px;">
+        <strong>版本与内核说明：</strong>{platforms.coreNote}
+        <br />
+        <span style="display:inline-block;margin-top:6px;">
+          发布时间：{platforms.publishedNote}
+          <br />
+          校验文件：
+          <a href={platforms.sha256SumsUrl} target="_blank" rel="noopener noreferrer">FlClash-{version}-SHA256SUMS ↗</a>
+          · 更新日志：
+          <a href={SITE.upstreamChangelogUrl} target="_blank" rel="noopener noreferrer">CHANGELOG ↗</a>
+          · 历史地址 <code>chen08209/FlClash</code> 已跳转到 <code>concord-net/FlClash</code>。
+        </span>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">{platforms.latestTag} 各平台安装包</h2>
+      <PlatformSelector data={platforms} />
+
+      <div class="card" style="margin-top:28px;">
+        <h2 style="font-size:1.25rem;margin-bottom:8px;">下载后核对文件哈希</h2>
+        <p style="color:var(--text-secondary);margin-top:0;">
+          发布页附带 SHA256SUMS 文件。在本机算出安装包的 SHA-256，与文件里对应的那一行比对，完全一致说明下载完整、没有被替换。
+        </p>
+        <pre style="margin:0;padding:14px;border-radius:10px;background:#17152f;color:#e8f8fd;overflow-x:auto;font-size:0.86rem;"><code># Windows PowerShell
+Get-FileHash .\FlClash-{version}-windows-amd64-setup.exe -Algorithm SHA256
+
+# macOS
+shasum -a 256 FlClash-{version}-macos-arm64.dmg
+
+# Linux
+sha256sum FlClash-{version}-linux-amd64.deb</code></pre>
+      </div>
+
+      <div class="callout callout-warn" style="margin-top:24px;">
+        <strong>下载前看清目标地址：</strong>有些网站把写着 FlClash 的下载按钮指向别的客户端，或者提供重新打包过的安装文件。点击之前确认链接指向 <code>github.com/concord-net/FlClash</code> 或上游项目网站。安装时遇到系统安全提示，先核对来源和哈希；不需要为了安装而关闭系统的安全保护，也不要安装来历不明的证书。
+      </div>
+
+      <div class="grid-3" style="margin-top:34px;">
+        <a href="/guides/getting-started/" class="card card-interactive">
+          <h3 class="card-title">装好之后做什么</h3>
+          <p class="card-text">按新手入门路径完成导入配置、选择模式和连接验证。</p>
+        </a>
+        <a href="/guides/subscription/" class="card card-interactive">
+          <h3 class="card-title">导入订阅</h3>
+          <p class="card-text">链接导入、文件导入、更新方式，以及解析报错的处理办法。</p>
+        </a>
+        <a href="/troubleshooting/" class="card card-interactive">
+          <h3 class="card-title">安装或启动出了问题</h3>
+          <p class="card-text">从客户端、配置、本地网络到服务端，分层排查。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

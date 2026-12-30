@@ -1,0 +1,360 @@
+---
+import { NAV_LINKS, SECONDARY_LINKS, SITE } from '../lib/site';
+import BrandMark from './BrandMark.astro';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
+---
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label={`${SITE.name} 首页`}>
+      <BrandMark size={34} />
+      <span class="brand-text">
+        <span class="brand-wordmark">{SITE.name}</span>
+        <span class="brand-sub">{SITE.subtitle}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="icon-btn search-trigger"
+        data-search-open
+        aria-label="打开站内搜索（快捷键 Ctrl+K）"
+        title="搜索（Ctrl+K）"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+        </svg>
+        <span class="action-label">搜索</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn"
+        data-motion-toggle
+        aria-pressed="false"
+        aria-label="暂停动效"
+        title="暂停或开启动效"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M10 9v6M14 9v6" stroke-linecap="round" data-motion-icon-pause />
+          <path d="M10 8.5l6 3.5-6 3.5V8.5z" fill="currentColor" stroke="none" data-motion-icon-play style="display:none" />
+        </svg>
+        <span class="action-label action-label--desktop" data-motion-label>暂停动效</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn"
+        data-theme-toggle
+        aria-label="切换到夜间模式"
+        title="切换日间/夜间模式"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-theme-icon-moon>
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linejoin="round" />
+        </svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-theme-icon-sun style="display:none">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn mobile-menu-btn"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="打开导航菜单"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="移动端主导航">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class={`mobile-nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="mobile-nav-divider"></div>
+      {SECONDARY_LINKS.map((item) => (
+        <a href={item.href} class="mobile-nav-link">{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: var(--bg-header);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .header-inner {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .brand-link:hover {
+    color: var(--text-primary);
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .brand-wordmark {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, var(--sn-purple) 0%, #3a8fc2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  html[data-theme="dark"] .brand-wordmark {
+    background: linear-gradient(120deg, #b8a6ff 0%, #7ad9f1 65%, #f5a9d2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link {
+    padding: 7px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 0.91rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .nav-link:hover {
+    color: var(--text-primary);
+    background: var(--sn-purple-soft);
+  }
+  .nav-link.is-active {
+    color: var(--sn-purple-deep);
+    background: var(--sn-purple-soft);
+  }
+  html[data-theme="dark"] .nav-link.is-active {
+    color: var(--sn-ice);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .icon-btn:hover {
+    background: var(--sn-purple-soft);
+    border-color: var(--border-strong);
+  }
+  .action-label {
+    display: inline;
+  }
+  .mobile-menu-btn {
+    display: none;
+  }
+  .mobile-drawer {
+    background: var(--bg-header-solid);
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px 18px;
+    gap: 4px;
+  }
+  .mobile-nav-link {
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .mobile-nav-link:hover,
+  .mobile-nav-link.is-active {
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+  }
+  html[data-theme="dark"] .mobile-nav-link.is-active {
+    color: var(--sn-ice);
+  }
+  .mobile-nav-divider {
+    height: 1px;
+    background: var(--border-soft);
+    margin: 8px 0;
+  }
+  /* 导航共 8 项：宽屏逐级收紧间距，放不下时切换为移动菜单，避免文字折行或挤占右侧按钮 */
+  @media (max-width: 1360px) {
+    .action-label--desktop {
+      display: none;
+    }
+    .desktop-nav {
+      gap: 2px;
+    }
+    .nav-link {
+      padding: 6px 8px;
+      font-size: 0.87rem;
+    }
+  }
+  @media (max-width: 1200px) {
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+    .action-label {
+      display: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    // Theme toggle
+    var themeBtn = document.querySelector('[data-theme-toggle]');
+    var moonIcon = document.querySelector('[data-theme-icon-moon]');
+    var sunIcon = document.querySelector('[data-theme-icon-sun]');
+
+    function syncThemeUi() {
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      if (moonIcon && sunIcon) {
+        moonIcon.style.display = isDark ? 'none' : 'block';
+        sunIcon.style.display = isDark ? 'block' : 'none';
+      }
+      if (themeBtn) {
+        themeBtn.setAttribute('aria-label', isDark ? '切换到日间模式' : '切换到夜间模式');
+      }
+    }
+    syncThemeUi();
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('flclashwiki-theme', next); } catch (e) {}
+        syncThemeUi();
+      });
+    }
+
+    // Motion pause toggle
+    var motionBtn = document.querySelector('[data-motion-toggle]');
+    var motionLabel = document.querySelector('[data-motion-label]');
+    var pauseIcon = document.querySelector('[data-motion-icon-pause]');
+    var playIcon = document.querySelector('[data-motion-icon-play]');
+
+    function syncMotionUi() {
+      var paused = root.getAttribute('data-motion') === 'paused';
+      if (motionBtn) {
+        motionBtn.setAttribute('aria-pressed', String(paused));
+        motionBtn.setAttribute('aria-label', paused ? '开启动效' : '暂停动效');
+      }
+      if (motionLabel) motionLabel.textContent = paused ? '开启动效' : '暂停动效';
+      if (pauseIcon && playIcon) {
+        pauseIcon.style.display = paused ? 'none' : 'block';
+        playIcon.style.display = paused ? 'block' : 'none';
+      }
+    }
+    syncMotionUi();
+
+    if (motionBtn) {
+      motionBtn.addEventListener('click', function () {
+        var paused = root.getAttribute('data-motion') === 'paused';
+        var next = paused ? 'active' : 'paused';
+        root.setAttribute('data-motion', next);
+        try { localStorage.setItem('flclashwiki-motion', next); } catch (e) {}
+        syncMotionUi();
+      });
+    }
+
+    // Mobile menu drawer
+    var menuBtn = document.querySelector('[data-menu-toggle]');
+    var drawer = document.getElementById('mobile-drawer');
+    function setDrawerOpen(open) {
+      if (!menuBtn || !drawer) return;
+      drawer.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    }
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function () {
+        setDrawerOpen(drawer.hidden);
+      });
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setDrawerOpen(false); });
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !drawer.hidden) {
+          setDrawerOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  })();
+</script>

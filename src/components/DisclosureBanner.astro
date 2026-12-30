@@ -1,0 +1,55 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<div class={`disclosure-banner ${compact ? 'disclosure-compact' : ''}`} role="note" aria-label="独立身份与商业披露">
+  <div class="disclosure-icon" aria-hidden="true">i</div>
+  <div class="disclosure-copy">
+    <strong>独立百科与商业关联说明：</strong>
+    <span>
+      本站不是 FlClash 官方站点或软件发行方。机场目录中带推广返佣关系的链接，已在品牌卡片与详情页逐条标识；目录顺序是编辑顺序，不会把它冒充为客观实测结论。
+      <a href="/disclosure/">查看披露规则</a> · <a href="/methodology/">查看测评口径</a>
+    </span>
+  </div>
+</div>
+
+<style>
+  .disclosure-banner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 15px 18px;
+    border-radius: var(--radius-md);
+    background: var(--sn-ice-soft);
+    border: 1px solid var(--status-info-bd);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+  .disclosure-compact {
+    padding: 12px 15px;
+    font-size: 0.86rem;
+  }
+  .disclosure-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--sn-purple);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .disclosure-copy {
+    color: var(--text-secondary);
+  }
+  .disclosure-copy strong {
+    color: var(--text-primary);
+  }
+</style>

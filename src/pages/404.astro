@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="页面未找到 - FlClashWiki"
+  description="抱歉，您访问的页面不存在或已移动。请返回 FlClashWiki 首页或使用站内搜索。"
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card" style="text-align:center;padding:48px 24px;">
+        <span class="badge badge-sakura">404</span>
+        <h1 style="margin:14px 0 10px;">星语没有找到这个页面</h1>
+        <p style="color:var(--text-secondary);max-width:520px;margin:0 auto 24px;">
+          该地址可能已调整，或者对应的品牌详情页尚未录入。你可以返回首页或按关键词搜索百科内容。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <a href="/" class="btn btn-primary">返回首页</a>
+          <button type="button" class="btn btn-secondary" data-search-open>打开站内搜索</button>
+          <a href="/guides/" class="btn btn-secondary">浏览教程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

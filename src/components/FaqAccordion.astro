@@ -1,0 +1,95 @@
+---
+interface Props {
+  items: Array<{
+    q: string;
+    a: string;
+    relatedUrl?: string;
+    relatedLabel?: string;
+    topic?: string;
+  }>;
+}
+const { items } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((item, idx) => (
+    <details class="faq-item" open={idx === 0}>
+      <summary class="faq-summary">
+        <span class="faq-q">{item.q}</span>
+        {item.topic && <span class="badge badge-info faq-topic">{item.topic}</span>}
+      </summary>
+      <div class="faq-body">
+        <p>{item.a}</p>
+        {item.relatedUrl && (
+          <a href={item.relatedUrl} class="faq-more">{item.relatedLabel || '延伸阅读'} →</a>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .faq-summary {
+    list-style: none;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--sn-purple);
+    flex-shrink: 0;
+  }
+  html[data-theme="dark"] .faq-summary::after {
+    color: var(--sn-ice);
+  }
+  .faq-item[open] .faq-summary::after {
+    content: '−';
+  }
+  .faq-q {
+    flex: 1;
+  }
+  .faq-topic {
+    flex-shrink: 0;
+  }
+  .faq-body {
+    padding: 0 20px 18px;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 14px;
+  }
+  .faq-body p {
+    margin: 0 0 8px;
+  }
+  .faq-more {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  @media (max-width: 600px) {
+    .faq-topic {
+      display: none;
+    }
+  }
+</style>

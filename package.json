@@ -1,0 +1,29 @@
+{
+  "name": "flclashwiki-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FlClashWiki — 独立的 FlClash 中文技术百科、下载指南与兼容机场资料库",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/import-data.mjs && node scripts/validate-data.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "assets:process": "node scripts/process-assets.mjs",
+    "data:import": "node scripts/import-data.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "test": "node --test scripts/test-logic.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs",
+    "verify:ui": "node scripts/verify-site.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.17.1",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "playwright-core": "^1.58.2",
+    "typescript": "^5.9.3"
+  }
+}

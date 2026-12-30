@@ -1,0 +1,414 @@
+---
+import type { Brand, NormalizedDatasetMeta } from '../lib/types';
+
+interface Props {
+  brands: Brand[];
+  meta: NormalizedDatasetMeta;
+  compact?: boolean;
+}
+const { brands, meta, compact = false } = Astro.props;
+const visibleBrands = compact ? brands.slice(0, 8) : brands;
+
+function getLowestPeriodic(brand: Brand) {
+  const periodic = brand.plans.filter((p) => p.category === 'periodic' || (!p.category && p.cycleMonths === 1));
+  if (!periodic.length) return brand.plans[0] || null;
+  return [...periodic].sort((a, b) => a.cyclePriceCny / Math.max(1, a.cycleMonths) - b.cyclePriceCny / Math.max(1, b.cycleMonths))[0];
+}
+
+function getPrimaryLine(brand: Brand) {
+  if (brand.lineTypes && brand.lineTypes.length > 0) return brand.lineTypes[0];
+  return '专线优化';
+}
+
+function getRefundBadgeClass(cat?: string) {
+  if (cat === '支持退款') return 'badge-verified';
+  if (cat === '不支持退款') return 'badge-danger';
+  return 'badge-warn';
+}
+---
+{brands.length === 0 ? (
+  <div class="empty-state">
+    <span class="badge badge-warn">待导入真实资料 · 当前数量：0</span>
+    <h3 style="margin-top:10px;">暂未收录机场品牌资料</h3>
+    <p>将品牌 MD 放入 <code>raw-data/brands/</code> 或 <code>raw-data/source/</code> 后执行 <code>npm run build</code> 即可自动生成页面。</p>
+  </div>
+) : (
+  <div class="dir-wrapper" data-airport-directory={compact ? 'compact' : 'full'}>
+    {!compact && (
+      <div class="dir-filters card" role="region" aria-label="机场目录筛选">
+        <div class="dir-filter-grid">
+          <div>
+            <label class="form-label" for="dir-q">搜索品牌 / 地区 / 优惠码</label>
+            <input id="dir-q" type="search" class="form-control" placeholder="例如：灵动云、VLESS、韩国、欧洲..." data-dir-q />
+          </div>
+          <div>
+            <label class="form-label" for="dir-proto">协议</label>
+            <select id="dir-proto" class="form-control" data-dir-proto>
+              <option value="all">全部协议</option>
+              <option value="VLESS">VLESS</option>
+              <option value="Shadowsocks">Shadowsocks</option>
+              <option value="Trojan">Trojan</option>
+              <option value="Hysteria2">Hysteria2</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="dir-line">线路类型</label>
+            <select id="dir-line" class="form-control" data-dir-line>
+              <option value="all">全部线路</option>
+              <option value="IEPL">IEPL 专线</option>
+              <option value="IPLC">IPLC 专线</option>
+              <option value="BGP">BGP 优化</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="dir-refund">退款政策</label>
+            <select id="dir-refund" class="form-control" data-dir-refund>
+              <option value="all">不限</option>
+              <option value="支持退款">支持退款</option>
+              <option value="需联系客服">需联系客服</option>
+              <option value="不支持退款">不支持退款</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="dir-max">最低月付上限</label>
+            <select id="dir-max" class="form-control" data-dir-max>
+              <option value="0">不限价格</option>
+              <option value="20">≤ ¥20 / 月</option>
+              <option value="25">≤ ¥25 / 月</option>
+              <option value="30">≤ ¥30 / 月</option>
+            </select>
+          </div>
+        </div>
+        <div class="dir-status-row">
+          <span data-dir-count>当前显示：{visibleBrands.length} / {brands.length} 家（编辑收录顺序 · 核对日期 {meta.sourceVerifiedAt || '2026-12-09'} · 更新日期 {meta.sourceUpdatedAt || '2026-12-23'}）</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-dir-reset>重置筛选</button>
+        </div>
+      </div>
+    )}
+
+    <div class={compact ? 'grid-4 brand-grid' : 'grid-3 brand-grid'} data-dir-grid>
+      {visibleBrands.map((brand) => {
+        const lowest = getLowestPeriodic(brand);
+        const monthlyPrice = lowest ? (lowest.cyclePriceCny / Math.max(1, lowest.cycleMonths)) : 0;
+        const primaryLine = getPrimaryLine(brand);
+        const searchHay = `${brand.name} ${brand.englishName || ''} ${brand.tagline} ${brand.regions.join(' ')} ${brand.promoCode || ''} ${brand.protocols.join(' ')} ${brand.lineTypes.join(' ')}`.toLowerCase();
+        return (
+          <article
+            class="card card-interactive brand-card"
+            data-dir-card
+            data-search={searchHay}
+            data-protocols={brand.protocols.join(',')}
+            data-lines={brand.lineTypes.join(',')}
+            data-refund={brand.refundCategory || '未公开'}
+            data-min-monthly={monthlyPrice.toFixed(2)}
+          >
+            <div class="brand-card-top">
+              <div class="brand-badges-row">
+                <span class="rank-pill">#{String(brand.rank || brand.editorialOrder).padStart(2, '0')}</span>
+                <span class="badge badge-verified">{brand.verificationStatus}</span>
+                {brand.disclosure.hasAffiliate && <span class="badge badge-sakura">含推广</span>}
+              </div>
+              <span class="brand-date">{primaryLine}</span>
+            </div>
+
+            <div class="brand-title-wrap">
+              <h3 class="card-title" style="margin:0;">
+                <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+              </h3>
+              {brand.englishName && <span class="brand-en">{brand.englishName}</span>}
+            </div>
+
+            <p class="card-text brand-verdict">{brand.verdict || brand.tagline}</p>
+
+            <div class="brand-facts">
+              <div>
+                <span class="fact-label">起步月付</span>
+                <strong class="fact-price">{lowest ? `¥${lowest.cyclePriceCny}` : '待核实'}</strong>
+                <span class="fact-sub">{lowest ? `${lowest.trafficAmount} ${lowest.trafficUnit}/${lowest.cycleLabel === '年付' ? '期' : '月'}` : ''}</span>
+              </div>
+              <div>
+                <span class="fact-label">协议 / 节点</span>
+                <strong class="fact-sm">{brand.protocols.slice(0, 2).join(' / ') || '待核实'}</strong>
+                <span class="fact-sub">{brand.nodeCount || '多地区'}</span>
+              </div>
+            </div>
+
+            <div class="brand-mini-tags">
+              {brand.promoCode && (
+                <span class="promo-pill" title={`优惠码 ${brand.promoCode}（${brand.promoDiscount || ''}）`}>
+                  码: <code>{brand.promoCode}</code> {brand.promoDiscount}
+                </span>
+              )}
+              <span class={`badge ${getRefundBadgeClass(brand.refundCategory)}`}>
+                {brand.refundCategory || '退款需咨询'}
+              </span>
+              {brand.clashSupported && <span class="badge badge-info">可导 Clash</span>}
+            </div>
+
+            <div class="brand-card-foot">
+              <a href={`/airports/${brand.slug}/`} class="btn btn-secondary btn-sm">详情与套餐</a>
+              {brand.affiliateUrl && (
+                <a
+                  href={brand.affiliateUrl}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  官网直达 ↗
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    {!compact && (
+      <div class="dir-empty" data-dir-empty hidden>
+        <p style="margin:0;color:var(--text-secondary);">没有符合当前筛选条件的品牌，请放宽协议、线路或预算限制重试。</p>
+      </div>
+    )}
+
+    {compact && brands.length > visibleBrands.length && (
+      <div class="dir-more-row">
+        <a href="/airports/" class="btn btn-primary">查看全部 {brands.length} 家已核实机场与筛选 →</a>
+        <a href="/compare/" class="btn btn-secondary">打开套餐横向对比器</a>
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  .dir-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .dir-filters {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dir-filter-grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dir-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+  }
+  .brand-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-badges-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rank-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #faf9ff;
+    background: var(--sn-night);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+  .brand-date {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--sn-purple);
+  }
+  html[data-theme="dark"] .brand-date {
+    color: var(--sn-ice);
+  }
+  .brand-title-wrap {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-en {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .brand-verdict {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .brand-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-soft);
+  }
+  .fact-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .fact-price {
+    font-size: 1.08rem;
+    color: var(--sn-purple-deep);
+  }
+  html[data-theme="dark"] .fact-price {
+    color: var(--sn-ice);
+  }
+  .fact-sm {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+  .fact-sub {
+    display: block;
+    font-size: 0.73rem;
+    color: var(--text-secondary);
+  }
+  .brand-mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .promo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+    border: 1px solid var(--border-strong);
+  }
+  html[data-theme="dark"] .promo-pill {
+    color: var(--sn-ice);
+  }
+  .promo-pill code {
+    font-family: var(--font-mono);
+    font-weight: 800;
+  }
+  .brand-card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .dir-empty {
+    padding: 28px;
+    text-align: center;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-surface);
+  }
+  .dir-more-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  @media (max-width: 1080px) {
+    .dir-filter-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .dir-filter-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-airport-directory="full"]').forEach(function (root) {
+      var qEl = root.querySelector('[data-dir-q]');
+      var protoEl = root.querySelector('[data-dir-proto]');
+      var lineEl = root.querySelector('[data-dir-line]');
+      var refundEl = root.querySelector('[data-dir-refund]');
+      var maxEl = root.querySelector('[data-dir-max]');
+      var countEl = root.querySelector('[data-dir-count]');
+      var emptyEl = root.querySelector('[data-dir-empty]');
+      var resetBtn = root.querySelector('[data-dir-reset]');
+      var cards = Array.from(root.querySelectorAll('[data-dir-card]'));
+      var total = cards.length;
+
+      function apply() {
+        var q = (qEl && qEl.value || '').trim().toLowerCase();
+        var proto = protoEl ? protoEl.value : 'all';
+        var line = lineEl ? lineEl.value : 'all';
+        var refund = refundEl ? refundEl.value : 'all';
+        var max = Number(maxEl && maxEl.value || 0);
+        var shown = 0;
+
+        cards.forEach(function (card) {
+          var hay = card.getAttribute('data-search') || '';
+          var protos = card.getAttribute('data-protocols') || '';
+          var lines = card.getAttribute('data-lines') || '';
+          var r = card.getAttribute('data-refund') || '';
+          var minM = Number(card.getAttribute('data-min-monthly') || 0);
+
+          var ok = true;
+          if (q && hay.indexOf(q) === -1) ok = false;
+          if (proto !== 'all' && protos.indexOf(proto) === -1) ok = false;
+          if (line !== 'all' && lines.indexOf(line) === -1) ok = false;
+          if (refund !== 'all' && r !== refund) ok = false;
+          if (max > 0 && minM > max) ok = false;
+
+          card.style.display = ok ? 'flex' : 'none';
+          if (ok) shown++;
+        });
+
+        if (countEl) {
+          countEl.textContent = '当前匹配：' + shown + ' / ' + total + ' 家（按编辑收录顺序展示，含推广返佣链接）';
+        }
+        if (emptyEl) emptyEl.hidden = shown > 0;
+      }
+
+      [qEl, protoEl, lineEl, refundEl, maxEl].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', apply);
+        el.addEventListener('change', apply);
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (qEl) qEl.value = '';
+          if (protoEl) protoEl.value = 'all';
+          if (lineEl) lineEl.value = 'all';
+          if (refundEl) refundEl.value = 'all';
+          if (maxEl) maxEl.value = '0';
+          apply();
+        });
+      }
+    });
+  })();
+</script>

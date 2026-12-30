@@ -1,0 +1,1175 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "serverUrl": "http://127.0.0.1:58269",
+  "viewports": {
+    "375x812": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "overflows": false
+    },
+    "390x844": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflows": false
+    },
+    "768x1024": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflows": false
+    },
+    "1024x768": {
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflows": false
+    },
+    "1440x900": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflows": false
+    }
+  },
+  "interactions": {
+    "heroH1": "FlClash 中文百科： 从认识 FlClash 到掌握全平台网络配置",
+    "xingyuPopover": true,
+    "xingyuPopoverEscClose": true,
+    "searchModalResultsForTUN": 5,
+    "searchEscClose": true,
+    "motionPausedAttr": "paused",
+    "darkThemeAttr": "dark",
+    "darkThemePersisted": true,
+    "learningPathChecked": true,
+    "airportDirectoryCardCount": 20,
+    "compareIncludesShenxing": true,
+    "downloadMacTabActive": true,
+    "downloadIosTabVisible": true,
+    "wizardReflectsFilter": true,
+    "mobileMenuOpen": true,
+    "mobileMenuEscClose": true,
+    "reducedMotionAttr": "paused"
+  },
+  "errors": [],
+  "failedAssets": [],
+  "screenshots": [
+    "reports/screenshots/01-desktop-hero-1440.png",
+    "reports/screenshots/02-desktop-full-1440.png",
+    "reports/screenshots/07-character-guide-open.png",
+    "reports/screenshots/09-dark-mode-1440.png",
+    "reports/screenshots/04-airports-desktop.png",
+    "reports/screenshots/10-brand-detail-desktop.png",
+    "reports/screenshots/11-compare-desktop.png",
+    "reports/screenshots/05-guides-article-desktop.png",
+    "reports/screenshots/06-download-desktop.png",
+    "reports/screenshots/03-mobile-home-390.png",
+    "reports/screenshots/16-risk-topic-desktop.png",
+    "reports/screenshots/17-risk-topic-mobile-375.png",
+    "reports/screenshots/18-risk-cards-mobile-375.png",
+    "reports/screenshots/19-risk-topic-1024.png",
+    "reports/screenshots/20-nav-1201.png",
+    "reports/screenshots/12-mobile-hero-375.png",
+    "reports/screenshots/13-tablet-hero-768.png",
+    "reports/screenshots/14-mobile-article-375.png",
+    "reports/screenshots/15-wiki-desktop.png",
+    "reports/screenshots/08-reduced-motion-1440.png"
+  ],
+  "routeSweep": [
+    {
+      "route": "/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 114
+    },
+    {
+      "route": "/what-is-flclash/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 117
+    },
+    {
+      "route": "/download/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/guides/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/wiki/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/troubleshooting/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/subscription-risk/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 117
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/about/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/airports/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/guides/subscription/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 117
+    },
+    {
+      "route": "/guides/windows-install/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 156
+    },
+    {
+      "route": "/guides/android-guide/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 117
+    },
+    {
+      "route": "/guides/flclash-overview/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 156
+    },
+    {
+      "route": "/guides/connection-troubleshooting/",
+      "viewport": "375x812",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 117
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 76
+    },
+    {
+      "route": "/what-is-flclash/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/download/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/guides/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/wiki/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/troubleshooting/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/subscription-risk/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/about/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/airports/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 39
+    },
+    {
+      "route": "/guides/subscription/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/guides/windows-install/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/guides/android-guide/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/guides/flclash-overview/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/guides/connection-troubleshooting/",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 78
+    },
+    {
+      "route": "/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 146
+    },
+    {
+      "route": "/what-is-flclash/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 94
+    },
+    {
+      "route": "/download/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/guides/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/wiki/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/troubleshooting/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/subscription-risk/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/about/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/airports/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 47
+    },
+    {
+      "route": "/guides/subscription/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 94
+    },
+    {
+      "route": "/guides/windows-install/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 94
+    },
+    {
+      "route": "/guides/android-guide/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 94
+    },
+    {
+      "route": "/guides/flclash-overview/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 94
+    },
+    {
+      "route": "/guides/connection-troubleshooting/",
+      "viewport": "1024x768",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 94
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 184
+    },
+    {
+      "route": "/what-is-flclash/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 113
+    },
+    {
+      "route": "/download/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/guides/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/wiki/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/troubleshooting/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/subscription-risk/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/about/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/airports/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/guides/subscription/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 56
+    },
+    {
+      "route": "/guides/windows-install/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 113
+    },
+    {
+      "route": "/guides/android-guide/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 113
+    },
+    {
+      "route": "/guides/flclash-overview/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 113
+    },
+    {
+      "route": "/guides/connection-troubleshooting/",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflows": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "h1Count": 1,
+      "h1InsideViewport": true,
+      "h1Height": 113
+    }
+  ],
+  "homeChecks": [
+    {
+      "viewport": "375x812",
+      "tocCount": 10,
+      "tocMissingTargets": [],
+      "buttons": [
+        {
+          "text": "认识 FlClash",
+          "visible": true
+        },
+        {
+          "text": "客户端下载",
+          "visible": true
+        },
+        {
+          "text": "配置教程",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "viewport": "768x1024",
+      "tocCount": 10,
+      "tocMissingTargets": [],
+      "buttons": [
+        {
+          "text": "认识 FlClash",
+          "visible": true
+        },
+        {
+          "text": "客户端下载",
+          "visible": true
+        },
+        {
+          "text": "配置教程",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "viewport": "1024x768",
+      "tocCount": 10,
+      "tocMissingTargets": [],
+      "buttons": [
+        {
+          "text": "认识 FlClash",
+          "visible": true
+        },
+        {
+          "text": "客户端下载",
+          "visible": true
+        },
+        {
+          "text": "配置教程",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "tocCount": 10,
+      "tocMissingTargets": [],
+      "buttons": [
+        {
+          "text": "认识 FlClash",
+          "visible": true
+        },
+        {
+          "text": "客户端下载",
+          "visible": true
+        },
+        {
+          "text": "配置教程",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "navChecks": [
+    {
+      "width": 375,
+      "route": "/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/subscription-risk/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/subscription-risk/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/subscription-risk/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1200,
+      "route": "/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1200,
+      "route": "/subscription-risk/",
+      "desktopVisible": false,
+      "menuButtonVisible": true,
+      "linkCount": 0,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1201,
+      "route": "/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1201,
+      "route": "/subscription-risk/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/subscription-risk/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1360,
+      "route": "/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1360,
+      "route": "/subscription-risk/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1361,
+      "route": "/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1361,
+      "route": "/subscription-risk/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "首页",
+        "首页"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/subscription-risk/",
+      "desktopVisible": true,
+      "menuButtonVisible": false,
+      "linkCount": 8,
+      "hasRiskLink": true,
+      "wrapped": false,
+      "sameRow": true,
+      "navOverlapsActions": false,
+      "navOverlapsBrand": false,
+      "actionsInside": true,
+      "headerOverflow": false,
+      "pageOverflow": false,
+      "active": [
+        "订阅链接风险专题",
+        "订阅链接风险专题"
+      ]
+    }
+  ],
+  "riskPage": {
+    "tocAndFootnoteLinks": 15,
+    "missingTargets": [],
+    "statusText": "已自查 5 / 5 项：自查完成，但这不代表链接或服务绝对安全",
+    "riskCards": 3,
+    "checkboxes": 5,
+    "sources": 5,
+    "inputsOrForms": 0,
+    "storageUnchanged": true,
+    "breadcrumb": "首页 / 订阅链接风险专题",
+    "requestsWhileChecking": 0,
+    "checkedAfterReload": 0
+  },
+  "navFailures": [],
+  "riskFailures": [],
+  "sweepFailures": [],
+  "homeFailures": []
+}

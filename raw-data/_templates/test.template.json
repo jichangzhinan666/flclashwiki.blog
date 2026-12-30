@@ -1,0 +1,21 @@
+{
+  "id": "example-brand-2026-12-29-hk",
+  "brandSlug": "example-brand",
+  "image": "/images/tests/example-brand-2026-12-29-hk.webp",
+  "caption": "示例测速图说明（使用前请确认已移除订阅链接与账号信息）",
+  "testedAt": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "location": "待填写（例如：上海 / 深圳）",
+  "isp": "待填写（例如：中国电信 / 联通 / 移动）",
+  "localBandwidth": "待填写（例如：300 Mbps 下行）",
+  "node": "待填写（例如：香港 01）",
+  "metrics": [
+    { "label": "下载速度", "value": 0, "unit": "Mbps" },
+    { "label": "延迟", "value": 0, "unit": "ms" }
+  ],
+  "sourceType": "用户提供记录",
+  "verificationStatus": "待核实",
+  "redactionConfirmed": false,
+  "sampleConditions": "单次样本，受时段、本地网络及运营商国际出口影响。",
+  "limitations": "单次测速图不能代表全年稳定性或所有地区表现。"
+}

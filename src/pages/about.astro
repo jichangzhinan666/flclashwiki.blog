@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, absoluteUrl, pageUpdated, publisherLd } from '../lib/site';
+
+const title = '关于 FlClashWiki：来源与编辑说明｜独立非官方站点';
+const description = 'FlClashWiki 是独立的 FlClash 中文技术百科，不是官方站点。本页说明建站目的、内容编辑原则、资料来源、勘误方式与商业关系披露。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: title,
+    url: absoluteUrl('/about/'),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: pageUpdated('/about/'),
+    mainEntity: publisherLd(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '关于本站', item: absoluteUrl('/about/') },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/about/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '关于本站' }]} light={true} />
+      <h1>关于 FlClashWiki：来源与编辑说明</h1>
+      <p>一个独立的 FlClash 中文技术百科：整理概念、安装、配置与排查资料，并说明每一条信息从哪里来。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow about-stack">
+      <div class="card">
+        <h2>本站是什么，不是什么</h2>
+        <p>
+          {SITE.disclaimer} 我们不使用「FlClash 官方官网」「唯一正版下载」或类似的无权声明；需要源码或安装包，请直接前往上游仓库
+          <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">{SITE.repoUrl} ↗</a>。
+        </p>
+        <p>
+          建站的目的，是让中文读者能按「认识软件 → 下载安装 → 配置订阅 → 自己排查」的顺序读到一套前后一致的资料，而不是在不同年份、不同版本的零散教程之间来回对照。
+        </p>
+        <p>
+          站内的虚拟向导角色「<strong>星语</strong>」是本站原创的导览形象，不是 FlClash 的吉祥物，也不代表真人客服。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>内容由谁撰写</h2>
+        <p>
+          站内文章统一署名「{SITE.editorName}」，不设个人作者档案。我们不使用虚构的作者姓名、头衔或从业经历；文章里也不会出现没有做过的「实测」或编造的用户评价。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>编辑原则</h2>
+        <ul>
+          <li><strong>先核对，再下结论。</strong>版本号、平台、安装包名称、内核说明等事实，以上游仓库的 README、CHANGELOG 与 Releases 为准，并在文末注明核对日期。</li>
+          <li><strong>区分版本。</strong>不同版本的界面和行为会变。文章会标明适用版本，涉及旧版本时单独说明。</li>
+          <li><strong>不确定就说不确定。</strong>查不到来源的内容不写成事实；还没有的资料标为「待补」或「待核实」，不用猜测填空。</li>
+          <li><strong>不照搬别处的文章。</strong>站内文字为原创撰写，引用上游资料时会改写为中文摘要并给出原始链接。</li>
+          <li><strong>安全优先。</strong>不建议读者关闭系统安全功能、安装来历不明的证书，也不展示真实的订阅链接、令牌或个人配置。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>资料来源</h2>
+        <ul>
+          <li><a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">concord-net/FlClash 仓库 ↗</a>：README、许可证与源码。</li>
+          <li><a href={SITE.upstreamChangelogUrl} target="_blank" rel="noopener noreferrer">上游 CHANGELOG ↗</a> 与 <a href={SITE.releasesLatestUrl} target="_blank" rel="noopener noreferrer">Releases ↗</a>：各版本的变化与安装包。</li>
+          <li><a href={SITE.upstreamSiteUrl} target="_blank" rel="noopener noreferrer">上游项目网站 ↗</a>：下载入口。</li>
+          <li><a href={SITE.mihomoWikiUrl} target="_blank" rel="noopener noreferrer">Mihomo 文档 ↗</a>：仅作为 Clash 生态配置概念的背景参考，不代表 FlClash 当前版本的行为。</li>
+          <li>机场品牌资料：由站长提供并核对，整理口径见 <a href="/methodology/">资料与测评方法</a>。</li>
+        </ul>
+        <p class="meta-line">上游资料最近核对日期：{SITE.upstreamVerifiedDate}。本页最近维护日期：{pageUpdated('/about/')}。</p>
+      </div>
+
+      <div class="card">
+        <h2>勘误与更新</h2>
+        <p>
+          发现错误或资料过期时，我们会修改对应页面，并把改动写进 <a href="/changelog/">版本与更新记录</a>。只有内容确实改动过的页面才会更新「最近更新」日期。
+        </p>
+        <p>
+          本站目前没有公开专用的联系邮箱。上游软件本身的问题与功能建议，请提交到上游仓库的
+          <a href={`${SITE.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">Issues ↗</a>，本站无法代为处理。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>商业关系披露</h2>
+        <p>
+          本站的机场目录中包含带推广关系的链接，点击并购买后本站可能获得佣金。这类链接在卡片和详情页都有标注，并使用 <code>rel="sponsored"</code>。目录顺序是编辑顺序，不是测试排名；本站目前没有发布测速或稳定性实测数据。完整规则见
+          <a href="/disclosure/">商业关联披露</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about-stack h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+  .about-stack p,
+  .about-stack ul {
+    color: var(--text-secondary);
+    margin: 0 0 12px;
+  }
+  .about-stack ul {
+    padding-left: 1.3em;
+  }
+  .about-stack li {
+    margin-bottom: 8px;
+  }
+  .about-stack .card > :last-child {
+    margin-bottom: 0;
+  }
+  .meta-line {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+</style>

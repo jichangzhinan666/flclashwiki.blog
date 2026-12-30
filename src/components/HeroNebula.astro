@@ -1,0 +1,448 @@
+---
+import platforms from '../data/normalized/platforms.json';
+---
+<section class="hero-nebula" data-hero-parallax aria-label="FlClashWiki 首页导览">
+  <!-- Background art layer (decorative, empty alt) -->
+  <picture class="hero-bg-wrap hero-bg-layer" aria-hidden="true">
+    <source media="(max-width: 680px)" srcset="/images/original/nebula-background-mobile.webp" type="image/webp" />
+    <source srcset="/images/original/nebula-background.webp" type="image/webp" />
+    <img
+      src="/images/original/nebula-background.jpg"
+      alt=""
+      class="hero-bg-img"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+
+  <!-- Left scrim ensures crisp contrast for white headline & copy -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Subtle drifting sakura petals (CSS transform/opacity only, paused via toggle or reduced motion) -->
+  <div class="hero-petals" aria-hidden="true">
+    <span class="hero-petal hero-petal--1"></span>
+    <span class="hero-petal hero-petal--2"></span>
+    <span class="hero-petal hero-petal--3"></span>
+    <span class="hero-petal hero-petal--4"></span>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span>FlClashWiki · 独立中文技术百科</span>
+      </div>
+
+      <h1 class="hero-h1">
+        <span class="hero-h1-line">FlClash 中文百科：</span>
+        <span class="hero-h1-line hero-h1-accent">从认识 FlClash 到掌握全平台网络配置</span>
+      </h1>
+
+      <p class="hero-lead">
+        全面了解 FlClash 的核心功能、工作原理、客户端下载、订阅配置、节点管理及代理规则。覆盖 Windows、macOS、Android 与 Linux，为新手及进阶用户提供系统化的中文技术指南。
+      </p>
+
+      <div class="hero-actions">
+        <a href="/what-is-flclash/" class="btn btn-primary hero-btn-main">认识 FlClash</a>
+        <a href="/download/" class="btn btn-ghost-light">客户端下载</a>
+        <a href="/guides/" class="btn btn-ghost-light">配置教程</a>
+      </div>
+
+      <div class="hero-meta">
+        <span>
+          最近已核实版本：<a href={platforms.releaseUrl} target="_blank" rel="noopener noreferrer"><strong>{platforms.latestTag}</strong></a>（上游发布页，{platforms.verifiedAt} 核对）
+        </span>
+        <span>支持平台：Windows / macOS / Android / Linux</span>
+        <span>非 FlClash 官方站点</span>
+      </div>
+    </div>
+
+    <div class="hero-character-col">
+      <div class="xingyu-stage">
+        <div class="xingyu-aura" aria-hidden="true"></div>
+        <div class="xingyu-float">
+          <img
+            src="/images/original/guide-character.webp"
+            alt="FlClashWiki 原创学习向导角色星语（虚构站内向导，非官方客服）"
+            class="xingyu-img"
+            width="640"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="xingyu-trigger"
+          data-guide-toggle
+          aria-expanded="false"
+          aria-controls="xingyu-route-popover"
+        >
+          <span class="xingyu-badge-dot" aria-hidden="true"></span>
+          <span>星语 · 新手路线</span>
+        </button>
+
+        <div class="xingyu-popover" id="xingyu-route-popover" role="region" aria-label="星语学习路线导航" hidden>
+          <div class="popover-head">
+            <div>
+              <strong>星语学习向导</strong>
+              <p>虚构站内助手 · 仅引导阅读路径</p>
+            </div>
+            <button type="button" class="popover-close" data-guide-close aria-label="收起新手路线">×</button>
+          </div>
+          <ol class="popover-links">
+            <li><a href="/what-is-flclash/"><span>01</span> 先了解 FlClash</a></li>
+            <li><a href="/download/"><span>02</span> 选择客户端平台</a></li>
+            <li><a href="/guides/subscription/"><span>03</span> 导入订阅配置</a></li>
+            <li><a href="/troubleshooting/"><span>04</span> 遇到问题先自查</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smooth gradient fade into Pearl White body -->
+  <div class="hero-bottom-fade" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero-nebula {
+    position: relative;
+    overflow: hidden;
+    background: #17152f;
+    color: #faf9ff;
+    padding: 58px 0 64px;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+  }
+  .hero-bg-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      95deg,
+      rgba(20, 18, 44, 0.9) 0%,
+      rgba(23, 21, 47, 0.78) 44%,
+      rgba(23, 21, 47, 0.36) 72%,
+      rgba(23, 21, 47, 0.24) 100%
+    );
+  }
+  .hero-petals {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+    align-items: center;
+    gap: 28px;
+  }
+  .hero-content {
+    max-width: 720px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(118, 88, 232, 0.24);
+    border: 1px solid rgba(173, 224, 245, 0.34);
+    color: #e9e4ff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f5a9d2;
+    box-shadow: 0 0 8px #f5a9d2;
+    flex-shrink: 0;
+  }
+  .hero-h1 {
+    color: #faf9ff;
+    font-size: clamp(1.95rem, 3.9vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.22;
+    margin: 0 0 18px;
+    text-shadow: 0 6px 26px rgba(10, 8, 28, 0.55);
+    text-wrap: balance;
+  }
+  .hero-h1-line {
+    display: block;
+  }
+  .hero-meta a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hero-h1-accent {
+    background: linear-gradient(100deg, #e7e1ff 0%, #8be1f6 58%, #f8b7da 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    font-size: clamp(1rem, 1.35vw, 1.14rem);
+    color: rgba(244, 241, 255, 0.92);
+    margin: 0 0 28px;
+    max-width: 580px;
+    line-height: 1.75;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .hero-btn-main {
+    padding: 12px 26px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(214, 224, 250, 0.88);
+  }
+  .hero-meta strong {
+    color: #7ad9f1;
+  }
+
+  /* Character stage on right 40-45% */
+  .hero-character-col {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+  .xingyu-stage {
+    position: relative;
+    width: min(100%, 400px);
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+  }
+  .xingyu-aura {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: 48px;
+    left: 50%;
+    margin-left: -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(122, 217, 241, 0.28) 0%, rgba(118, 88, 232, 0.22) 45%, rgba(245, 169, 210, 0) 72%);
+    pointer-events: none;
+  }
+  .xingyu-img {
+    position: relative;
+    z-index: 2;
+    max-height: 490px;
+    width: auto;
+    filter: drop-shadow(0 18px 34px rgba(10, 8, 28, 0.55));
+    user-select: none;
+  }
+  .xingyu-trigger {
+    position: absolute;
+    z-index: 4;
+    bottom: 24px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(173, 224, 245, 0.65);
+    background: rgba(23, 21, 47, 0.86);
+    color: #faf9ff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .xingyu-trigger:hover {
+    transform: translateY(-2px);
+    border-color: #f5a9d2;
+  }
+  .xingyu-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7ad9f1;
+    box-shadow: 0 0 8px #7ad9f1;
+  }
+  .xingyu-popover {
+    position: absolute;
+    z-index: 5;
+    bottom: 74px;
+    left: -150px;
+    width: min(270px, 92vw);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: rgba(23, 21, 47, 0.96);
+    border: 1px solid rgba(122, 217, 241, 0.48);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.46);
+    backdrop-filter: blur(12px);
+    color: #faf9ff;
+  }
+  .popover-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .popover-head strong {
+    font-size: 0.96rem;
+    display: block;
+    color: #faf9ff;
+  }
+  .popover-head p {
+    margin: 2px 0 0;
+    font-size: 0.76rem;
+    color: rgba(226, 222, 255, 0.76);
+  }
+  .popover-close {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #faf9ff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .popover-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .popover-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    color: #faf9ff;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .popover-links a:hover {
+    background: rgba(118, 88, 232, 0.48);
+    color: #ffffff;
+  }
+  .popover-links span {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #7ad9f1;
+    font-family: var(--font-mono);
+  }
+  .hero-bottom-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    z-index: 4;
+    background: linear-gradient(to bottom, rgba(23, 21, 47, 0) 0%, var(--hero-fade-to) 100%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 960px) {
+    .hero-nebula {
+      padding: 40px 0 58px;
+      min-height: auto;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 18, 44, 0.88) 0%,
+        rgba(23, 21, 47, 0.76) 55%,
+        rgba(23, 21, 47, 0.56) 100%
+      );
+    }
+    .hero-character-col {
+      justify-content: center;
+    }
+    .xingyu-img {
+      max-height: 360px;
+    }
+    .xingyu-trigger {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+    }
+    .xingyu-trigger:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .xingyu-popover {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 62px;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var toggle = document.querySelector('[data-guide-toggle]');
+    var popover = document.getElementById('xingyu-route-popover');
+    var closeBtn = document.querySelector('[data-guide-close]');
+    if (!toggle || !popover) return;
+
+    function setOpen(open) {
+      popover.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(popover.hidden);
+    });
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setOpen(false);
+        toggle.focus();
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !popover.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

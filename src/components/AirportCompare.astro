@@ -1,0 +1,177 @@
+---
+import type { Brand } from '../lib/types';
+
+interface Props {
+  brands: Brand[];
+}
+const { brands } = Astro.props;
+
+const compareData = brands.map((b) => {
+  const periodic = b.plans.filter((p) => p.category === 'periodic' || !p.category);
+  const lowest = [...periodic].sort(
+    (a, c) => a.cyclePriceCny / Math.max(1, a.cycleMonths) - c.cyclePriceCny / Math.max(1, c.cycleMonths)
+  )[0];
+  const annualOpt = lowest?.cycleOptions?.find((o) => o.cycleMonths === 12);
+  return {
+    slug: b.slug,
+    rank: b.rank || b.editorialOrder,
+    name: b.name,
+    englishName: b.englishName || '',
+    affiliateUrl: b.affiliateUrl || '',
+    minMonthly: lowest ? `¥${lowest.cyclePriceCny}` : '待核实',
+    minTraffic: lowest ? `${lowest.trafficAmount} ${lowest.trafficUnit}/月` : '待核实',
+    annualRef: annualOpt ? `约 ¥${(annualOpt.priceCny / 12).toFixed(2)}/月（年付 ¥${annualOpt.priceCny}）` : '以结算页为准',
+    protocols: b.protocols.join(' / ') || '待核实',
+    lines: b.lineSummary || b.lineTypes.join(' / ') || '待核实',
+    nodes: b.nodeCount || '多地区',
+    multiplier: b.multiplier || '待核实',
+    promo: b.promoCode ? `${b.promoCode}（${b.promoDiscount || ''}）` : '暂无公开优惠码',
+    clash: b.clashSupported ? '支持（联系客服获取/开通）' : '请咨询客服',
+    devices: b.deviceLimit || '以套餐为准',
+    refund: b.refundPolicy,
+    trial: b.trialPolicy || '请咨询客服',
+    payment: b.paymentMethods.join('、') || '以结算页为准',
+    verifiedAt: b.verifiedAt,
+    disclosure: b.disclosure.relationship,
+  };
+});
+
+const defaultSlugs = [
+  brands[0]?.slug || '',
+  brands[1]?.slug || '',
+  brands[2]?.slug || '',
+  '',
+];
+---
+{brands.length === 0 ? (
+  <div class="empty-state">
+    <span class="badge badge-warn">待导入品牌</span>
+    <h3 style="margin-top:10px;">套餐横向对比器当前无数据</h3>
+  </div>
+) : (
+  <div class="compare-app" data-compare-app>
+    <div class="card compare-controls">
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-secondary);">
+        从已核实的 {brands.length} 家品牌中任选 2–4 家进行横向对比（以下均为原资料核对字段；折算月价含「约」字，实付金额以结算页为准）：
+      </p>
+      <div class="compare-select-grid">
+        {[0, 1, 2, 3].map((slot) => (
+          <div>
+            <label class="form-label" for={`cmp-slot-${slot}`}>对比槽位 {slot + 1}</label>
+            <select id={`cmp-slot-${slot}`} class="form-control" data-cmp-slot={slot}>
+              {slot >= 2 && <option value="">（留空）</option>}
+              {brands.map((b) => (
+                <option value={b.slug} selected={b.slug === defaultSlugs[slot]}>
+                  #{String(b.rank || b.editorialOrder).padStart(2, '0')} {b.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="table-scroll" style="margin-top:18px;">
+      <table class="data-table" data-cmp-table>
+        <thead data-cmp-head></thead>
+        <tbody data-cmp-body></tbody>
+      </table>
+    </div>
+
+    <script type="application/json" data-cmp-data set:html={JSON.stringify(compareData)} />
+  </div>
+)}
+
+<style>
+  .compare-controls {
+    padding: 20px;
+  }
+  .compare-select-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .compare-select-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .compare-select-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-compare-app]').forEach(function (root) {
+      var dataEl = root.querySelector('[data-cmp-data]');
+      var thead = root.querySelector('[data-cmp-head]');
+      var tbody = root.querySelector('[data-cmp-body]');
+      var selects = Array.from(root.querySelectorAll('[data-cmp-slot]'));
+      if (!dataEl || !thead || !tbody) return;
+
+      var all = [];
+      try { all = JSON.parse(dataEl.textContent || '[]'); } catch (e) {}
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      var rows = [
+        { label: '起步月付价', key: 'minMonthly' },
+        { label: '起步流量', key: 'minTraffic' },
+        { label: '年付折算参考', key: 'annualRef' },
+        { label: '协议', key: 'protocols' },
+        { label: '线路类型', key: 'lines' },
+        { label: '节点数', key: 'nodes' },
+        { label: '倍率', key: 'multiplier' },
+        { label: '优惠码', key: 'promo' },
+        { label: 'FlClash / Clash 导入', key: 'clash' },
+        { label: '设备数限制', key: 'devices' },
+        { label: '退款政策', key: 'refund' },
+        { label: '免费试用', key: 'trial' },
+        { label: '付款方式', key: 'payment' },
+        { label: '核对日期', key: 'verifiedAt' },
+        { label: '商业关联', key: 'disclosure' },
+      ];
+
+      function render() {
+        var chosen = selects
+          .map(function (sel) { return all.find(function (x) { return x.slug === sel.value; }); })
+          .filter(Boolean);
+
+        if (chosen.length === 0) {
+          thead.innerHTML = '';
+          tbody.innerHTML = '<tr><td>请至少选择一个品牌进行对比。</td></tr>';
+          return;
+        }
+
+        thead.innerHTML = '<tr><th style="min-width:140px;">对比维度</th>' +
+          chosen.map(function (b) {
+            return '<th><a href="/airports/' + esc(b.slug) + '/">' + esc(b.name) + '</a>' +
+              (b.englishName ? '<div style="font-size:0.74rem;font-weight:500;color:var(--text-muted);">' + esc(b.englishName) + '</div>' : '') +
+              '</th>';
+          }).join('') + '</tr>';
+
+        tbody.innerHTML = rows.map(function (r) {
+          return '<tr><td><strong>' + esc(r.label) + '</strong></td>' +
+            chosen.map(function (b) {
+              return '<td>' + esc(b[r.key] || '待核实') + '</td>';
+            }).join('') + '</tr>';
+        }).join('') +
+        '<tr><td><strong>操作入口</strong></td>' +
+        chosen.map(function (b) {
+          return '<td><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            '<a class="btn btn-secondary btn-sm" href="/airports/' + esc(b.slug) + '/">详情</a>' +
+            (b.affiliateUrl ? '<a class="btn btn-primary btn-sm" href="' + esc(b.affiliateUrl) + '" target="_blank" rel="sponsored noopener noreferrer">官网 ↗</a>' : '') +
+            '</div></td>';
+        }).join('') + '</tr>';
+      }
+
+      selects.forEach(function (s) { s.addEventListener('change', render); });
+      render();
+    });
+  })();
+</script>

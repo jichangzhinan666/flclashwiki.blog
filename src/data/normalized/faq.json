@@ -1,0 +1,106 @@
+[
+  {
+    "id": "faq-free",
+    "home": true,
+    "topic": "基础认知",
+    "question": "FlClash 是免费软件吗？",
+    "answer": "FlClash 客户端以 GPL-3.0 协议开源，上游 README 写明开源无广告，从上游发布页获取安装包不需要付费。机场套餐是另一回事：线路与流量由第三方服务商提供并按各自的价格收费，和客户端本身是否免费没有关系。",
+    "relatedUrl": "/what-is-flclash/",
+    "relatedLabel": "了解 FlClash 是什么"
+  },
+  {
+    "id": "faq-free-nodes",
+    "home": true,
+    "topic": "基础认知",
+    "question": "FlClash 自带节点或机场订阅吗？",
+    "answer": "不自带。FlClash 是读取配置、调用内核并提供操作界面的客户端，本身不提供线路。首次打开时没有任何节点属于正常现象，你需要自行准备有权使用、来源可信并且与当前版本兼容的订阅或本地配置文件。",
+    "relatedUrl": "/guides/subscription/",
+    "relatedLabel": "查看订阅导入教程"
+  },
+  {
+    "id": "faq-platforms",
+    "home": true,
+    "topic": "下载与平台",
+    "question": "FlClash 支持哪些系统？",
+    "answer": "以实际版本的上游发布说明为准。2026-12-30 核对上游 README，列出的平台是 Android、Windows 10 及以上、macOS 12 及以上和 Linux，桌面端同时提供 x64 与 ARM64 版本。",
+    "relatedUrl": "/download/",
+    "relatedLabel": "查看各平台安装包"
+  },
+  {
+    "id": "faq-ios",
+    "home": true,
+    "topic": "下载与平台",
+    "question": "FlClash 支持 iPhone 或 iPad 吗？",
+    "answer": "2026-12-30 核对的上游平台列表里没有 iOS，v0.9.7 发布页也没有 iOS 安装包，所以本站不提供任何所谓的 iOS 下载入口。遇到声称提供「FlClash iOS 版」的网站，请先确认它是不是把其他软件贴上了 FlClash 的名字。",
+    "relatedUrl": "/download/",
+    "relatedLabel": "查看已核对的平台列表"
+  },
+  {
+    "id": "faq-sub-fail",
+    "home": true,
+    "topic": "订阅与配置",
+    "question": "为什么 FlClash 订阅导入失败？",
+    "answer": "常见原因有四类：链接复制不完整或已经失效；服务端返回的不是当前客户端能读取的配置格式；网络请求本身出错（超时、证书或被拦截）；配置内容没有通过校验。先看客户端给出的具体报错再对号入座，排查和求助时不要公开带 token 的订阅链接。",
+    "relatedUrl": "/guides/subscription/",
+    "relatedLabel": "订阅导入失败的排查方法"
+  },
+  {
+    "id": "faq-delay-ok-no-connect",
+    "home": true,
+    "topic": "故障排查",
+    "question": "为什么节点延迟正常却无法连接？",
+    "answer": "延迟测试只说明测试请求能在某个时刻通过该节点得到响应，不代表你要访问的服务也能连通。还需要检查请求是否命中了预期的规则与代理组、DNS 解析是否正常、服务端是否限制了目标站点，以及当前网络环境是否稳定。",
+    "relatedUrl": "/guides/connection-troubleshooting/",
+    "relatedLabel": "按步骤排查无法连接"
+  },
+  {
+    "id": "faq-tun-vs-sys",
+    "home": true,
+    "topic": "故障排查",
+    "question": "系统代理与 TUN 模式有什么区别？",
+    "answer": "系统代理只对读取系统代理设置的应用生效，改动小、容易恢复；TUN 通过虚拟网络接口在更底层接管流量，覆盖范围更大，但需要系统授权，也更容易与其他 VPN 或安全软件冲突。两者的具体行为随系统与版本不同，按实际需要选择即可。",
+    "relatedUrl": "/guides/system-proxy-and-tun/",
+    "relatedLabel": "对比两种接入方式"
+  },
+  {
+    "id": "faq-core",
+    "home": true,
+    "topic": "基础认知",
+    "question": "FlClash 与 Mihomo 是同一个软件吗？",
+    "answer": "不是。FlClash 是图形界面客户端，Mihomo（原 Clash.Meta）是代理内核项目。FlClash 的旧版本使用 Mihomo 内核，上游更新日志记录 v0.9.6 起改用 Concord 内核。查阅教程时要留意它对应的是哪个版本。",
+    "relatedUrl": "/guides/flclash-overview/",
+    "relatedLabel": "了解内核的变化"
+  },
+  {
+    "id": "faq-official",
+    "topic": "基础认知",
+    "question": "FlClashWiki 是 FlClash 的官方网站吗？",
+    "answer": "不是。flclashwiki.blog 是独立的中文学习与资料百科，不是 FlClash 开发团队或发行方，也不托管客户端安装包、不出售代理节点。站内的客户端下载入口都指向上游 GitHub 仓库与项目网站。",
+    "relatedUrl": "/about/",
+    "relatedLabel": "关于本站与独立声明"
+  },
+  {
+    "id": "faq-repo",
+    "topic": "下载与平台",
+    "question": "旧的 chen08209/FlClash 链接还能用吗？",
+    "answer": "2026-12-30 实测，访问 https://github.com/chen08209/FlClash 会返回 301 并跳转到 https://github.com/concord-net/FlClash。下载前仍建议核对仓库名称、版本标签与 SHA256SUMS 文件。",
+    "relatedUrl": "/download/",
+    "relatedLabel": "前往客户端下载总览"
+  },
+  {
+    "id": "faq-sub-safety",
+    "topic": "订阅与配置",
+    "question": "可以把私有订阅链接贴到在线转换器或公开群聊里吗？",
+    "answer": "不建议。订阅链接通常包含你的个人身份令牌（token），泄露后别人可以使用你的套餐流量。需要别人帮忙排查时，先把链接里的令牌、节点地址和密码替换成占位符。",
+    "relatedUrl": "/guides/subscription/",
+    "relatedLabel": "阅读订阅安全说明"
+  },
+  {
+    "id": "faq-airports-ranking",
+    "topic": "机场选购",
+    "question": "本站的机场目录是实测排名吗？",
+    "answer": "不是。目录整理自站长提供并核对过的品牌资料，卡片顺序是编辑顺序，带推广关系的链接都有标注。本站目前没有发布测速或稳定性实测数据，相关栏目保持「待补」状态，请不要把目录顺序理解为速度或质量排名。",
+    "relatedUrl": "/disclosure/",
+    "relatedLabel": "查看商业关联披露"
+  }
+]

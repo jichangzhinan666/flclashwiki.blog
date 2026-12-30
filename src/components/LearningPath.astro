@@ -1,0 +1,221 @@
+---
+const STEPS = [
+  {
+    id: 'step-install',
+    num: '01',
+    title: '下载与安装',
+    desc: '确认系统与 CPU 架构，仅从维护者 GitHub Releases 获取安装包。',
+    href: '/download/',
+    cta: '选择系统',
+  },
+  {
+    id: 'step-profile',
+    num: '02',
+    title: '认识 Profile',
+    desc: '区分客户端、订阅链接与 YAML 配置文件，妥善保管私有令牌。',
+    href: '/guides/subscription/',
+    cta: '阅读订阅指南',
+  },
+  {
+    id: 'step-rules',
+    num: '03',
+    title: '代理组与规则',
+    desc: '理解规则、全局与直连三种模式，以及策略组如何分流流量。',
+    href: '/guides/rules-and-modes/',
+    cta: '学习规则原理',
+  },
+  {
+    id: 'step-mode',
+    num: '04',
+    title: '系统代理与 TUN',
+    desc: '了解常规应用与命令行/游戏的接入边界，按需开启虚拟网卡。',
+    href: '/guides/system-proxy-and-tun/',
+    cta: '查看模式边界',
+  },
+  {
+    id: 'step-fix',
+    num: '05',
+    title: '四层故障排查',
+    desc: '遇到断连先从客户端、配置、网络、服务四层做可逆检查。',
+    href: '/troubleshooting/',
+    cta: '进入排错手册',
+  },
+];
+---
+<div class="learning-path" data-learning-path>
+  <div class="lp-track">
+    {STEPS.map((step) => (
+      <div class="lp-card" data-lp-step={step.id}>
+        <div class="lp-top">
+          <span class="lp-num">{step.num}</span>
+          <label class="lp-check-label">
+            <input type="checkbox" class="lp-check" data-lp-check={step.id} />
+            <span>已读</span>
+          </label>
+        </div>
+        <h3 class="lp-title">{step.title}</h3>
+        <p class="lp-desc">{step.desc}</p>
+        <a href={step.href} class="lp-link">{step.cta} →</a>
+      </div>
+    ))}
+  </div>
+  <div class="lp-progress-row">
+    <span data-lp-summary>当前进度：0 / 5（仅保存在本地浏览器，不上传服务器）</span>
+    <button type="button" class="btn btn-secondary btn-sm" data-lp-reset>重置进度</button>
+  </div>
+</div>
+
+<style>
+  .learning-path {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .lp-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .lp-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 18px 16px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .lp-card.is-done {
+    border-color: var(--status-verified-bd);
+    background: linear-gradient(180deg, var(--status-verified-bg) 0%, var(--bg-surface) 44%);
+  }
+  .lp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lp-num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--sn-purple);
+    background: var(--sn-purple-soft);
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+  }
+  html[data-theme="dark"] .lp-num {
+    color: var(--sn-ice);
+  }
+  .lp-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .lp-check {
+    accent-color: var(--sn-purple);
+    width: 15px;
+    height: 15px;
+  }
+  .lp-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 4px 0 0;
+  }
+  .lp-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+    flex: 1;
+  }
+  .lp-link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .lp-progress-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 1100px) {
+    .lp-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .lp-track {
+      grid-template-columns: 1fr;
+    }
+    .lp-card {
+      padding-left: 20px;
+      border-left: 4px solid var(--sn-purple);
+    }
+    .lp-card.is-done {
+      border-left-color: var(--status-verified-fg);
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var KEY = 'flclashwiki-learning-progress';
+    var root = document.querySelector('[data-learning-path]');
+    if (!root) return;
+    var checks = root.querySelectorAll('[data-lp-check]');
+    var summary = root.querySelector('[data-lp-summary]');
+    var resetBtn = root.querySelector('[data-lp-reset]');
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function save(state) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function sync(state) {
+      var doneCount = 0;
+      checks.forEach(function (chk) {
+        var id = chk.getAttribute('data-lp-check');
+        var done = Boolean(state[id]);
+        chk.checked = done;
+        var card = chk.closest('.lp-card');
+        if (card) card.classList.toggle('is-done', done);
+        if (done) doneCount++;
+      });
+      if (summary) {
+        summary.textContent = '当前进度：' + doneCount + ' / ' + checks.length + '（仅保存在本地浏览器，不上传服务器）';
+      }
+    }
+
+    var state = load();
+    sync(state);
+
+    checks.forEach(function (chk) {
+      chk.addEventListener('change', function () {
+        var id = chk.getAttribute('data-lp-check');
+        state[id] = chk.checked;
+        save(state);
+        sync(state);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = {};
+        save(state);
+        sync(state);
+      });
+    }
+  })();
+</script>

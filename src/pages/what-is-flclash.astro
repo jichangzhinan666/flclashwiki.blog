@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE, absoluteUrl, pageUpdated, publisherLd } from '../lib/site';
+import platformsData from '../data/normalized/platforms.json';
+
+const path = '/what-is-flclash/';
+const title = 'FlClash 是什么？功能、原理及使用场景 - FlClashWiki';
+const h1 = 'FlClash 是什么？从客户端、代理内核到订阅节点的完整中文介绍';
+const description = 'FlClash 是开源的跨平台代理客户端，不是提供线路的机场。本文说明客户端、内核、订阅与节点各自负责什么，它如何工作、适合谁用，以及使用前要注意的安全事项。';
+const publishedAt = '2026-12-29';
+const updatedAt = pageUpdated(path);
+
+const toc = [
+  { href: '#definition', label: '一句话定义' },
+  { href: '#roles', label: '四个角色各管什么' },
+  { href: '#how', label: '它是怎么工作的' },
+  { href: '#difference', label: '与容易混淆的概念的区别' },
+  { href: '#who', label: '适合谁，不适合谁' },
+  { href: '#safety', label: '使用前的安全注意事项' },
+  { href: '#next', label: '延伸阅读' },
+];
+
+const faqs = [
+  {
+    q: 'FlClash 需要付费吗？',
+    a: '客户端本身以 GPL-3.0 协议开源，上游 README 写明开源无广告，从上游发布页下载不需要付费。需要另外准备的是配置或订阅，第三方机场的套餐按各自的价格收费。',
+  },
+  {
+    q: '为什么旧文章说 FlClash 基于 Mihomo，新文档却写 Concord？',
+    a: '两种说法对应不同时期。上游更新日志里，较早的版本记录的是 mihomo 内核升级；v0.9.6（2026-12-15）的发布说明写明改用 Concord 内核。阅读教程时请先确认它针对的版本。',
+  },
+  {
+    q: '有网站说「FlClash 自带免费高速节点」，可信吗？',
+    a: '不可信。上游客户端不附带任何节点或流量。声称自带节点的安装包往往是被重新打包过的版本，来源和内容都无法确认，不建议安装。',
+  },
+  {
+    q: '不懂 YAML 能用 FlClash 吗？',
+    a: '日常使用不需要手写配置：导入服务商提供的订阅或一份现成的配置文件，在界面上切换代理组即可。只有在自定义规则或排查配置错误时，才需要看懂配置的基本结构。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl(SITE.defaultOgImage),
+    inLanguage: 'zh-CN',
+    datePublished: publishedAt,
+    dateModified: updatedAt,
+    author: { '@type': 'Organization', name: SITE.editorName, url: absoluteUrl('/about/') },
+    publisher: publisherLd(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'FlClash 是什么', item: absoluteUrl(path) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath={path} ogType="article" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'FlClash 是什么' }]} light={true} />
+      <h1>{h1}</h1>
+      <p>
+        先把软件、内核、订阅和节点分清楚，后面的下载、配置和排查都会容易得多。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container wiki-layout">
+      <article class="card wiki-article">
+        <dl class="article-meta">
+          <div><dt>作者</dt><dd><a href="/about/">{SITE.editorName}</a></dd></div>
+          <div><dt>发布日期</dt><dd><time datetime={publishedAt}>{publishedAt}</time></dd></div>
+          <div><dt>最近更新</dt><dd><time datetime={updatedAt}>{updatedAt}</time></dd></div>
+          <div><dt>适用版本</dt><dd>FlClash {platformsData.latestTag}</dd></div>
+        </dl>
+
+        <div class="prose">
+          <h2 id="definition">一句话定义</h2>
+          <p>
+            <strong>FlClash 是一款开源的跨平台网络代理客户端。</strong>它读取你提供的配置，把里面的节点、代理组和规则交给代理内核去执行，并用图形界面把运行状态展示出来。上游 README 对它的描述是「基于 Concord 内核的多平台代理客户端，简单易用，开源无广告」，以 {platformsData.license} 协议发布，支持 Android、Windows、macOS 和 Linux。
+          </p>
+          <p>
+            同样重要的是它<strong>不是</strong>什么：FlClash 不是机场，不提供网络线路，不附带节点和流量，也不替任何订阅服务做担保。第一次打开时界面里没有节点，这是正常现象，说明你还没有导入配置。
+          </p>
+
+          <h2 id="roles">四个角色各管什么</h2>
+          <p>
+            使用代理客户端时，总会碰到四样东西。它们名字相近、经常一起出现，但各自负责的事情完全不同。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>角色</th><th>负责什么</th><th>不负责什么</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>客户端（FlClash）</strong></td>
+                  <td>导入和管理配置、切换代理组、显示请求与日志、备份与恢复、向系统申请接管流量的权限</td>
+                  <td>不提供线路，不决定线路的速度和稳定性</td>
+                </tr>
+                <tr>
+                  <td><strong>内核（当前为 Concord）</strong></td>
+                  <td>解析配置、按规则判断每条连接的去向、与节点建立连接、处理 DNS</td>
+                  <td>不负责界面，也管不了服务端的线路质量</td>
+                </tr>
+                <tr>
+                  <td><strong>配置与订阅</strong></td>
+                  <td>描述有哪些节点、怎么分组、按什么规则分流；订阅链接用来定期获取这份配置</td>
+                  <td>它只是一份资料，本身不会「连接」任何东西</td>
+                </tr>
+                <tr>
+                  <td><strong>节点与服务商</strong></td>
+                  <td>提供实际的线路出口、流量、账号和售后</td>
+                  <td>不能代表客户端项目，也不对客户端的功能负责</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            记住这张表，很多问题会变得容易判断：界面按钮找不到，是客户端版本的问题；配置导入时报错，多半是配置内容与内核不匹配；节点全部超时而换一份配置就正常，问题在服务端。更细的术语解释见 <a href="/wiki/">技术百科</a>。
+          </p>
+
+          <h2 id="how">它是怎么工作的</h2>
+          <p>
+            以在浏览器里打开一个网页为例，一条请求会依次经过下面几步：
+          </p>
+          <ol>
+            <li><strong>请求进入客户端。</strong>桌面系统上，请求可以通过系统代理或 TUN 进入；Android 上通过系统的 VPN 接口进入。具体走哪种方式取决于平台和你的设置。</li>
+            <li><strong>内核匹配规则。</strong>内核拿到目标地址后，按配置里规则的书写顺序逐条比对，命中第一条就停止。</li>
+            <li><strong>确定出口。</strong>规则的结果要么是直连，要么是某个代理组；代理组再按手动选择或自动测速等策略给出一个具体节点。</li>
+            <li><strong>建立连接并返回。</strong>请求经选定的出口到达目标服务，响应沿原路返回。</li>
+          </ol>
+          <p>
+            上游 README 列出的功能大致对应这条路径上的各个环节：通过订阅链接或文件导入配置，内置编辑器、覆写脚本与自定义规则；规则分流、代理组和延迟测试；系统代理与 TUN 模式；连接、请求、DNS 查询和日志的实时查看；通过 WebDAV 或本地文件备份与恢复。更完整的原理说明见
+            <a href="/guides/flclash-overview/">FlClash 工作原理详解</a>。
+          </p>
+
+          <h2 id="difference">与容易混淆的概念的区别</h2>
+          <ul>
+            <li><strong>与机场的区别：</strong>机场是出售线路的服务，FlClash 是使用线路的工具。安装 FlClash 不会让你获得任何线路，购买机场套餐也不等于获得了 FlClash 的技术支持。</li>
+            <li><strong>与 Clash 的区别：</strong>Clash 最初是一个规则代理内核项目，后来成了一类配置写法和周边工具的统称。名字里带 Clash 的软件很多，它们不是同一个程序，功能和支持的配置也不尽相同。</li>
+            <li><strong>与 Mihomo（Clash.Meta）的区别：</strong>Mihomo 是内核项目，没有 FlClash 这样的图形界面。FlClash 的旧版本使用它作为内核。</li>
+            <li><strong>与 Concord 的区别：</strong>Concord 是上游当前标明的内核，FlClash 是套在它外面的客户端。更新日志记录 v0.9.6 起改用 Concord，并列出了少数不再支持的旧配置项。</li>
+            <li><strong>与 VPN 的区别：</strong>在 Android 上 FlClash 借用系统的 VPN 接口接管流量，所以状态栏会出现 VPN 标志，但它按规则分流，而不是把所有流量都送进同一条隧道。</li>
+          </ul>
+          <p>
+            不同时期的教程常把这些名字混着用。判断一篇教程是否适用于你，最可靠的办法是看它针对的版本号，再对照
+            <a href="/changelog/">版本记录与上游发布说明</a>。
+          </p>
+
+          <h2 id="who">适合谁，不适合谁</h2>
+          <p>
+            <strong>比较适合：</strong>已经有一份可信的订阅或配置，希望在电脑和 Android 设备上用同一款客户端管理的人；想看清每条请求走了哪条规则、哪个出口的人；愿意花一点时间理解代理组和规则的人。
+          </p>
+          <p>
+            <strong>可能不适合：</strong>只用 iPhone 或 iPad 的人（上游平台列表里没有 iOS）；希望安装后不做任何配置就能使用的人；所在组织的设备或网络不允许自行安装代理软件的人，这种情况请先遵守所在单位的规定。
+          </p>
+
+          <h2 id="safety">使用前的安全注意事项</h2>
+          <ul>
+            <li><strong>只从上游获取安装包。</strong>入口是 <a href={SITE.upstreamSiteUrl} target="_blank" rel="noopener noreferrer">上游项目网站</a> 与 <a href={SITE.releasesLatestUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a>，下载后可以用发布页的校验文件核对哈希。</li>
+            <li><strong>订阅链接等同于账号凭据。</strong>链接里通常带有个人令牌，不要贴到公开群聊、论坛或来历不明的在线转换工具里。更完整的说明见 <a href="/subscription-risk/">订阅链接风险专题</a>。</li>
+            <li><strong>配置来源要可信。</strong>配置决定了你的流量交给谁转发。来历不明的配置可能把流量导向未知的服务器。</li>
+            <li><strong>代理不等于匿名。</strong>访问 HTTPS 网站时内容是加密的，但线路的提供者仍然知道你连接了哪些地址。</li>
+            <li><strong>改动之前留好退路。</strong>修改规则或开启 TUN 之前，先记下原来的设置或做一次备份，出问题时可以恢复。</li>
+          </ul>
+
+          <h2 id="next">延伸阅读</h2>
+          <ul>
+            <li>准备安装：<a href="/download/">FlClash 客户端下载与系统兼容性</a></li>
+            <li>第一次使用：<a href="/guides/getting-started/">新手入门路径</a>、<a href="/guides/subscription/">订阅导入与更新教程</a></li>
+            <li>想了解内核：<a href="/guides/flclash-overview/">Clash.Meta、Mihomo 与 Concord 为什么不能混为一谈</a></li>
+            <li>连接出了问题：<a href="/troubleshooting/">常见故障及排查指南</a></li>
+          </ul>
+        </div>
+
+        <div class="article-extra">
+          <h2>参考来源与核验记录</h2>
+          <ul>
+            <li><a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">concord-net/FlClash 仓库与 README ↗</a> — 功能、平台与许可证说明，{SITE.upstreamVerifiedDate} 核对</li>
+            <li><a href={SITE.upstreamChangelogUrl} target="_blank" rel="noopener noreferrer">上游 CHANGELOG ↗</a> — v0.9.6 内核切换与不再支持的配置项，{SITE.upstreamVerifiedDate} 核对</li>
+          </ul>
+        </div>
+
+        <div class="article-extra">
+          <h2>本篇常见问题</h2>
+          <FaqAccordion items={faqs} />
+        </div>
+      </article>
+
+      <aside class="wiki-toc" aria-label="文章目录">
+        <div class="wiki-toc-box">
+          <h2>本页目录</h2>
+          <ul>
+            {toc.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wiki-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 28px;
+    align-items: start;
+  }
+  .wiki-article {
+    padding: 34px 36px;
+  }
+  .wiki-article .prose {
+    max-width: 46em;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0 0 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .article-meta dt {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .article-meta dd {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .prose .table-wrap table {
+    display: table;
+    min-width: 560px;
+  }
+  .article-extra {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .article-extra h2 {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+  .article-extra ul {
+    margin: 0;
+    padding-left: 1.3em;
+    color: var(--text-secondary);
+  }
+  .article-extra li {
+    margin-bottom: 6px;
+  }
+  .wiki-toc {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+  }
+  .wiki-toc-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .wiki-toc-box h2 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .wiki-toc-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+  .wiki-toc-box a {
+    display: block;
+    padding: 3px 6px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+  }
+  .wiki-toc-box a:hover {
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+  }
+  html[data-theme="dark"] .wiki-toc-box a:hover {
+    color: var(--sn-ice);
+  }
+  @media (max-width: 1024px) {
+    .wiki-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wiki-article {
+      padding: 24px 20px;
+    }
+    .wiki-toc {
+      order: -1;
+      position: static;
+    }
+  }
+</style>

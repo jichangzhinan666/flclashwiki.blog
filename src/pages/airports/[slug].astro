@@ -1,0 +1,379 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import brandsData from '../../data/normalized/brands.json';
+import { absoluteUrl } from '../../lib/site';
+import { formatCycleOptions, getAmortizedHint } from '../../lib/pricing';
+import type { Brand } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const all = brandsData as Brand[];
+  return all.map((brand) => {
+    return {
+      params: { slug: brand.slug },
+      props: { brand, allBrands: all },
+    };
+  });
+}
+
+interface Props {
+  brand: Brand;
+  allBrands: Brand[];
+}
+const { brand, allBrands } = Astro.props;
+
+const periodicPlans = brand.plans.filter((p) => p.category === 'periodic' || !p.category);
+const annualMiniPlans = brand.plans.filter((p) => p.category === 'annualMini');
+const oneTimePlans = brand.plans.filter((p) => p.category === 'oneTime');
+const customPlans = brand.plans.filter((p) => p.category === 'custom');
+
+const lowestPeriodic = [...periodicPlans].sort(
+  (a, b) => a.cyclePriceCny / Math.max(1, a.cycleMonths) - b.cyclePriceCny / Math.max(1, b.cycleMonths)
+)[0];
+
+const priceHeadline = lowestPeriodic
+  ? `月付 ¥${lowestPeriodic.cyclePriceCny} 起`
+  : brand.plans[0]
+    ? `¥${brand.plans[0].cyclePriceCny} 起`
+    : '套餐核验';
+const lineHeadline = brand.lineTypes[0] || '专线优化';
+const promoBit = brand.promoCode ? `优惠码 ${brand.promoCode}` : '套餐与订阅说明';
+
+const englishSuffix = brand.englishName ? '（' + brand.englishName + '）' : '';
+const protocolText = brand.protocols.length ? brand.protocols.join(' / ') : '以结算页为准';
+const lineText = brand.lineSummary || lineHeadline;
+const title = `${brand.name} × FlClash 机场资料｜${lineHeadline}${priceHeadline}与${promoBit} - FlClashWiki`;
+const description = `${brand.name}${englishSuffix} FlClash 适配与套餐核验：${lineText}，${priceHeadline}，协议支持 ${protocolText}。含优惠码、Clash 导入步骤、退款与试用规则（核对 ${brand.verifiedAt}）。`;
+
+const adjacentBrands = allBrands
+  .filter((b) => b.slug !== brand.slug)
+  .slice(Math.max(0, (brand.rank || 1) - 2), Math.max(3, (brand.rank || 1) + 2))
+  .slice(0, 3);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: absoluteUrl(`/airports/${brand.slug}/`),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: brand.updatedAt || brand.verifiedAt,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '机场推荐', item: absoluteUrl('/airports/') },
+      { '@type': 'ListItem', position: 3, name: brand.name, item: absoluteUrl(`/airports/${brand.slug}/`) },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath={`/airports/${brand.slug}/`} jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '机场推荐', href: '/airports/' }, { label: brand.name }]} light={true} />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span class="badge badge-info">收录顺序 #{String(brand.rank || brand.editorialOrder).padStart(2, '0')}</span>
+        <span class="badge badge-verified">{brand.verificationStatus}（{brand.verifiedAt} 核对）</span>
+        <span class="badge badge-sakura">更新 {brand.updatedAt || brand.verifiedAt}</span>
+        {brand.disclosure.hasAffiliate && <span class="badge badge-warn">含推广返佣</span>}
+      </div>
+      <h1>{brand.name}{englishSuffix} × FlClash 套餐与订阅指南</h1>
+      <p>
+        {brand.name} 是一家{brand.founded ? '成立于 ' + brand.founded + ' 的' : ''}{lineHeadline}服务商，{priceHeadline}，支持 {protocolText}。本页整理经核对的 FlClash / Clash 兼容方法、套餐与价格明细、优惠码及退款与试用条款。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+        {brand.affiliateUrl && (
+          <a
+            href={brand.affiliateUrl}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="btn btn-primary"
+          >
+            前往 {brand.name} 官网（推广）↗
+          </a>
+        )}
+        <a href="#plans" class="btn btn-ghost-light">查看套餐与价格</a>
+        <a href="#clash" class="btn btn-ghost-light">FlClash / Clash 导入步骤</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- 商业关联披露 -->
+      <div class="callout callout-info" style="margin-bottom:28px;">
+        <strong>商业关联披露（{brand.disclosure.relationship}）：</strong>
+        {brand.disclosure.note}
+        {brand.verificationBasis && <span style="display:block;margin-top:4px;font-size:0.86rem;">{brand.verificationBasis}</span>}
+      </div>
+
+      <!-- 一句话结论 / 适合谁 / 不太适合谁 -->
+      <div class="grid-3" style="margin-bottom:36px;">
+        <div class="card">
+          <span class="badge badge-info">编辑摘要</span>
+          <h2 style="font-size:1.15rem;margin:10px 0 8px;">核心判断与起步建议</h2>
+          <p style="margin:0 0 10px;color:var(--text-secondary);font-size:0.93rem;">{brand.verdict || brand.tagline}</p>
+          {brand.firstBuyAdvice && (
+            <p style="margin:0;padding:10px 12px;border-radius:10px;background:var(--bg-surface-soft);font-size:0.88rem;color:var(--text-primary);">
+              <strong>首次怎么选：</strong>{brand.firstBuyAdvice}
+            </p>
+          )}
+        </div>
+
+        <div class="card">
+          <span class="badge badge-verified">适合人群</span>
+          <h2 style="font-size:1.15rem;margin:10px 0 8px;">适合谁？</h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;">{brand.fitFor || brand.positioning}</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn">限制与不足</span>
+          <h2 style="font-size:1.15rem;margin:10px 0 8px;">不太适合谁？</h2>
+          {brand.cons.length > 0 ? (
+            <ul style="margin:0;padding-left:1.25em;color:var(--text-secondary);font-size:0.93rem;">
+              {brand.cons.map((c) => <li style="margin-bottom:6px;">{c}</li>)}
+            </ul>
+          ) : (
+            <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;">{brand.notFitFor || '详见退款与地区限制说明。'}</p>
+          )}
+        </div>
+      </div>
+
+      <!-- 关键字段速览 -->
+      <div class="grid-4" style="margin-bottom:36px;">
+        <div class="card stat-card">
+          <span class="stat-label">线路与协议</span>
+          <strong class="stat-val">{brand.protocols.join(' / ') || '以结算页为准'}</strong>
+          <span class="stat-sub">{brand.lineSummary}</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">节点与倍率</span>
+          <strong class="stat-val">{brand.nodeCount || '多地区'}</strong>
+          <span class="stat-sub">{brand.multiplier}</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">优惠码与折扣</span>
+          <strong class="stat-val">
+            {brand.promoCode ? <code>{brand.promoCode}</code> : '暂无'}
+            {brand.promoDiscount ? ` · ${brand.promoDiscount}` : ''}
+          </strong>
+          <span class="stat-sub">实付金额以结算页为准</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">退款与试用</span>
+          <strong class="stat-val">{brand.refundCategory || '需联系客服'}</strong>
+          <span class="stat-sub">{brand.trialPolicy}</span>
+        </div>
+      </div>
+
+      <!-- FlClash / Clash 兼容与导入 -->
+      <div class="card" id="clash" style="margin-bottom:32px;scroll-margin-top:90px;">
+        <h2 style="font-size:1.35rem;margin-bottom:10px;">{brand.name} 支持 FlClash / Clash 吗？怎么导入订阅？</h2>
+        <div class="grid-2" style="gap:18px;">
+          <div>
+            <ul style="margin:0;padding-left:1.3em;color:var(--text-secondary);font-size:0.95rem;">
+              <li style="margin-bottom:6px;"><strong>Clash / FlClash 兼容：</strong>{brand.clashSupported ? '支持（配合兼容订阅导入）' : '请以客服说明为准'}</li>
+              <li style="margin-bottom:6px;"><strong>设备数：</strong>{brand.deviceLimit || '以套餐说明为准'}</li>
+              <li style="margin-bottom:6px;"><strong>支持系统：</strong>{brand.supportedOs || 'Windows / macOS / Android / iOS'}</li>
+              <li style="margin-bottom:6px;"><strong>下载渠道安全：</strong>{brand.downloadChannel || '仅限官网下载，勿购来历不明的订阅链接。'}</li>
+            </ul>
+          </div>
+          <div class="callout" style="background:var(--bg-surface-soft);">
+            <strong>订阅链接获取与导入提醒：</strong>
+            <p style="margin:6px 0 8px;font-size:0.9rem;">{brand.subscriptionAcquisition || '购买套餐后联系官方客服获取或开通第三方客户端订阅。'}</p>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">
+              安全提示：订阅链接等于账号凭证，切勿外传或提交给来源不明的在线订阅转换网站。导入步骤可参考 <a href="/guides/subscription/">《FlClash 订阅指南》</a>。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 线路与节点分布 -->
+      <div class="card" style="margin-bottom:32px;">
+        <h2 style="font-size:1.35rem;margin-bottom:10px;">{brand.name} 线路、协议与节点地区</h2>
+        <p style="color:var(--text-secondary);margin:0 0 10px;">
+          <strong>覆盖地区：</strong>{brand.regionSummary || brand.regions.join('、')}
+        </p>
+        {brand.regionBreakdown && (
+          <p style="color:var(--text-secondary);margin:0 0 10px;">
+            <strong>各地区分布：</strong>{brand.regionBreakdown}
+          </p>
+        )}
+        <p style="color:var(--text-secondary);margin:0;">
+          <strong>倍率说明：</strong>{brand.multiplier}（使用前建议核对节点名称旁是否标有特殊倍率提示）
+        </p>
+      </div>
+
+      <!-- 套餐与价格 -->
+      <div id="plans" style="margin-bottom:36px;scroll-margin-top:90px;">
+        <h2 class="section-title" style="margin-bottom:8px;">{brand.name} 套餐与价格明细</h2>
+        <p class="section-desc" style="margin-bottom:16px;">
+          以下数值严格保留原资料字段；折算月价为「周期总价 ÷ 月数」的参考值，<strong>实付金额以结算页为准</strong>。
+        </p>
+
+        {periodicPlans.length > 0 && (
+          <div class="table-scroll" style="margin-bottom:20px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>周期套餐</th>
+                  <th>每月流量</th>
+                  <th>各周期原价</th>
+                  <th>折算参考</th>
+                </tr>
+              </thead>
+              <tbody>
+                {periodicPlans.map((p) => (
+                  <tr>
+                    <td><strong>{p.name}</strong></td>
+                    <td>{p.trafficAmount} {p.trafficUnit}/月</td>
+                    <td>{formatCycleOptions(p)}</td>
+                    <td>{getAmortizedHint(p)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {(annualMiniPlans.length > 0 || oneTimePlans.length > 0 || customPlans.length > 0) && (
+          <div class="grid-3" style="margin-bottom:18px;">
+            {annualMiniPlans.length > 0 && (
+              <div class="card">
+                <span class="badge badge-info">年付小包</span>
+                <ul style="margin:10px 0 0;padding-left:1.25em;font-size:0.88rem;color:var(--text-secondary);">
+                  {annualMiniPlans.map((p) => (
+                    <li style="margin-bottom:6px;"><strong>{p.name}：</strong>{p.rawLine}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {oneTimePlans.length > 0 && (
+              <div class="card">
+                <span class="badge badge-sakura">不限时流量包</span>
+                <ul style="margin:10px 0 0;padding-left:1.25em;font-size:0.88rem;color:var(--text-secondary);">
+                  {oneTimePlans.map((p) => (
+                    <li style="margin-bottom:6px;"><strong>{p.name}：</strong>{p.rawLine}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {customPlans.length > 0 && (
+              <div class="card">
+                <span class="badge badge-warn">独享 / 定制线路</span>
+                <ul style="margin:10px 0 0;padding-left:1.25em;font-size:0.88rem;color:var(--text-secondary);">
+                  {customPlans.map((p) => (
+                    <li style="margin-bottom:6px;"><strong>{p.name}：</strong>{p.rawLine}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+
+        {brand.trafficRules && brand.trafficRules.length > 0 && (
+          <div class="callout" style="font-size:0.9rem;">
+            <strong>流量与刷新规则：</strong>
+            <ul style="margin:6px 0 0;padding-left:1.3em;">
+              {brand.trafficRules.map((r) => <li>{r}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <!-- 优惠码 / 退款 / 流媒体与 AI -->
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">{brand.name} 优惠码与使用条件</h2>
+          {brand.promoCode ? (
+            <ul style="margin:0;padding-left:1.3em;color:var(--text-secondary);font-size:0.93rem;">
+              <li><strong>优惠码：</strong><code>{brand.promoCode}</code>（{brand.promoDiscount}）</li>
+              {brand.promoApplicable && <li><strong>适用范围：</strong>{brand.promoApplicable}</li>}
+              {brand.promoExcluded && <li><strong>不适用：</strong>{brand.promoExcluded}</li>}
+              <li><strong>使用方法：</strong>{brand.promoMethod || '在结算页优惠码栏填写，实付金额以结算页显示为准。'}</li>
+            </ul>
+          ) : (
+            <p style="margin:0;color:var(--text-secondary);">当前资料未提供公开优惠码，价格以结算页为准。</p>
+          )}
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">退款、试用、付款与客服</h2>
+          <ul style="margin:0;padding-left:1.3em;color:var(--text-secondary);font-size:0.93rem;">
+            <li><strong>退款：</strong>{brand.refundPolicy}</li>
+            <li><strong>试用：</strong>{brand.trialPolicy}</li>
+            <li><strong>付款方式：</strong>{brand.paymentMethods.join('、') || '以结算页为准'}</li>
+            <li><strong>客服渠道：</strong>{brand.supportChannels.join('、') || '工单'}{brand.supportHours ? `（${brand.supportHours}）` : ''}</li>
+          </ul>
+        </div>
+      </div>
+
+      {(brand.streaming?.length || brand.aiTools?.length) ? (
+        <div class="card" style="margin-bottom:32px;">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">流媒体与 AI 工具参考</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            {(brand.streaming || []).map((s) => <span class="badge badge-info">{s}</span>)}
+            {(brand.aiTools || []).map((a) => <span class="badge badge-sakura">{a}</span>)}
+          </div>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">{brand.streamingNote}</p>
+        </div>
+      ) : null}
+
+      <!-- 测速说明（诚实不编造） -->
+      <div class="empty-state" style="margin-bottom:36px;">
+        <span class="badge badge-warn">待补 · 暂无本站测速截图</span>
+        <h2 style="font-size:1.2rem;margin:10px 0 6px;">{brand.name} 节点测速与实测说明</h2>
+        <p style="margin:0;font-size:0.92rem;">
+          原始品牌资料不含测速截图与速度/延迟数据。本站遵循证据透明原则，<strong>不会凭空编造测速结果</strong>；后续站长上传脱敏实测图后将在本区块与 <a href="/tests/">测速证据库</a> 同步更新。
+        </p>
+      </div>
+
+      <!-- 常见问题 -->
+      {brand.faqs.length > 0 && (
+        <div style="margin-bottom:36px;">
+          <h2 class="section-title" style="margin-bottom:14px;">{brand.name} 常见问题</h2>
+          <FaqAccordion items={brand.faqs} />
+        </div>
+      )}
+
+      <!-- 相邻品牌与延伸阅读 -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:12px;">继续对比与学习</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/compare/" class="btn btn-primary btn-sm">打开横向套餐对比器</a>
+          {adjacentBrands.map((ab) => (
+            <a href={`/airports/${ab.slug}/`} class="btn btn-secondary btn-sm">{ab.name}</a>
+          ))}
+          <a href="/guides/subscription/" class="btn btn-secondary btn-sm">FlClash 订阅导入教程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stat-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .stat-val {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+  .stat-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+</style>

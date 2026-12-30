@@ -1,0 +1,265 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TocSticky from '../../components/TocSticky.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { SITE, absoluteUrl, publisherLd } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide, allGuides: guides },
+  }));
+}
+
+const { guide, allGuides } = Astro.props;
+const { Content, headings } = await render(guide);
+
+const relatedGuides = guide.data.related
+  .map((slug) => allGuides.find((g) => g.id === slug))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const canonicalPath = `/guides/${guide.id}/`;
+const headline = guide.data.h1 || guide.data.title;
+const isUpdated = guide.data.updatedAt !== guide.data.publishedAt;
+
+const jsonLd: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description: guide.data.description,
+    url: absoluteUrl(canonicalPath),
+    mainEntityOfPage: absoluteUrl(canonicalPath),
+    image: absoluteUrl(SITE.defaultOgImage),
+    inLanguage: 'zh-CN',
+    datePublished: guide.data.publishedAt,
+    dateModified: guide.data.updatedAt,
+    author: {
+      '@type': 'Organization',
+      name: SITE.editorName,
+      url: absoluteUrl('/about/'),
+    },
+    publisher: publisherLd(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '配置教程', item: absoluteUrl('/guides/') },
+      { '@type': 'ListItem', position: 3, name: guide.data.title, item: absoluteUrl(canonicalPath) },
+    ],
+  },
+];
+
+if (guide.data.faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+<BaseLayout
+  title={guide.data.seoTitle}
+  description={guide.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: '配置教程', href: '/guides/' },
+          { label: guide.data.category },
+        ]}
+        light={true}
+      />
+      <div class="hero-badges">
+        <span class="badge badge-sakura">{guide.data.category}</span>
+        <span class="badge badge-info">约 {guide.data.readingMinutes} 分钟阅读</span>
+      </div>
+      <h1>{headline}</h1>
+      <p>{guide.data.summary}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="article-body card">
+        <dl class="article-meta">
+          <div>
+            <dt>作者</dt>
+            <dd><a href="/about/">{SITE.editorName}</a></dd>
+          </div>
+          <div>
+            <dt>发布日期</dt>
+            <dd><time datetime={guide.data.publishedAt}>{guide.data.publishedAt}</time></dd>
+          </div>
+          {isUpdated && (
+            <div>
+              <dt>最近更新</dt>
+              <dd><time datetime={guide.data.updatedAt}>{guide.data.updatedAt}</time></dd>
+            </div>
+          )}
+          {guide.data.appliesTo && (
+            <div>
+              <dt>适用版本</dt>
+              <dd>{guide.data.appliesTo}</dd>
+            </div>
+          )}
+          {guide.data.systems && (
+            <div>
+              <dt>适用系统</dt>
+              <dd>{guide.data.systems}</dd>
+            </div>
+          )}
+        </dl>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {guide.data.sources.length > 0 && (
+          <div class="article-sources">
+            <h2>参考来源与核验记录</h2>
+            <ul>
+              {guide.data.sources.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+                  {s.note && <span class="source-note"> — {s.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {guide.data.faqs.length > 0 && (
+          <div class="article-faqs">
+            <h2>本篇常见问题</h2>
+            <FaqAccordion items={guide.data.faqs} />
+          </div>
+        )}
+
+        {relatedGuides.length > 0 && (
+          <div class="article-related">
+            <h2>相关阅读</h2>
+            <div class="grid-2">
+              {relatedGuides.map((rg) => (
+                <a href={`/guides/${rg.id}/`} class="related-card">
+                  <span class="badge badge-info">{rg.data.category}</span>
+                  <strong>{rg.data.title}</strong>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </article>
+
+      <TocSticky headings={headings} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 28px;
+    align-items: start;
+  }
+  .article-body {
+    padding: 34px 36px;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0 0 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .article-meta dt {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .article-meta dd {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .article-body .prose {
+    max-width: 46em;
+  }
+  .article-sources,
+  .article-faqs,
+  .article-related {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .article-sources h2,
+  .article-faqs h2,
+  .article-related h2 {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+  .article-sources ul {
+    margin: 0;
+    padding-left: 1.3em;
+    color: var(--text-secondary);
+  }
+  .article-sources li {
+    margin-bottom: 6px;
+  }
+  .source-note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface-soft);
+    color: var(--text-primary);
+    font-size: 0.94rem;
+  }
+  .related-card:hover {
+    border-color: var(--border-strong);
+  }
+  @media (max-width: 1024px) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .article-body {
+      padding: 24px 20px;
+    }
+    /* 窄屏时把目录放到正文前面，方便先看结构再阅读 */
+    .article-layout :global(.toc-sticky) {
+      order: -1;
+      position: static;
+    }
+    .article-layout :global(.toc-box) {
+      max-height: none;
+    }
+  }
+</style>

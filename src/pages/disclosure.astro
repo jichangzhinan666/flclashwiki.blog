@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import brandsData from '../data/normalized/brands.json';
+import { SITE, absoluteUrl } from '../lib/site';
+
+const title = '商业关联与推广披露 - FlClashWiki';
+const description = '如实说明 FlClashWiki（flclashwiki.blog）对已收录 20 家机场品牌的推广返佣关系、排序规则与链接属性披露。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: absoluteUrl('/disclosure/'),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: SITE.lastVerifiedDate,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '商业关联披露', item: absoluteUrl('/disclosure/') },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/disclosure/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '商业关联披露' }]} light={true} />
+      <h1>商业关联与推广披露</h1>
+      <p>读者有权知道每一条推荐链接背后是否存在商业关系、返佣或编辑排序。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="font-size:1.3rem;">当前披露状态（{SITE.lastVerifiedDate}）</h2>
+        <p style="color:var(--text-secondary);margin:0;">
+          截至本次构建，本站已导入站长提供的 <strong>{brandsData.length} 家已核实品牌</strong>（数据核对日期：<code>2026-12-09</code>，原资料更新日期：<code>2026-12-23</code>）。这些品牌卡片与详情页中的「前往官网」按钮为<strong>推广返佣链接</strong>，均已统一添加 <code>rel="sponsored noopener noreferrer"</code> 属性并在页面中明确标示「含推广」。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.3rem;">长期披露承诺</h2>
+        <ul style="color:var(--text-secondary);margin:0;padding-left:1.3em;">
+          <li><strong>关系分类明确：</strong>区分「无商业关联」「推广返佣」「赞助合作」「自营关联」「待确认」五类标签。</li>
+          <li><strong>排序与证据分离：</strong>机场目录的 <code>#01–#20</code> 为编辑收录顺序，绝不冒充客观测速分数；测速截图需独立上传并附带测试环境条件。</li>
+          <li><strong>优惠与价格透明：</strong>所有折后价与折算月价保留「约」字，实付金额一律以结算页为准。</li>
+          <li><strong>限制同步公开：</strong>每个品牌详情页均保留原资料中「不太适合谁」的 1–2 条限制，并写清退款、试用与第三方客户端订阅获取要求。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

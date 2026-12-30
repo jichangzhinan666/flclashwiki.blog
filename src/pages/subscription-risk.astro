@@ -1,0 +1,604 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, absoluteUrl, pageUpdated, publisherLd } from '../lib/site';
+import platformsData from '../data/normalized/platforms.json';
+
+const path = '/subscription-risk/';
+const title = 'FlClash 订阅链接安全吗？风险识别与安全使用指南 2027';
+const h1 = 'FlClash 订阅链接安全吗？风险识别与安全使用指南';
+const description =
+  '了解 FlClash 订阅链接的隐私、钓鱼、配置及节点风险，认识不同订阅格式、辨别可信来源、安全导入客户端，并学习订阅泄露及异常配置的处理方法。';
+const publishedAt = '2026-12-30';
+const updatedAt = pageUpdated(path);
+const sourcesCheckedAt = '2026-12-30';
+
+const toc = [
+  { href: '#what', label: '一、什么是订阅链接？' },
+  { href: '#risks', label: '二、使用订阅链接可能遇到哪些风险？' },
+  { href: '#formats', label: '三、不同订阅链接如何识别与对应？' },
+  { href: '#trust', label: '四、怎样辨别可信的订阅链接？' },
+  { href: '#import', label: '五、如何在 FlClash 安全导入并使用？' },
+  { href: '#leak', label: '六、订阅链接已经泄露或出现异常怎么办？' },
+  { href: '#principles', label: '七、订阅安全的四条基本原则' },
+  { href: '#risk-cards', label: '风险识别卡片与自查清单' },
+  { href: '#sources', label: '参考来源' },
+  { href: '#related', label: '相关教程' },
+];
+
+const riskCards = [
+  {
+    level: '较低风险（仍需核验）',
+    badge: 'badge-info',
+    cases: '已知服务商账户后台生成的私有订阅，已确认兼容格式，来源可追溯。',
+    action: '检查配置后使用，不分享凭据。',
+  },
+  {
+    level: '需要警惕',
+    badge: 'badge-warn',
+    cases: '公开免费节点、第三方转换结果、短网址或陌生二维码。',
+    action: '暂缓导入，独立核实来源和配置。',
+  },
+  {
+    level: '高风险',
+    badge: 'badge-danger',
+    cases: '索要账户密码、支付验证码，要求安装陌生证书或开启无关权限，私有链接泄露。',
+    action: '停止使用、撤销相关凭据、联系可信渠道。',
+  },
+];
+
+const checklist = [
+  '我从已确认的服务商账户后台或可信公开来源获得链接。',
+  '我已确认域名和与 FlClash 版本对应的订阅格式。',
+  '我没有向公共网站或陌生人分享完整订阅 URL。',
+  '我检查了节点、配置预览和额外权限的合理性。',
+  '我了解异常时如何暂停配置并联系服务商撤换凭据。',
+];
+
+const sources = [
+  {
+    id: 1,
+    label: 'FlClash 上游项目 README',
+    url: SITE.repoUrl,
+    note: '跨平台客户端；通过订阅链接或文件导入配置；规则分流；连接、请求、DNS 查询与日志的查看。',
+  },
+  {
+    id: 2,
+    label: 'FlClash 上游发布记录（Releases）',
+    url: `${SITE.repoUrl}/releases`,
+    note: '各版本的发布说明。不同版本的配置校验与行为并不相同。',
+  },
+  {
+    id: 3,
+    label: 'FlClash 上游变更记录（CHANGELOG）',
+    url: SITE.upstreamChangelogUrl,
+    note: 'v0.9.7 中与配置校验、覆写脚本和配置预览相关的条目。旧版本的行为与当前版本不完全相同。',
+  },
+  {
+    id: 4,
+    label: 'OWASP：Information exposure through query strings in URL',
+    url: 'https://community.owasp.org/vulnerabilities/Information_exposure_through_query_strings_in_url',
+    note: '放在 URL 参数里的敏感信息会留在浏览器历史、服务器日志等位置，仅使用 HTTPS 并不能解决这一问题。',
+  },
+  {
+    id: 5,
+    label: '美国联邦贸易委员会（FTC）：Phishing scams can be hard to spot',
+    url: 'https://consumer.ftc.gov/consumer-alerts/2024/12/phishing-scams-can-be-hard-spot',
+    note: '遇到可疑信息时，不点击其中的链接，改用自己已知的真实网站或电话去核实。',
+  },
+];
+
+const versionNotes = [
+  '规则或出口引用了不存在的代理时，配置会被拒绝，而不是悄悄回退。',
+  '配置应用失败时，连接会被拒绝，而不是改走直连。',
+  '读取配置时会一次列出所有类型写错的键。',
+  '覆写脚本拿到的是下载下来的原始订阅；脚本执行之后，不受信任的入站会被移除。',
+  '配置预览按实际应用的顺序列出各项，规则排在最后。',
+];
+
+const related = [
+  { href: '/what-is-flclash/', title: 'FlClash 是什么', desc: '客户端、内核、订阅与节点各自负责什么。' },
+  { href: '/guides/subscription/', title: '订阅导入与更新教程', desc: '两种导入方式、更新方法，以及导入失败的四类原因。' },
+  { href: '/guides/', title: '全部配置教程', desc: '从安装、导入到规则与接入方式的完整教程。' },
+  { href: '/download/', title: '客户端下载', desc: '各平台安装包的上游入口与哈希校验方法。' },
+  { href: '/troubleshooting/', title: '故障排查', desc: '按症状查找订阅失败、无法连接等问题的排查文章。' },
+  { href: '/guides/airport-selection/', title: '机场订阅如何选择', desc: '兼容性、付款周期、条款与真实性的核对清单。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl(SITE.defaultOgImage),
+    inLanguage: 'zh-CN',
+    datePublished: publishedAt,
+    dateModified: updatedAt,
+    author: { '@type': 'Organization', name: SITE.editorName, url: absoluteUrl('/about/') },
+    publisher: publisherLd(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '订阅链接风险专题', item: absoluteUrl(path) },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath={path} ogType="article" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '订阅链接风险专题' }]} light={true} />
+      <div class="hero-badges">
+        <span class="badge badge-sakura">风险专题</span>
+        <span class="badge badge-info">约 8 分钟阅读</span>
+      </div>
+      <h1>{h1}</h1>
+      <p>
+        订阅链接决定了客户端里出现哪些节点、流量按什么规则走。这篇专题说明它可能带来的风险、怎样辨别来源，以及泄露或出现异常之后该怎么处理。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container risk-layout">
+      <div class="risk-main">
+        <article class="card risk-article">
+          <dl class="article-meta">
+            <div><dt>作者</dt><dd><a href="/about/">{SITE.editorName}</a></dd></div>
+            <div><dt>发布日期</dt><dd><time datetime={publishedAt}>{publishedAt}</time></dd></div>
+            {updatedAt !== publishedAt && (
+              <div><dt>最近更新</dt><dd><time datetime={updatedAt}>{updatedAt}</time></dd></div>
+            )}
+            <div><dt>适用版本</dt><dd>FlClash {platformsData.latestTag}</dd></div>
+            <div><dt>资料核查</dt><dd>{sourcesCheckedAt}</dd></div>
+          </dl>
+
+          <div class="prose">
+            <p class="lead">
+              订阅链接是 FlClash 获取和更新代理配置的重要入口。它看似一串网址，却可能包含用于访问订阅的凭据，并影响客户端的节点和分流规则。判断链接是否可靠，不能只看能否导入或连接，而要核对来源、格式、内容和使用环境。
+            </p>
+
+            <h2 id="what">一、什么是订阅链接？</h2>
+            <p>
+              订阅链接通常由网络服务提供方生成，用于让兼容客户端获取配置或节点列表。FlClash 可以通过订阅链接和本地文件管理配置<sup><a href="#ref-1" aria-label="参考来源 1">[1]</a></sup>，但客户端本身并不等于机场服务，也不会替用户担保第三方线路的安全。不同服务可能提供不同地址，部分链接还会随着套餐到期、凭据更换而失效。订阅链接可能相当于访问钥匙，持有者未必需要再次登录账户，故应像密码一样保管。
+            </p>
+
+            <h2 id="risks">二、使用订阅链接可能遇到哪些风险？</h2>
+            <p>
+              <strong>隐私与账户风险：</strong>私有链接被发送至聊天群、论坛、公共截图或第三方工具后，可能被他人取得并使用其中的节点，造成流量消耗或服务异常。网址使用 HTTPS，也不能阻止链接在被公开分享、记录或储存后泄露<sup><a href="#ref-4" aria-label="参考来源 4">[4]</a></sup>。
+            </p>
+            <p>
+              <strong>不可信线路风险：</strong>通过未知节点传输的数据可能面临额外的隐私风险。未加密的通信尤其值得警惕；正常使用的 HTTPS 能保护相应内容，但不能承诺隐藏所有连接信息。支付、企业资料等敏感操作不应使用未经核实的线路。
+            </p>
+            <p>
+              <strong>恶意或异常配置风险：</strong>远程订阅可能携带代理规则、DNS 设置或其他配置项。若来源不可信，更新后的规则或线路可能与预期不同，导致连接异常或流量发往不符合预期的目的地。不要为陌生订阅开启额外信任选项，也不要安装其要求的陌生证书或脚本。
+            </p>
+            <p>
+              <strong>钓鱼与服务风险：</strong>有些链接借助免费节点、低价套餐或紧急续费等宣传诱导用户进入陌生页面。若要求提交账户密码、验证码或额外支付，应先独立核实<sup><a href="#ref-5" aria-label="参考来源 5">[5]</a></sup>。免费订阅不必然有害，但来源无法追溯的资源难以确认可靠性。
+            </p>
+
+            <h2 id="formats">三、不同订阅链接如何识别与对应？</h2>
+            <p>
+              Clash 生态中常见的是 YAML 配置订阅，其他客户端还可能使用节点列表、Base64 编码订阅或 sing-box JSON 配置。单个节点链接、注册链接和一键导入入口也不等同于订阅。网址外观相同，不代表返回的内容一致。
+            </p>
+            <p>
+              因此，使用 FlClash 时，应从已确认的服务平台复制明确标注支持 FlClash 或相应 Clash 配置的订阅，并结合安装版本核对兼容性。不要仅凭网址后缀、协议名称或客户端标识判断，也不要自行修改链接参数来强行适配。如有疑问，通过可信渠道确认对应版本。Base64 是编码形式，不代表配置已经加密或值得信任。
+            </p>
+
+            <h2 id="trust">四、怎样辨别可信的订阅链接？</h2>
+            <p>
+              <strong>第一，核对来源。</strong>优先通过自己已确认的服务商网站登录后台，在套餐或订阅管理页面获取；陌生私信、短链接、二维码和来历不明的群聊分享不能作为可信依据。
+            </p>
+            <p>
+              <strong>第二，检查网址。</strong>确认域名及其拼写是否符合服务商说明。若使用独立的订阅分发域名，应通过已知客服渠道确认，而非相信链接自身的提示。优先使用 HTTPS，但不要把锁形图标当作信誉认证。
+            </p>
+            <p>
+              <strong>第三，确认凭据与有效期。</strong>核对账户授权及套餐有效期。不要将完整网址交给公共订阅转换站、陌生在线检测工具或人工智能对话服务。
+            </p>
+            <p>
+              <strong>第四，检查配置。</strong>客户端如提供配置预览，应核对代理组、节点、规则及异常设置<sup><a href="#ref-3" aria-label="参考来源 3">[3]</a></sup>。无法理解的额外权限、证书或脚本应保持关闭；若不能判断是否安全，暂停启用并联系可信的服务商。
+            </p>
+
+            <h2 id="import">五、如何在 FlClash 安全导入并使用？</h2>
+            <p>
+              先确认软件来自上游项目的可信发布渠道<sup><a href="#ref-2" aria-label="参考来源 2">[2]</a></sup>，并根据实际版本找到配置管理入口。复制已核实的兼容订阅，通过链接新增配置，检查节点及配置是否符合预期，再进行基本连接验证。
+            </p>
+            <p>
+              首次使用应从普通、非敏感的网络任务开始，观察异常提示与连接情况。若出现解析失败、节点异常增加、规则突然变化或不停跳转至陌生页面，应停止使用，不要为了导入成功而关闭安全检查。各平台及版本的菜单和功能可能不同。
+            </p>
+
+            <h2 id="leak">六、订阅链接已经泄露或出现异常怎么办？</h2>
+            <p>
+              先停用可疑配置、暂停相关代理连接，并从已知的官方服务渠道重新核实。若自己的订阅链接已公开，尽快使用服务商提供的重置功能或联系其撤销旧凭据、生成新链接。仅删除客户端中的旧配置并不能使已经泄露的网址失效。
+            </p>
+            <p>
+              检查账户登录记录及流量统计（如有），必要时修改受影响的密码、撤销异常会话。如果曾在可疑网站输入支付信息，应及时联系支付机构处理。导入新配置前，确认它来自可信来源，不再沿用未知转换结果或异常脚本。
+            </p>
+
+            <h2 id="principles">七、订阅安全的四条基本原则</h2>
+            <p>
+              订阅链接应遵循来源可核实、格式可匹配、凭据不外传、配置可检查四项原则。能导入、能测速或能连接，都不是安全证明；价格低廉、节点众多也不等于值得信任。理解配置、核实服务、保护隐私，才是安全使用客户端的基础。
+            </p>
+          </div>
+
+          <aside class="version-note" aria-labelledby="version-note-title">
+            <h2 id="version-note-title">与 {platformsData.latestTag} 相关的已核实信息</h2>
+            <p>
+              下面几条整理自上游变更记录<sup><a href="#ref-3" aria-label="参考来源 3">[3]</a></sup>，说明这个版本在读取和应用配置时的行为。它们能让一部分配置错误更早暴露出来，但不能替你判断订阅的来源是否可信；更早的版本行为不同。
+            </p>
+            <ul>
+              {versionNotes.map((line) => <li>{line}</li>)}
+            </ul>
+          </aside>
+        </article>
+
+        <section class="card risk-block" id="risk-cards" aria-labelledby="risk-cards-title">
+          <h2 id="risk-cards-title">风险识别卡片</h2>
+          <p class="block-desc">
+            下面的等级只是根据常见情况给出的相对提示，不代表任何链接绝对安全，也不是对具体服务的评价。
+          </p>
+          <div class="risk-cards">
+            {riskCards.map((card) => (
+              <article class="risk-card">
+                <h3><span class={`badge ${card.badge}`}>风险提示</span> {card.level}</h3>
+                <dl>
+                  <div>
+                    <dt>常见情况</dt>
+                    <dd>{card.cases}</dd>
+                  </div>
+                  <div>
+                    <dt>建议操作</dt>
+                    <dd>{card.action}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+
+          <h3 class="checklist-title" id="self-check">本地自查清单</h3>
+          <p class="block-desc">
+            勾选状态只保留在当前页面里，刷新后清空。本页不会要求你粘贴链接或上传配置，也不会采集、储存或上传任何内容，更没有进行任何自动安全检测。
+          </p>
+          <ul class="checklist" data-risk-checklist>
+            {checklist.map((item, idx) => (
+              <li>
+                <label>
+                  <input type="checkbox" data-risk-check={idx + 1} />
+                  <span>{item}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <p class="checklist-status" data-risk-status role="status" aria-live="polite">已自查 0 / {checklist.length} 项</p>
+          <p class="callout callout-warn checklist-hint">
+            <strong>提示：</strong>勾选完毕只代表完成自查，不代表链接或服务绝对安全。
+          </p>
+        </section>
+
+        <section class="card risk-block" id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">参考来源</h2>
+          <p class="block-desc">
+            以下资料于 {sourcesCheckedAt} 核查可访问。它们用于说明客户端功能与通用的安全常识，不构成对任何服务商的安全保证。
+          </p>
+          <ol class="source-list">
+            {sources.map((s) => (
+              <li id={`ref-${s.id}`}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+                <span class="source-note">{s.note}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="risk-block-plain" id="related" aria-labelledby="related-title">
+          <h2 id="related-title" class="section-title">相关教程</h2>
+          <div class="grid-3">
+            {related.map((item) => (
+              <a href={item.href} class="card card-interactive related-card">
+                <h3 class="card-title">{item.title}</h3>
+                <p class="card-text">{item.desc}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside class="risk-toc" aria-label="文章阅读目录">
+        <div class="risk-toc-box">
+          <h2>文章阅读目录</h2>
+          <ol>
+            {toc.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .risk-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 28px;
+    align-items: start;
+  }
+  .risk-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+  .risk-article {
+    padding: 34px 36px;
+  }
+  .risk-article .prose {
+    max-width: 46em;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0 0 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .article-meta dt {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .article-meta dd {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .prose .lead {
+    font-size: 1.08rem;
+    color: var(--text-primary);
+  }
+  .prose sup a {
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+  .prose h2[id],
+  .risk-block[id],
+  .risk-block-plain[id],
+  .source-list li[id],
+  .checklist-title[id] {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+  }
+  .version-note {
+    margin-top: 30px;
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface-soft);
+  }
+  .version-note h2 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .version-note p,
+  .version-note ul {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0 0 10px;
+  }
+  .version-note ul {
+    padding-left: 1.3em;
+    margin-bottom: 0;
+  }
+  .version-note li {
+    margin-bottom: 5px;
+  }
+  .risk-block {
+    padding: 28px 30px;
+  }
+  .risk-block > h2 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+  .block-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0 0 18px;
+    max-width: 46em;
+  }
+  .risk-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .risk-card {
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface-soft);
+  }
+  .risk-card h3 {
+    font-size: 1.02rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .risk-card h3 .badge {
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .risk-card dl {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .risk-card dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .risk-card dd {
+    margin: 2px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+  }
+  .checklist-title {
+    font-size: 1.12rem;
+    margin: 30px 0 8px;
+  }
+  .checklist {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.96rem;
+    cursor: pointer;
+  }
+  .checklist input {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    flex-shrink: 0;
+    accent-color: var(--sn-purple);
+  }
+  .checklist label:has(input:checked) {
+    border-color: var(--border-strong);
+    background: var(--bg-surface-soft);
+  }
+  .checklist-status {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .checklist-hint {
+    margin: 0;
+  }
+  .source-list {
+    margin: 0;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 12px;
+    color: var(--text-secondary);
+  }
+  .source-list a {
+    font-weight: 700;
+  }
+  .source-note {
+    display: block;
+    font-size: 0.91rem;
+    color: var(--text-muted);
+  }
+  .source-list li:target {
+    background: var(--sn-purple-soft);
+    border-radius: 6px;
+  }
+  .risk-block-plain .section-title {
+    margin-bottom: 14px;
+  }
+  .related-card {
+    color: inherit;
+  }
+  .risk-toc {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+  }
+  .risk-toc-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+    max-height: calc(100vh - var(--header-height) - 48px);
+    overflow-y: auto;
+  }
+  .risk-toc-box h2 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .risk-toc-box ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .risk-toc-box a {
+    display: block;
+    padding: 4px 6px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+  }
+  .risk-toc-box a:hover {
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+  }
+  html[data-theme="dark"] .risk-toc-box a:hover {
+    color: var(--sn-ice);
+  }
+  @media (max-width: 1024px) {
+    .risk-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .risk-toc {
+      order: -1;
+      position: static;
+    }
+    .risk-toc-box {
+      max-height: none;
+    }
+    .risk-article {
+      padding: 24px 20px;
+    }
+    .risk-block {
+      padding: 22px 20px;
+    }
+    .risk-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    // 只在当前页面里统计勾选数量：不写入 localStorage，不发送任何请求。
+    var list = document.querySelector('[data-risk-checklist]');
+    var status = document.querySelector('[data-risk-status]');
+    if (!list || !status) return;
+    var checks = list.querySelectorAll('input[type="checkbox"]');
+    function sync() {
+      var done = 0;
+      checks.forEach(function (c) { if (c.checked) done++; });
+      status.textContent = done === checks.length
+        ? '已自查 ' + done + ' / ' + checks.length + ' 项：自查完成，但这不代表链接或服务绝对安全'
+        : '已自查 ' + done + ' / ' + checks.length + ' 项';
+    }
+    checks.forEach(function (c) { c.addEventListener('change', sync); });
+    sync();
+  })();
+</script>

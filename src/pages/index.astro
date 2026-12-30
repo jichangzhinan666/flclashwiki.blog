@@ -1,0 +1,936 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroNebula from '../components/HeroNebula.astro';
+import AirportDirectory from '../components/AirportDirectory.astro';
+import AirportWizard from '../components/AirportWizard.astro';
+import LearningPath from '../components/LearningPath.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import { SITE, absoluteUrl, pageUpdated, publisherLd } from '../lib/site';
+import platformsData from '../data/normalized/platforms.json';
+import faqData from '../data/normalized/faq.json';
+import brandsData from '../data/normalized/brands.json';
+import metaData from '../data/normalized/dataset-meta.json';
+import upstreamData from '../data/normalized/upstream-releases.json';
+import type { Brand, NormalizedDatasetMeta, PlatformsData } from '../lib/types';
+
+const platforms = platformsData as PlatformsData;
+const brands = brandsData as Brand[];
+const meta = metaData as NormalizedDatasetMeta;
+const latestRelease = upstreamData.releases[0];
+
+const allGuides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+interface FaqEntry {
+  id: string;
+  home?: boolean;
+  topic: string;
+  question: string;
+  answer: string;
+  relatedUrl?: string;
+  relatedLabel?: string;
+}
+
+const homeFaqs = (faqData as FaqEntry[])
+  .filter((f) => f.home)
+  .map((f) => ({
+    q: f.question,
+    a: f.answer,
+    topic: f.topic,
+    relatedUrl: f.relatedUrl,
+    relatedLabel: f.relatedLabel,
+  }));
+
+const tocItems = [
+  { href: '#what-is', label: 'FlClash 是什么' },
+  { href: '#features', label: '六项核心功能' },
+  { href: '#how-it-works', label: '工作原理' },
+  { href: '#download', label: '下载与系统兼容性' },
+  { href: '#tutorial', label: '配置教程' },
+  { href: '#compare-core', label: '与 Clash、Mihomo、Concord 的区别' },
+  { href: '#airports', label: '机场与订阅怎么选' },
+  { href: '#faq', label: '常见问题' },
+  { href: '#versions', label: '版本资料' },
+  { href: '#about', label: '关于本站' },
+];
+
+const features = [
+  {
+    tag: '配置',
+    title: '配置文件管理',
+    desc: '配置可以来自订阅链接，也可以来自本地文件。订阅链接由服务端按你的账号生成，方便定期更新；本地文件由你自己保管和修改。导入前先确认来源可信，导入后在配置预览里核对代理组与规则，不再使用的配置及时停用或删除。',
+    href: '/guides/subscription/',
+    cta: '订阅导入与更新教程',
+  },
+  {
+    tag: '节点',
+    title: '节点与代理组',
+    desc: '节点描述一条具体线路怎么连，代理组把若干节点按手动选择、自动测速等策略组织起来。规则通常指向代理组而不是某个节点，所以服务商增减节点时，规则不必跟着改。',
+    href: '/guides/rules-and-modes/',
+    cta: '代理组与出站模式',
+  },
+  {
+    tag: '规则',
+    title: '分流规则',
+    desc: '规则按书写顺序自上而下匹配，命中即停止，决定一条连接是直连还是交给某个代理组。顺序写错或引用了不存在的代理组，结果就会和预期不同；不同版本支持的规则类型也可能有差异。',
+    href: '/wiki/#concepts',
+    cta: '规则与配置概念',
+  },
+  {
+    tag: '接入',
+    title: '系统代理和 TUN',
+    desc: '系统代理只影响读取系统代理设置的应用；TUN 通过虚拟网络接口接管更多流量，需要系统授权，也可能与其他 VPN 或安全软件冲突。两种方式都不保证能接管设备上的所有应用。',
+    href: '/guides/system-proxy-and-tun/',
+    cta: 'TUN 与系统代理的区别',
+  },
+  {
+    tag: '诊断',
+    title: '连接诊断',
+    desc: '请求、DNS 查询与日志页面能告诉你一条连接有没有进入客户端、命中了哪条规则、从哪个出口发出、失败原因是什么。延迟测试只反映测试请求的响应时间，不能证明带宽大小，也不能证明某个具体服务可用。',
+    href: '/guides/connection-troubleshooting/',
+    cta: '无法连接时的排查步骤',
+  },
+  {
+    tag: '备份',
+    title: '配置备份',
+    desc: '上游 README 说明可以通过 WebDAV 或本地文件备份与恢复。备份文件里可能包含订阅链接和节点凭据，保存和分享前要遮盖 token，不要上传到公开位置。',
+    href: '/wiki/#glossary',
+    cta: '术语百科',
+  },
+];
+
+const flowSteps = [
+  { title: '应用发起请求', desc: '浏览器或其他应用要访问某个地址。' },
+  { title: '系统代理或 TUN', desc: '请求通过其中一种方式进入客户端，具体因平台与设置而异。' },
+  { title: '内核解析规则', desc: '内核按配置里的规则顺序判断这条连接该怎么走。' },
+  { title: '直连或代理组', desc: '命中直连就从本地网络发出，否则交给规则指定的代理组。' },
+  { title: '目标服务', desc: '请求经选中的出口到达目标服务并返回结果。' },
+];
+
+const downloadRows = [
+  {
+    id: 'windows',
+    name: 'Windows',
+    pkg: '安装程序（.exe）或便携压缩包（.zip）',
+    basis: 'x64 / ARM64、当前系统版本（上游标注 Windows 10 及以上）',
+    href: '/guides/windows-install/',
+    label: '查看 Windows 安装说明',
+  },
+  {
+    id: 'macos',
+    name: 'macOS',
+    pkg: 'DMG 镜像',
+    basis: 'Apple Silicon 或 Intel 机型（上游标注 macOS 12 及以上）',
+    href: '/guides/macos-install/',
+    label: '查看 macOS 安装说明',
+  },
+  {
+    id: 'android',
+    name: 'Android',
+    pkg: 'APK',
+    basis: 'CPU 架构（arm64 / armv7 / amd64）、系统版本',
+    href: '/guides/android-guide/',
+    label: '查看 Android 使用指南',
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    pkg: 'DEB / RPM / AppImage',
+    basis: '发行版、架构（x64 / ARM64）、桌面环境',
+    href: '/guides/linux-install/',
+    label: '查看 Linux 安装说明',
+  },
+];
+
+const tutorialSteps = [
+  {
+    title: '选择与设备架构匹配的可信安装包',
+    desc: '先分清操作系统与 CPU 架构，再从上游发布页选对应的文件。',
+    href: '/guides/download-and-architecture/',
+    label: '不同系统与架构怎么选',
+  },
+  {
+    title: '核对软件版本和系统要求',
+    desc: '确认版本号、系统最低要求，以及发布页提供的校验文件。',
+    href: '/download/',
+    label: '客户端下载总览',
+  },
+  {
+    title: '备妥有权限使用、来源可信的订阅或本地配置',
+    desc: '客户端不自带线路，开始之前要先有一份自己有权使用的配置。',
+    href: '/guides/getting-started/',
+    label: '新手入门路径',
+  },
+  {
+    title: '按实际版本界面导入并核对配置预览',
+    desc: '通过链接或文件导入，导入后先看代理组和规则是否完整。',
+    href: '/guides/subscription/',
+    label: '订阅导入与更新',
+  },
+  {
+    title: '理解代理模式、节点与规则，进行基础连接验证',
+    desc: '弄清规则、全局、直连的区别，再用请求页面确认实际走向。',
+    href: '/guides/rules-and-modes/',
+    label: '代理组与分流规则',
+  },
+  {
+    title: '使用日志与连接记录定位错误，必要时恢复配置',
+    desc: '先看报错和请求记录缩小范围，改动前留好可恢复的备份。',
+    href: '/guides/connection-troubleshooting/',
+    label: '无法连接时怎么排查',
+  },
+];
+
+const coreCompare = [
+  {
+    name: 'FlClash',
+    role: '图形界面客户端',
+    desc: '面向用户的代理客户端：管理配置、切换代理组、查看请求与日志，并把这些操作交给内核执行。它不提供线路。',
+  },
+  {
+    name: 'Clash',
+    role: '历史项目与生态术语',
+    desc: '最早的一个规则代理内核项目，后来也成了一类配置写法和周边工具的统称。名字里带 Clash 的软件很多，彼此并不是同一个程序。',
+  },
+  {
+    name: 'Mihomo（Clash.Meta）',
+    role: '代理内核项目',
+    desc: 'Clash 生态中的内核项目，原名 Clash.Meta。上游更新日志显示，FlClash 的旧版本使用并跟随升级 mihomo 内核。',
+  },
+  {
+    name: 'Concord',
+    role: 'FlClash 当前标明的内核',
+    desc: '上游 README 现在把 FlClash 描述为基于 Concord 内核的客户端，更新日志记录 v0.9.6 起切换。具体兼容情况按对应版本的发布说明和实际测试判断。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: SITE.subtitle,
+    url: absoluteUrl('/'),
+    inLanguage: 'zh-CN',
+    description: SITE.defaultDescription,
+    publisher: publisherLd(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: SITE.defaultTitle,
+    url: absoluteUrl('/'),
+    inLanguage: 'zh-CN',
+    dateModified: pageUpdated('/'),
+    description: SITE.defaultDescription,
+    publisher: publisherLd(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- 1. 首屏 -->
+  <HeroNebula />
+
+  <!-- 2. 本页目录 -->
+  <section class="home-toc-wrap" aria-label="本页目录">
+    <div class="container">
+      <nav class="home-toc" aria-label="首页内容目录">
+        <span class="home-toc-label">本页目录</span>
+        <ol>
+          {tocItems.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 3. FlClash 是什么 -->
+  <section class="section" id="what-is" aria-labelledby="sec-what-title">
+    <div class="container">
+      <div class="prose-block">
+        <span class="section-kicker">先分清几个概念</span>
+        <h2 class="section-title" id="sec-what-title">FlClash 是什么？</h2>
+        <p>
+          FlClash 是一款开源的跨平台网络代理客户端，主要用于读取和管理代理配置、组织可用节点、设置流量分流规则，并查看连接状态。它并不是提供网络线路或订阅服务的机场，而是负责读取兼容配置、调用代理内核并呈现操作界面的软件工具。用户需要自行准备符合当前客户端要求的配置或来自可信服务的订阅资料。
+        </p>
+        <p>
+          FlClash 将原本较复杂的配置文件、节点列表和代理规则集中在图形界面中，让用户可以通过明确的操作入口管理配置文件、切换代理组并检查连接情况。对初次接触这类客户端的读者而言，先弄清楚软件、内核、订阅和节点之间的关系，比直接照抄配置更有助于理解连接失败的原因。
+        </p>
+        <p>
+          FlClash 的历史版本与 Clash.Meta/Mihomo 生态相关，上游当前文档则说明其采用 Concord 内核。不同版本可能存在功能、界面、规则格式或兼容性差异，因此应按照实际安装版本查阅对应资料，而不是将不同版本的教程混为一谈。上游仓库以 {platforms.license} 协议发布，README 列出的平台是 Android、Windows、macOS 与 Linux。
+        </p>
+        <p>
+          <a href="/what-is-flclash/" class="text-link">阅读完整介绍：FlClash 是什么？功能、原理及使用场景 →</a>
+        </p>
+      </div>
+
+      <div class="grid-3 layer-cards">
+        <article class="card" data-reveal>
+          <span class="badge badge-info">软件界面</span>
+          <h3 class="card-title">客户端</h3>
+          <p class="card-text">你看到和操作的部分：导入配置、切换代理组、查看请求与日志、备份与恢复。</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="badge badge-sakura">规则与连接</span>
+          <h3 class="card-title">内核</h3>
+          <p class="card-text">真正解析配置、匹配规则并建立连接的部分。上游当前标明为 Concord，旧版本为 Mihomo。</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="badge badge-verified">外部输入</span>
+          <h3 class="card-title">配置、订阅与节点</h3>
+          <p class="card-text">由你自己或服务商提供的资料。线路质量、流量和售后取决于服务商，与客户端无关。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 六项核心功能 -->
+  <section class="section section-soft" id="features" aria-labelledby="sec-features-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">功能与边界</span>
+          <h2 class="section-title" id="sec-features-title">FlClash 能做什么？六项核心功能</h2>
+          <p class="section-desc">
+            下面六项对应上游 README 列出的主要能力。每一项都有它管得到和管不到的范围，先了解边界再动设置，出问题时更容易判断该查哪里。
+          </p>
+        </div>
+        <a href="/wiki/" class="btn btn-secondary btn-sm">术语与技术百科 →</a>
+      </div>
+
+      <div class="grid-3">
+        {features.map((item) => (
+          <article class="card feature-card" data-reveal>
+            <span class="badge badge-info">{item.tag}</span>
+            <h3 class="card-title">{item.title}</h3>
+            <p class="card-text">{item.desc}</p>
+            <a href={item.href} class="feature-go">{item.cta} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 工作原理 -->
+  <section class="section" id="how-it-works" aria-labelledby="sec-flow-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">一条请求的路径</span>
+          <h2 class="section-title" id="sec-flow-title">FlClash 的工作原理</h2>
+          <p class="section-desc">从应用发出请求到抵达目标服务，中间经过五个环节。</p>
+        </div>
+        <a href="/guides/flclash-overview/" class="btn btn-secondary btn-sm">工作原理与内核详解 →</a>
+      </div>
+
+      <ol class="flow" aria-label="请求经过 FlClash 的五个环节">
+        {flowSteps.map((step, idx) => (
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">{idx + 1}</span>
+            <strong>{step.title}</strong>
+            <span class="flow-desc">{step.desc}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="prose-block flow-notes">
+        <p>
+          订阅或本地配置是输入资料，不是客户端内置的机场：它告诉内核有哪些节点、怎么分组、按什么规则分流。节点是连接线路，代理组是选择机制，内核负责实际处理规则和连接，客户端界面负责把这些状态展示出来并接受你的操作。
+        </p>
+        <p>
+          还要分清两件事：网站使用 HTTPS/TLS 加密，说的是你与目标网站之间的内容不易被中途读取；使用代理，说的是请求经由哪条线路发出。两者的安全性并不等同，代理服务本身仍然有独立的风险，比如服务商能看到你连接了哪些地址，所以线路来源是否可信同样重要。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 下载与兼容性 -->
+  <section class="section section-soft" id="download" aria-labelledby="sec-platform-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">最近已核实版本 · {platforms.latestTag}</span>
+          <h2 class="section-title" id="sec-platform-title">FlClash 客户端下载及系统兼容性</h2>
+          <p class="section-desc">
+            本站不托管安装包，下载入口都指向上游
+            <a href={SITE.upstreamSiteUrl} target="_blank" rel="noopener noreferrer">项目网站</a> 或
+            <a href={SITE.releasesLatestUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a>（{platforms.verifiedAt} 核对）。
+          </p>
+        </div>
+        <a href="/download/" class="btn btn-primary btn-sm">全部安装包与校验方法 →</a>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption class="sr-only">FlClash 各平台常见安装包与选择依据</caption>
+          <thead>
+            <tr>
+              <th scope="col">平台</th>
+              <th scope="col">常见安装包</th>
+              <th scope="col">选择依据</th>
+              <th scope="col">安装说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {downloadRows.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td>{row.pkg}</td>
+                <td>{row.basis}</td>
+                <td><a href={row.href}>{row.label}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-block download-notes">
+        <p>
+          选包只需要回答三个问题：什么系统、什么 CPU 架构、想要哪种打包格式。下载后，可以用发布页提供的 SHA256SUMS 文件核对哈希，确认文件完整。安装过程中如果系统给出安全提示，先确认文件确实来自上游仓库，再决定是否继续；不需要为了安装而关闭系统的安全保护，也不要安装来历不明的证书。
+        </p>
+        <p>
+          上游的平台列表里没有 iOS，发布页也没有 iOS 安装包，所以本站不把 iPhone 和 iPad 列为已支持平台，也不提供任何所谓的 iOS 下载入口。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 配置教程 -->
+  <section class="section" id="tutorial" aria-labelledby="sec-path-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">六步完成首次使用</span>
+          <h2 class="section-title" id="sec-path-title">FlClash 配置教程：从首次使用到独立排查</h2>
+          <p class="section-desc">
+            每一步对应一篇教程，写明操作前提、步骤、预期反馈和失败时的处理办法。界面文字以你安装的版本为准。
+          </p>
+        </div>
+        <a href="/guides/" class="btn btn-primary btn-sm">浏览全部 {allGuides.length} 篇教程 →</a>
+      </div>
+
+      <ol class="step-list">
+        {tutorialSteps.map((step, idx) => (
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="step-title">{step.title}</h3>
+              <p class="step-desc">{step.desc}</p>
+              <a href={step.href} class="step-link">{step.label} →</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h3 class="sub-heading">记录阅读进度</h3>
+      <LearningPath />
+    </div>
+  </section>
+
+  <!-- 8. 与 Clash、Mihomo、Concord 的区别 -->
+  <section class="section section-soft" id="compare-core" aria-labelledby="sec-core-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">名字相近，角色不同</span>
+          <h2 class="section-title" id="sec-core-title">FlClash 与 Clash、Mihomo、Concord 的区别</h2>
+          <p class="section-desc">
+            这四个名字经常出现在同一篇教程里，但它们不是同一层的东西：一个是客户端，三个与内核有关，而且分属不同时期。
+          </p>
+        </div>
+        <a href="/guides/flclash-overview/" class="btn btn-secondary btn-sm">内核变化与版本迁移 →</a>
+      </div>
+
+      <div class="grid-4">
+        {coreCompare.map((item) => (
+          <article class="card core-card" data-reveal>
+            <span class="badge badge-sakura">{item.role}</span>
+            <h3 class="card-title">{item.name}</h3>
+            <p class="card-text">{item.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="section-note">
+        本站不给这些内核做速度排名：实际表现取决于线路、配置和网络环境，不同内核支持的协议和配置项也有差别。读到旧教程时，先确认它针对的是哪个版本，再决定能不能照做。
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. 机场与订阅 -->
+  <section class="section" id="airports" aria-labelledby="sec-airports-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">兼容性优先于排名</span>
+          <h2 class="section-title" id="sec-airports-title">适用于 FlClash 的机场及订阅怎么选择？</h2>
+        </div>
+        <div class="head-actions">
+          <a href="/guides/airport-selection/" class="btn btn-secondary btn-sm">机场订阅选择指南</a>
+          <a href="/airports/" class="btn btn-primary btn-sm">全部机场目录 →</a>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <p>
+          选订阅服务时，先看它和你正在用的客户端版本是否兼容：服务商提供的订阅是什么格式、用到哪些协议、配置里有没有当前版本不再支持的项目。其次看条款是否写得清楚：付款周期与实付金额、流量怎么计算、同时在线设备数、有没有可以核实的客服渠道与退款说明。价格放在最后比较，新接触的服务先从短周期试起。
+        </p>
+        <p>
+          下面的目录整理自站长提供并核对过的 {brands.length} 家品牌资料（数据核对 2026-12-09，资料更新 2026-12-23），卡片顺序是编辑顺序，不是速度或质量排名。本站目前没有发布实测数据，所以不标注测试设备、软件版本或网络环境；<a href="/tests/">测速证据</a>一栏保持「待补」，有了真实记录才会填写。带推广关系的链接均有标注。
+        </p>
+      </div>
+
+      <div class="banner-gap">
+        <DisclosureBanner compact={true} />
+      </div>
+
+      <h3 class="sub-heading">已收录资料（前 8 家，按编辑顺序）</h3>
+      <AirportDirectory brands={brands} meta={meta} compact={true} />
+
+      <h3 class="sub-heading">按系统、预算与协议筛选</h3>
+      <AirportWizard brands={brands} />
+    </div>
+  </section>
+
+  <!-- 10. 常见问题 -->
+  <section class="section section-soft" id="faq" aria-labelledby="sec-faq-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">8 个常被问到的问题</span>
+          <h2 class="section-title" id="sec-faq-title">FlClash 常见问题与故障排查</h2>
+          <p class="section-desc">每个回答后面都附有更详细的文章。点击问题可以展开或收起。</p>
+        </div>
+        <a href="/troubleshooting/" class="btn btn-secondary btn-sm">进入故障排查手册 →</a>
+      </div>
+
+      <FaqAccordion items={homeFaqs} />
+
+      <p class="faq-risk-entry">
+        订阅链接本身也有风险：它带有个人凭据，还决定了流量交给谁转发。来源怎么核对、泄露之后怎么处理，见
+        <a href="/subscription-risk/">订阅链接风险专题</a>。
+      </p>
+    </div>
+  </section>
+
+  <!-- 11. 教程与专题文章 -->
+  <section class="section" aria-labelledby="sec-guides-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">原创中文文章 · {allGuides.length} 篇</span>
+          <h2 class="section-title" id="sec-guides-title">教程与专题文章</h2>
+          <p class="section-desc">依据上游仓库、发布说明与公开文档撰写，每篇文末列出参考来源与核对日期。</p>
+        </div>
+        <a href="/guides/" class="btn btn-secondary btn-sm">全部教程 →</a>
+      </div>
+
+      <div class="grid-4">
+        {allGuides.map((guide) => (
+          <a href={`/guides/${guide.id}/`} class="card card-interactive guide-mini" data-reveal>
+            <span class="badge badge-sakura">{guide.data.category}</span>
+            <h3 class="guide-mini-title">{guide.data.title}</h3>
+            <span class="guide-mini-meta">约 {guide.data.readingMinutes} 分钟 · 更新于 {guide.data.updatedAt}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. 版本资料 -->
+  <section class="section section-soft" id="versions" aria-labelledby="sec-version-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">上游版本核对</span>
+          <h2 class="section-title" id="sec-version-title">FlClash 版本资料与更新记录</h2>
+        </div>
+        <a href="/changelog/" class="btn btn-secondary btn-sm">版本与更新记录 →</a>
+      </div>
+
+      <div class="version-grid">
+        <dl class="card version-facts">
+          <div>
+            <dt>最近核实版本</dt>
+            <dd><a href={platforms.releaseUrl} target="_blank" rel="noopener noreferrer">{platforms.latestTag} ↗</a></dd>
+          </div>
+          <div>
+            <dt>上游发布时间</dt>
+            <dd>{platforms.publishedAt}（UTC），更新日志标注 {latestRelease.changelogDate}</dd>
+          </div>
+          <div>
+            <dt>本站核对日期</dt>
+            <dd>{platforms.verifiedAt}</dd>
+          </div>
+          <div>
+            <dt>本站文章适用版本</dt>
+            <dd>以 {platforms.latestTag} 为准，涉及旧版本处另行注明</dd>
+          </div>
+        </dl>
+
+        <div class="card">
+          <h3 class="card-title">{latestRelease.tag} 的主要变化（依据上游更新日志摘要）</h3>
+          <ul class="version-list">
+            {latestRelease.highlights.slice(0, 4).map((line) => <li>{line}</li>)}
+          </ul>
+          <p class="card-text">
+            完整内容见
+            <a href={latestRelease.releaseUrl} target="_blank" rel="noopener noreferrer">上游发布说明 ↗</a> 与
+            <a href={SITE.upstreamChangelogUrl} target="_blank" rel="noopener noreferrer">CHANGELOG ↗</a>。版本会继续更新，这里显示的是本站最近一次核对的结果，不代表永远是最新版。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. 关于本站 -->
+  <section class="section" id="about" aria-labelledby="sec-about-title">
+    <div class="container">
+      <div class="card about-strip">
+        <span class="badge badge-info">独立百科 · 非官方站点</span>
+        <h2 id="sec-about-title" class="about-title">FlClashWiki 关于本站</h2>
+        <p>
+          {SITE.disclaimer} 本站想做的事情很简单：把 FlClash 的概念、安装、配置与排查整理成可以按顺序读下去的中文资料。文章由 {SITE.editorName} 依据上游公开资料撰写，功能、版本与平台信息核对自
+          <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">concord-net/FlClash</a> 的 README、更新日志与发布页（历史地址
+          <a href={SITE.legacyRepoUrl} target="_blank" rel="noopener noreferrer">chen08209/FlClash</a> 已跳转至该仓库），最近核对日期为 <strong>{SITE.upstreamVerifiedDate}</strong>。
+        </p>
+        <p>
+          没有核实过的内容不写成结论，没有做过的测试不写成实测；带推广关系的链接会标注清楚。发现错误或资料过期时，修正会记录在更新记录里。
+        </p>
+        <div class="about-actions">
+          <a href="/about/" class="btn btn-primary btn-sm">关于本站与编辑说明</a>
+          <a href="/methodology/" class="btn btn-secondary btn-sm">资料与测评方法</a>
+          <a href="/disclosure/" class="btn btn-secondary btn-sm">商业关联披露</a>
+          <a href="/changelog/" class="btn btn-secondary btn-sm">更新记录</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-search-open>站内搜索</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-toc-wrap {
+    padding: 22px 0 0;
+  }
+  .home-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+  .home-toc-label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .home-toc ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
+  }
+  .home-toc a {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  html[data-theme="dark"] .home-toc a {
+    color: var(--sn-ice);
+  }
+  .home-toc a:hover {
+    text-decoration: underline;
+  }
+  .section[id] {
+    scroll-margin-top: calc(var(--header-height) + 12px);
+  }
+  .prose-block {
+    max-width: 780px;
+  }
+  .prose-block p {
+    color: var(--text-secondary);
+    font-size: 1.03rem;
+    line-height: 1.85;
+    margin: 0 0 1.05em;
+  }
+  .prose-block .section-title {
+    margin-bottom: 16px;
+  }
+  .text-link {
+    font-weight: 700;
+  }
+  .layer-cards {
+    margin-top: 26px;
+  }
+  .layer-cards .card-title {
+    margin-top: 10px;
+  }
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .feature-card .card-title {
+    margin-top: 10px;
+  }
+  .feature-go {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .flow {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .flow-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sn-purple);
+    font-weight: 800;
+    z-index: 1;
+  }
+  .flow-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sn-purple);
+    color: #faf9ff;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .flow-step strong {
+    color: var(--text-primary);
+    font-size: 1rem;
+  }
+  .flow-desc {
+    color: var(--text-secondary);
+    font-size: 0.89rem;
+    line-height: 1.6;
+  }
+  .download-notes {
+    margin-top: 22px;
+  }
+  .data-table th[scope="row"] {
+    background: transparent;
+    white-space: nowrap;
+  }
+  .step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .step-num {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--sn-purple);
+    background: var(--sn-purple-soft);
+    border-radius: var(--radius-pill);
+    padding: 2px 10px;
+    height: fit-content;
+  }
+  html[data-theme="dark"] .step-num {
+    color: var(--sn-ice);
+  }
+  .step-title {
+    font-size: 1.02rem;
+    margin: 0 0 4px;
+    line-height: 1.45;
+  }
+  .step-desc {
+    margin: 0 0 6px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+  .step-link {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .sub-heading {
+    font-size: 1.15rem;
+    margin: 36px 0 14px;
+  }
+  .core-card .card-title {
+    margin-top: 10px;
+  }
+  .section-note {
+    margin: 22px 0 0;
+    max-width: 780px;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+  }
+  .head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .banner-gap {
+    margin: 6px 0 0;
+  }
+  .faq-risk-entry {
+    margin: 18px 0 0;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--status-warn-bd);
+    background: var(--status-warn-bg);
+    color: var(--status-warn-fg);
+    font-size: 0.95rem;
+  }
+  .faq-risk-entry a {
+    font-weight: 700;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .guide-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    color: inherit;
+    padding: 20px;
+  }
+  .guide-mini-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 4px 0 0;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+  .guide-mini-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .version-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .version-facts {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .version-facts dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .version-facts dd {
+    margin: 2px 0 0;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .version-list {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  .version-list li {
+    margin-bottom: 6px;
+  }
+  .about-strip {
+    background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
+    border: 1px solid var(--border-strong);
+  }
+  .about-title {
+    margin: 10px 0 10px;
+    font-size: 1.5rem;
+  }
+  .about-strip p {
+    margin: 0 0 12px;
+    color: var(--text-secondary);
+    max-width: 860px;
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media (max-width: 1024px) {
+    .flow {
+      grid-template-columns: 1fr;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '↓';
+      right: auto;
+      left: 22px;
+      top: auto;
+      bottom: -19px;
+      transform: none;
+    }
+    .version-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .step-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

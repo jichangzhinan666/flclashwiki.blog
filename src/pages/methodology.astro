@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, absoluteUrl } from '../lib/site';
+
+const title = '资料与测评方法｜价格折算、单位与核验口径 - FlClashWiki';
+const description = '公开 FlClashWiki 的数据来源标准、六级核验状态、折算月价与首次实付公式、GB/GiB 与 Mbps/MB/s 单位区分及测速证据限制。';
+
+const statuses = [
+  { name: '已核实', badge: 'badge-verified', desc: '通过官方仓库、公开套餐页或直接文档核对过且仍与最近核验日一致。' },
+  { name: '本站亲测', badge: 'badge-verified', desc: '仅在具备真实测试记录、完整环境信息与脱敏原图时才使用，绝不冒充。' },
+  { name: '用户提供记录', badge: 'badge-info', desc: '由用户或站长提供的原始记录/图片，会明确标注来源与样本条件限制。' },
+  { name: '服务商声明', badge: 'badge-info', desc: '来自服务商官网或公告的自我陈述，尚未经独立交叉验证。' },
+  { name: '待核实', badge: 'badge-warn', desc: '资料缺失、过期或尚未完成核对；展示时保留空白或待核实，不当作 0。' },
+  { name: '冲突', badge: 'badge-danger', desc: '不同来源数据矛盾（如价格、退款条款或协议描述不一致），需人工复核。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: absoluteUrl('/methodology/'),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: SITE.lastVerifiedDate,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '资料与测评方法', item: absoluteUrl('/methodology/') },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/methodology/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '资料与测评方法' }]} light={true} />
+      <h1>FlClashWiki 资料与测评方法</h1>
+      <p>没有可追溯证据就不写确定性结论。所有数字、版本、价格与状态遵循统一公开口径。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="font-size:1.3rem;">1. 六级核验状态说明</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          {statuses.map((s) => (
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;">
+              <span class={`badge ${s.badge}`} style="min-width:96px;justify-content:center;">{s.name}</span>
+              <span style="color:var(--text-secondary);flex:1;min-width:220px;">{s.desc}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="font-size:1.3rem;">2. 价格与单位计算公式</h2>
+        <ul style="color:var(--text-secondary);margin:0;padding-left:1.3em;">
+          <li><strong>折算月价：</strong><code>周期总价 ÷ 明确月数</code>，同时同屏保留实际周期付款总额与首次实付金额。</li>
+          <li><strong>流量口径：</strong>明确区分十进制 <code>GB / TB</code> 与二进制 <code>GiB / TiB</code>（<code>100 GiB ≈ 107.4 GB</code>）。</li>
+          <li><strong>速度口径：</strong>明确区分 <code>Mbps</code> 与 <code>MB/s</code>（理论值 <code>1 MB/s = 8 Mbps</code>）。</li>
+          <li><strong>缺失字段：</strong>不把缺少价格、流量、设备限制或倍率信息当作 ¥0 或「无限制」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.3rem;">3. 测速证据与安全脱敏要求</h2>
+        <p style="color:var(--text-secondary);margin:0;">
+          任何进入本站展示的测速记录必须确认 <code>redactionConfirmed: true</code>，隐藏个人订阅链接、账号邮箱、公网 IP 与鉴权令牌，并同时标注测试日期、时区、测试地区、运营商、本地宽带、来源类型及单次样本局限性。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

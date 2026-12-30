@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import faqData from '../data/normalized/faq.json';
+import { absoluteUrl, pageUpdated } from '../lib/site';
+
+const title = 'FlClash 常见故障及排查指南｜无法连接、订阅失败、TUN 冲突 - FlClashWiki';
+const description = '按症状找到对应的排查文章：订阅导入失败、节点延迟正常却连不上、TUN 开启后断网、安装后无法启动。并附客户端、配置、本地网络、服务端四层自查清单。';
+
+const symptoms = [
+  {
+    title: '订阅导入或更新失败',
+    desc: '提示链接无效、请求超时、配置解析出错，或者导入后看不到节点。',
+    href: '/guides/subscription/',
+    label: '订阅导入失败的排查方法',
+  },
+  {
+    title: '节点延迟正常，但网页打不开',
+    desc: '延迟测试有数值，实际访问却超时或被拒绝。',
+    href: '/guides/connection-troubleshooting/',
+    label: '无法连接时的排查步骤',
+  },
+  {
+    title: '开启 TUN 后断网，或系统代理不生效',
+    desc: '授权失败、与其他 VPN 冲突、个别应用不走代理。',
+    href: '/guides/system-proxy-and-tun/',
+    label: 'TUN 与系统代理的区别与恢复方法',
+  },
+  {
+    title: '规则没有按预期生效',
+    desc: '该走代理的直连了，或者国内站点被绕到了代理上。',
+    href: '/guides/rules-and-modes/',
+    label: '代理组、规则模式与分流机制',
+  },
+  {
+    title: 'Windows 上安装或启动遇到问题',
+    desc: '选错架构、被安全提示拦下、TUN 授权失败。',
+    href: '/guides/windows-install/',
+    label: 'Windows 安装指南',
+  },
+  {
+    title: 'Android 上 VPN 无法开启或自动断开',
+    desc: '权限弹窗、另一个 VPN 应用抢占、地址冲突。',
+    href: '/guides/android-guide/',
+    label: 'Android 使用指南',
+  },
+];
+
+const layers = [
+  {
+    badge: '第 1 层',
+    title: '客户端与运行状态',
+    checks: [
+      '确认代理已经启动，界面上没有启动失败或授权失败的提示。',
+      '检查是否有其他代理客户端、企业 VPN 或浏览器代理扩展在同时运行。',
+      '确认版本不是很久以前的旧版；新旧版本的行为差异见版本记录。',
+      '客户端给出了报错文字时，先把原文记下来，再去找原因。',
+    ],
+  },
+  {
+    badge: '第 2 层',
+    title: '配置、订阅与规则',
+    checks: [
+      '确认当前出站模式是规则模式，而不是误切到了直连。',
+      '查看配置是否通过了校验：规则引用了不存在的代理组或节点时，新版本会拒绝这份配置。',
+      '用了覆写脚本或自定义规则的话，先暂时停用，用原始订阅测一次。',
+      '确认系统时间是自动同步的，时间偏差过大会导致握手失败。',
+    ],
+  },
+  {
+    badge: '第 3 层',
+    title: '本地网络、权限与 DNS',
+    checks: [
+      '打开请求页面再访问一次目标网站，看这条请求有没有出现在列表里。',
+      '换一个网络（例如手机热点）对比，判断是不是当前网络的限制。',
+      '检查 TUN 是否授权成功；Android 上留意 VPN 地址与 fake-IP 网段重叠的提示。',
+      '不要把永久关闭防火墙、杀毒软件或删除网卡驱动当作排查手段。',
+    ],
+  },
+  {
+    badge: '第 4 层',
+    title: '节点与服务商',
+    checks: [
+      '登录服务商的官方面板，确认套餐没有到期、流量没有用完、没有超出设备数限制。',
+      '查看服务商的公告，确认节点是否在维护或已更换地址。',
+      '换几个不同地区的节点对比；全部失败且换网络无效时，带着脱敏后的日志联系服务商。',
+    ],
+  },
+];
+
+interface FaqEntry {
+  question: string;
+  answer: string;
+  topic: string;
+  relatedUrl?: string;
+  relatedLabel?: string;
+}
+
+const faqs = (faqData as FaqEntry[]).map((f) => ({
+  q: f.question,
+  a: f.answer,
+  topic: f.topic,
+  relatedUrl: f.relatedUrl,
+  relatedLabel: f.relatedLabel,
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: absoluteUrl('/troubleshooting/'),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: pageUpdated('/troubleshooting/'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '故障排查', item: absoluteUrl('/troubleshooting/') },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/troubleshooting/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '故障排查' }]} light={true} />
+      <h1>FlClash 常见故障及排查指南</h1>
+      <p>先按症状找到对应的文章；症状不明确时，用下面的四层清单从客户端一路查到服务端。所有步骤都可以撤销，不需要关闭系统的安全功能。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:14px;">按症状查找</h2>
+      <div class="grid-3" style="margin-bottom:44px;">
+        {symptoms.map((item) => (
+          <a href={item.href} class="card card-interactive symptom-card">
+            <h3 class="card-title">{item.title}</h3>
+            <p class="card-text">{item.desc}</p>
+            <span class="symptom-go">{item.label} →</span>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:8px;">四层自查清单</h2>
+      <p class="section-desc" style="margin-bottom:18px;">
+        从离你最近的一层开始，每一层确认没有问题再往下走。这样做不能保证解决所有问题，但能帮你判断问题出在哪一方，求助时也能说清楚。
+      </p>
+      <div class="grid-2" style="margin-bottom:28px;">
+        {layers.map((layer) => (
+          <div class="card">
+            <span class="badge badge-info">{layer.badge}</span>
+            <h3 style="font-size:1.2rem;margin:10px 0 10px;">{layer.title}</h3>
+            <ul style="margin:0;padding-left:1.3em;color:var(--text-secondary);font-size:0.94rem;">
+              {layer.checks.map((c) => <li style="margin-bottom:6px;">{c}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="callout callout-warn" style="margin-bottom:40px;">
+        <strong>求助前先脱敏：</strong>向别人或社区提问之前，遮挡或删去订阅链接里的 <code>token=</code>、<code>sub=</code>、<code>auth=</code> 等参数，以及节点地址、密码、UUID 和自己的公网 IP。订阅导入出错时，也不要为了「能导入」而把链接交给来历不明的在线转换或检测工具；链接可能已经泄露时，按 <a href="/subscription-risk/">订阅链接风险专题</a> 里的步骤处理。
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">常见问题</h2>
+      <FaqAccordion items={faqs} />
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
+        <a href="/guides/connection-troubleshooting/" class="btn btn-primary">阅读完整的连接排查文章 →</a>
+        <a href="/changelog/" class="btn btn-secondary">查看版本记录</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .symptom-card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+  }
+  .symptom-go {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--link-color);
+  }
+</style>

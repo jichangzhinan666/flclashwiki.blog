@@ -1,0 +1,240 @@
+{
+  "repoUrl": "https://github.com/concord-net/FlClash",
+  "legacyRepoUrl": "https://github.com/chen08209/FlClash",
+  "officialSite": "https://concord-net.github.io/FlClash/",
+  "license": "GPL-3.0",
+  "latestTag": "v0.9.7",
+  "publishedAt": "2026-12-20",
+  "verifiedAt": "2026-12-30",
+  "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
+  "sha256SumsUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-SHA256SUMS",
+  "coreNote": "上游 README 当前把 FlClash 描述为「基于 Concord 内核的多平台代理客户端」。CHANGELOG 记录 v0.9.6（2026-12-15）起改用 Concord 内核并移除原 Go 内核，更早的版本记录的则是 mihomo 内核升级。v0.9.6 同时列出了不再支持的配置项（relay 代理组、部分 Shadowsocks 加密方式、smart 组的 LightGBM 选项），这些条目会被跳过并给出警告。旧教程与新版本之间的差异请以对应版本的发布说明为准。",
+  "platforms": [
+    {
+      "id": "windows",
+      "name": "Windows",
+      "shortName": "Windows",
+      "supported": true,
+      "minVersion": "Windows 10 及以上",
+      "summary": "提供安装版（.exe）与便携版（.zip），分 x64（amd64）与 ARM64 两种架构。",
+      "installNotes": [
+        "普通台式机与 Intel/AMD 笔记本选择 amd64（x64）版本。",
+        "骁龙等 ARM 架构的 Windows 笔记本选择 arm64 版本。",
+        "首次启动如遇系统安全提示，先对照发布页的 SHA256SUMS 核对文件哈希，并确认下载来源是 github.com/concord-net/FlClash，再决定是否继续。",
+        "便携版解压即可运行，适合希望把程序目录独立存放的用户；不要把它和自己的订阅配置一起打包分享。"
+      ],
+      "assets": [
+        {
+          "arch": "amd64 (x64)",
+          "format": "安装包 (.exe)",
+          "filename": "FlClash-0.9.7-windows-amd64-setup.exe",
+          "sizeBytes": 38246079,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe",
+          "note": "推荐给大多数 Windows x64 用户"
+        },
+        {
+          "arch": "amd64 (x64)",
+          "format": "便携版 (.zip)",
+          "filename": "FlClash-0.9.7-windows-amd64-portable.zip",
+          "sizeBytes": 58399361,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-portable.zip",
+          "note": "免安装，解压即用"
+        },
+        {
+          "arch": "arm64",
+          "format": "安装包 (.exe)",
+          "filename": "FlClash-0.9.7-windows-arm64-setup.exe",
+          "sizeBytes": 35783700,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-setup.exe",
+          "note": "适用于 Windows on ARM 设备"
+        },
+        {
+          "arch": "arm64",
+          "format": "便携版 (.zip)",
+          "filename": "FlClash-0.9.7-windows-arm64-portable.zip",
+          "sizeBytes": 55420581,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-portable.zip",
+          "note": "ARM64 免安装便携版"
+        }
+      ],
+      "guideSlug": "windows-install",
+      "guideLabel": "《FlClash Windows 下载与安装指南》"
+    },
+    {
+      "id": "macos",
+      "name": "macOS",
+      "shortName": "macOS",
+      "supported": true,
+      "minVersion": "macOS 12 及以上",
+      "summary": "提供 Apple Silicon（arm64）与 Intel（amd64）两种 DMG 镜像，也可以通过 Homebrew 安装。",
+      "installNotes": [
+        "M 系列芯片（Apple Silicon）的 Mac 选择 arm64 镜像；Intel 处理器的 Mac 选择 amd64 镜像。",
+        "上游 README 写明应用未经 Apple 公证，macOS 第一次会拒绝打开。确认文件来自上游仓库并核对哈希后，可按 README 的两种方式处理：运行下方命令，或在「系统设置 > 隐私与安全性」中点「仍要打开」。",
+        "README 说明之后的更新可以在应用内直接安装。",
+        "不要从来源不明的第三方网站下载重新打包的 DMG 文件。"
+      ],
+      "extraChannels": [
+        {
+          "label": "Homebrew 安装（上游 README 记录）",
+          "value": "brew tap chen08209/tap && brew install --cask flclash",
+          "isCommand": true
+        },
+        {
+          "label": "首次打开隔离属性处理（上游 README 记录）",
+          "value": "xattr -dr com.apple.quarantine /Applications/FlClash*.app",
+          "isCommand": true
+        }
+      ],
+      "assets": [
+        {
+          "arch": "arm64 (Apple Silicon)",
+          "format": "磁盘镜像 (.dmg)",
+          "filename": "FlClash-0.9.7-macos-arm64.dmg",
+          "sizeBytes": 46557472,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg",
+          "note": "推荐给 M 系列芯片 Mac"
+        },
+        {
+          "arch": "amd64 (Intel)",
+          "format": "磁盘镜像 (.dmg)",
+          "filename": "FlClash-0.9.7-macos-amd64.dmg",
+          "sizeBytes": 49920166,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg",
+          "note": "适用于 Intel 处理器 Mac"
+        }
+      ],
+      "guideSlug": "macos-install",
+      "guideLabel": "《FlClash macOS 下载与安装指南》"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "shortName": "Android",
+      "supported": true,
+      "minVersion": "最低系统版本以发布页为准",
+      "summary": "提供 arm64、armv7、amd64 三种 APK；上游 README 提到快捷设置磁贴、分应用代理与 Android TV 支持，也可以通过维护者的 F-Droid 仓库安装。",
+      "installNotes": [
+        "上游 README 说明绝大多数手机选择 arm64（arm64-v8a）APK。",
+        "较老的 32 位设备选择 armv7（armeabi-v7a）；x86_64 模拟器或少数 x86 设备选择 amd64。",
+        "Android 端通过系统 VPN 接口接管流量，同一时间系统通常只允许一个 VPN 类应用处于连接状态。"
+      ],
+      "extraChannels": [
+        {
+          "label": "维护者 F-Droid 仓库（上游 README 提供）",
+          "value": "chen08209.github.io/FlClash-fdroid-repo",
+          "url": "https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD"
+        }
+      ],
+      "assets": [
+        {
+          "arch": "arm64 (arm64-v8a)",
+          "format": "APK 安装包",
+          "filename": "FlClash-0.9.7-android-arm64.apk",
+          "sizeBytes": 49893320,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64.apk",
+          "note": "推荐给绝大多数现代安卓手机"
+        },
+        {
+          "arch": "armv7 (armeabi-v7a)",
+          "format": "APK 安装包",
+          "filename": "FlClash-0.9.7-android-armv7.apk",
+          "sizeBytes": 47507360,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-armv7.apk",
+          "note": "适用于老款 32 位 ARM 设备"
+        },
+        {
+          "arch": "amd64 (x86_64)",
+          "format": "APK 安装包",
+          "filename": "FlClash-0.9.7-android-amd64.apk",
+          "sizeBytes": 51887588,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-amd64.apk",
+          "note": "适用于 x86_64 模拟器或平板"
+        }
+      ],
+      "guideSlug": "android-guide",
+      "guideLabel": "《FlClash Android 使用指南》"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "shortName": "Linux",
+      "supported": true,
+      "minVersion": "桌面发行版（x64 / ARM64）",
+      "summary": "提供 .deb、.rpm 与 AppImage 三种格式，均有 x64（amd64）与 ARM64 版本。",
+      "installNotes": [
+        "Debian / Ubuntu 系列选择 .deb；Fedora / RHEL 系列选择 .rpm；不想安装到系统时选择 AppImage。",
+        "上游 README 说明托盘图标是 StatusNotifierItem：KDE Plasma、XFCE 和多数面板可直接显示，GNOME 需要安装 AppIndicator and KStatusNotifierItem Support 扩展。",
+        "v0.9.7 的更新日志记录了桌面 Linux 的 TUN auto-redirect 支持；开启 TUN 前请先阅读对应版本说明。"
+      ],
+      "assets": [
+        {
+          "arch": "amd64 (x64)",
+          "format": "AppImage",
+          "filename": "FlClash-0.9.7-linux-amd64.AppImage",
+          "sizeBytes": 58590400,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage",
+          "note": "通用便携格式"
+        },
+        {
+          "arch": "amd64 (x64)",
+          "format": "Debian 包 (.deb)",
+          "filename": "FlClash-0.9.7-linux-amd64.deb",
+          "sizeBytes": 35560296,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb",
+          "note": "Debian / Ubuntu / Linux Mint 等"
+        },
+        {
+          "arch": "amd64 (x64)",
+          "format": "RPM 包 (.rpm)",
+          "filename": "FlClash-0.9.7-linux-amd64.rpm",
+          "sizeBytes": 49879079,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.rpm",
+          "note": "Fedora / openSUSE / RHEL 等"
+        },
+        {
+          "arch": "arm64",
+          "format": "AppImage",
+          "filename": "FlClash-0.9.7-linux-arm64.AppImage",
+          "sizeBytes": 56508800,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.AppImage",
+          "note": "ARM64 通用便携格式"
+        },
+        {
+          "arch": "arm64",
+          "format": "Debian 包 (.deb)",
+          "filename": "FlClash-0.9.7-linux-arm64.deb",
+          "sizeBytes": 32501900,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.deb",
+          "note": "ARM64 Debian / Ubuntu 等"
+        },
+        {
+          "arch": "arm64",
+          "format": "RPM 包 (.rpm)",
+          "filename": "FlClash-0.9.7-linux-arm64.rpm",
+          "sizeBytes": 48006752,
+          "downloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.rpm",
+          "note": "ARM64 Fedora / RHEL 等"
+        }
+      ],
+      "guideSlug": "linux-install",
+      "guideLabel": "《FlClash Linux 安装与常见问题》"
+    },
+    {
+      "id": "ios",
+      "name": "iOS / iPadOS",
+      "shortName": "iOS",
+      "supported": false,
+      "summary": "上游 README 列出的平台为 Android、Windows、macOS 与 Linux，v0.9.7 发布页也没有 iOS 安装包（2026-12-30 核对）。",
+      "installNotes": [
+        "不要相信标称「FlClash iOS 正版下载」或引导安装未知描述文件的网站。",
+        "有些网站把 iOS 按钮指向其他独立客户端；本站不会把其他软件当作 FlClash 介绍。",
+        "使用 iPhone / iPad 的读者可以关注上游仓库是否发布新的平台公告。"
+      ],
+      "assets": []
+    }
+  ],
+  "publishedAtUtc": "2026-12-20T19:27:15Z",
+  "publishedNote": "GitHub Release 发布时间为 2026-12-20 19:27（UTC），换算为北京时间是 2026-12-21 凌晨；上游 CHANGELOG 把该版本标注为 2026-12-21。",
+  "changelogUrl": "https://github.com/concord-net/FlClash/blob/main/CHANGELOG.md",
+  "releasesLatestUrl": "https://github.com/concord-net/FlClash/releases/latest"
+}

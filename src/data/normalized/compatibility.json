@@ -1,0 +1,202 @@
+[
+  {
+    "brandSlug": "lingdongyun",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Android（官方客户端），iOS（Nextin 客户端，具体获取方式联系客服）",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，所有套餐都可联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "twilight",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "breezenet",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 15 及以上（iOS 通过 Nextin 登录）",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "flycat",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Android、iOS",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "dalaoyun",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "flyv",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Android、iOS",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "wavenet",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "invisible",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Linux、iOS、Android",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "laddercloud",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Android、iOS（官方自研客户端）",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等"
+  },
+  {
+    "brandSlug": "wuyoulink",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-13）",
+    "checkedAt": "2026-12-13",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "firefly",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 12.0 及以上",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "quanqiucloud",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android、路由器",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "onlyrabbit",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "civetnet",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "kuajie",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "flashleap",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android、Linux",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "sogocloud",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android、主流软路由",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  },
+  {
+    "brandSlug": "stardream",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "lightspeed",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、iOS、Android、Linux",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "购买套餐后联系客服，即可开通第三方客户端使用"
+  },
+  {
+    "brandSlug": "shenxing",
+    "client": "FlClash / Clash / Mihomo",
+    "platform": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+    "configType": "兼容订阅（按客服指引获取或开通）",
+    "status": "已核实",
+    "source": "站长核实资料库（2026-12-09）",
+    "checkedAt": "2026-12-09",
+    "limitations": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接"
+  }
+]

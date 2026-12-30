@@ -1,0 +1,106 @@
+[
+  {
+    "id": "flclash",
+    "term": "FlClash",
+    "en": "Multi-Platform Proxy Client",
+    "category": "核心概念",
+    "summary": "开源、无广告的多平台代理客户端，支持 Android、Windows、macOS 与 Linux。它本身不自带免费节点或机场套餐，只负责加载配置并管理流量路由。",
+    "guideSlug": "flclash-overview"
+  },
+  {
+    "id": "mihomo",
+    "term": "Mihomo（原 ClashMeta）",
+    "en": "Mihomo Core",
+    "category": "核心概念",
+    "summary": "由 MetaCubeX 社区维护的开源代理内核，广泛用于 Clash 生态，很多 YAML 配置字段、规则写法与 DNS 设置的说明都来自它的文档。FlClash 的旧版本使用这个内核。",
+    "guideSlug": "flclash-overview"
+  },
+  {
+    "id": "concord",
+    "term": "Concord 内核",
+    "en": "Concord Core",
+    "category": "核心概念",
+    "summary": "上游 README 当前标明的 FlClash 内核，负责规则分流、代理组、延迟测试、系统代理与 TUN。更新日志记录 v0.9.6 起改用该内核，并列出了少数不再支持的旧配置项，具体兼容情况以对应版本的发布说明为准。",
+    "guideSlug": "flclash-overview"
+  },
+  {
+    "id": "profile",
+    "term": "配置文件 / 订阅（Profile）",
+    "en": "Profiles & Subscriptions",
+    "category": "配置与路由",
+    "summary": "告诉客户端有哪些节点、代理组和分流规则的 YAML 文件；订阅链接则是可定时拉取更新这份文件的 URL，通常包含个人身份令牌，必须保密。",
+    "guideSlug": "subscription"
+  },
+  {
+    "id": "proxy-group",
+    "term": "代理组",
+    "en": "Proxy Group",
+    "category": "配置与路由",
+    "summary": "把一组节点按策略组织起来（如手动选择、自动测速、故障转移），让规则把流量指向一个「组」而不是写死单个节点。",
+    "guideSlug": "rules-and-modes"
+  },
+  {
+    "id": "routing-rule",
+    "term": "路由规则",
+    "en": "Routing Rules",
+    "category": "配置与路由",
+    "summary": "在「规则模式」下按顺序匹配的转发条件（如域名、IP、进程），决定流量走代理组、直连还是拒绝。",
+    "guideSlug": "rules-and-modes"
+  },
+  {
+    "id": "system-proxy",
+    "term": "系统代理",
+    "en": "System Proxy",
+    "category": "流量接入",
+    "summary": "桌面端修改操作系统的 HTTP/SOCKS 代理设置。优点是轻量、无需虚拟网卡权限；缺点是只对遵循系统代理设置的应用生效。",
+    "guideSlug": "system-proxy-and-tun"
+  },
+  {
+    "id": "tun",
+    "term": "TUN 模式",
+    "en": "TUN Virtual Interface",
+    "category": "流量接入",
+    "summary": "通过创建虚拟网络接口在更底层接管设备流量，可覆盖不读取系统代理的终端工具或游戏，但需要更高权限且更易与 VPN、DNS 或防火墙冲突。",
+    "guideSlug": "system-proxy-and-tun"
+  },
+  {
+    "id": "android-vpn",
+    "term": "Android VPN 接口",
+    "en": "Android VPNService",
+    "category": "流量接入",
+    "summary": "Android 上代理客户端接管流量所依赖的系统标准接口。同一时间通常只能激活一个 VPN 类应用，支持按应用分流代理。",
+    "guideSlug": "system-proxy-and-tun"
+  },
+  {
+    "id": "fake-ip",
+    "term": "Fake-IP 与 DNS",
+    "en": "DNS / Fake-IP",
+    "category": "网络解析",
+    "summary": "Fake-IP 在本地解析域名时临时返回一个保留网段地址，帮助客户端快速按原始域名匹配规则并降低解析延迟；配置不当可能导致局域网地址或特定应用异常。",
+    "guideSlug": "subscription"
+  },
+  {
+    "id": "webdav",
+    "term": "WebDAV 备份同步",
+    "en": "WebDAV Sync & Local Backup",
+    "category": "数据与安全",
+    "summary": "通过 WebDAV 服务器或本地导出文件备份应用配置与偏好，方便多设备迁移或重装恢复；同步凭据请妥善保管并开启 HTTPS。",
+    "guideSlug": "getting-started"
+  },
+  {
+    "id": "mbps-mbs",
+    "term": "Mbps 与 MB/s",
+    "en": "Megabits vs Megabytes per second",
+    "category": "测评单位",
+    "summary": "Mbps 表示兆比特每秒，MB/s 表示兆字节每秒。理论换算为 1 MB/s = 8 Mbps（例如 100 Mbps ≈ 12.5 MB/s），阅读测速图时切勿混淆。",
+    "guideSlug": "plans-and-speedtests"
+  },
+  {
+    "id": "gb-gib",
+    "term": "GB 与 GiB",
+    "en": "Decimal vs Binary Gigabytes",
+    "category": "测评单位",
+    "summary": "GB 为十进制（1000 MB），GiB 为二进制（1024 MiB ≈ 1.074 GB）。不同服务商的流量计费与面板统计口径可能不同，对比套餐时应注明原单位。",
+    "guideSlug": "plans-and-speedtests"
+  }
+]

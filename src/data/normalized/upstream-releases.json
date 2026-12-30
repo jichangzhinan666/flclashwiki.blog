@@ -1,0 +1,46 @@
+{
+  "source": "https://github.com/concord-net/FlClash/blob/main/CHANGELOG.md",
+  "verifiedAt": "2026-12-30",
+  "note": "以下摘要由本站依据上游 CHANGELOG 与 Releases 页面改写，只保留与普通用户关系较大的条目，完整内容请阅读原始发布说明。",
+  "releases": [
+    {
+      "tag": "v0.9.7",
+      "changelogDate": "2026-12-21",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
+      "dateNote": "GitHub Release 发布于 2026-12-20 19:27（UTC），即北京时间 2026-12-21 凌晨。",
+      "status": "本站最近核实的最新正式版",
+      "highlights": [
+        "配置由内核统一构建、执行覆写脚本并校验；规则或出口引用了不存在的代理时，配置会被拒绝而不是悄悄回退。",
+        "读取配置时一次列出所有类型写错的键；配置应用失败时连接会被拒绝，而不是改走直连。",
+        "TUN 授权失败时保留你保存的开关选择，并显示系统代理未能设置的原因；各平台的启动失败都会显示原因。",
+        "Android 可以自行设置 VPN 地址，与 fake-IP 网段重叠的地址会被标记；修复 32 位 ARM 设备上的内核问题。",
+        "桌面 Linux 支持 TUN auto-redirect；Windows 与 Linux 上更新订阅时的默认 User-Agent 重新标识为 FlClash。",
+        "可以下拉更新订阅或刷新代理页；未变化的订阅资源不再重复下载。"
+      ]
+    },
+    {
+      "tag": "v0.9.6",
+      "changelogDate": "2026-12-15",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
+      "status": "内核切换版本",
+      "highlights": [
+        "改用 Concord 内核，发布说明同时写明原 Go 内核已移除。",
+        "不再支持的配置项会被跳过并给出警告：relay 代理组（发布说明建议改用 dialer-proxy）、部分 Shadowsocks 加密方式、smart 组的 LightGBM 选项。",
+        "外部面板不能再重启或升级内核（/restart 与 /upgrade 接口不再提供）。",
+        "新增 Tailscale 接入、MITM 模块导入、请求路由与时间线查看、按天/周/月的流量统计。",
+        "可以导入可编辑的配置模板；订阅更新不再覆盖尚未保存的修改。"
+      ]
+    },
+    {
+      "tag": "v0.9.5",
+      "changelogDate": "2026-11-26",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5",
+      "status": "历史版本",
+      "highlights": [
+        "「连接」页改为「请求」页：按分钟汇总，提供全部、活跃、失败计数，并显示连接失败的原因。",
+        "桌面端的日志入口移到「工具」中，可以在日志页设置日志级别并筛选。",
+        "macOS 支持在应用内安装更新；可在设置中选择正式版或预发布版更新通道。"
+      ]
+    }
+  ]
+}

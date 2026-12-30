@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import glossaryData from '../data/normalized/glossary.json';
+import { SITE, absoluteUrl, pageUpdated } from '../lib/site';
+
+const path = '/wiki/';
+const title = 'FlClash 技术百科：术语、内核与配置概念 - FlClashWiki';
+const description = 'FlClash 相关概念的中文解释：客户端与内核的关系、配置文件的基本结构、代理组、规则、系统代理、TUN、Fake-IP 等术语，每条都附对应的详细文章。';
+
+const categoryOrder = ['核心概念', '配置与路由', '流量接入', '网络解析', '数据与安全', '测评单位'];
+const grouped = categoryOrder
+  .map((category) => ({
+    category,
+    terms: glossaryData.filter((t) => t.category === category),
+  }))
+  .filter((g) => g.terms.length > 0);
+
+const topics = [
+  {
+    title: 'FlClash 与 Clash.Meta、Mihomo、Concord 的关系',
+    desc: '客户端与内核怎么分工，内核在哪个版本发生了变化，旧配置里哪些项目不再支持。',
+    href: '/guides/flclash-overview/',
+  },
+  {
+    title: '订阅链接、配置文件与节点',
+    desc: '三者分别是什么，导入和更新时客户端做了哪些事，解析报错怎么分类。',
+    href: '/guides/subscription/',
+  },
+  {
+    title: '代理组、规则模式与分流机制',
+    desc: '规则、全局、直连三种出站模式，以及规则自上而下匹配的顺序。',
+    href: '/guides/rules-and-modes/',
+  },
+  {
+    title: 'TUN 模式与系统代理的区别',
+    desc: '两种接入方式各自能接管什么流量、需要什么权限、容易和什么冲突。',
+    href: '/guides/system-proxy-and-tun/',
+  },
+];
+
+const configParts = [
+  { key: 'proxies', name: '节点', desc: '每一项描述一条线路：协议类型、服务器地址、端口和认证信息。' },
+  { key: 'proxy-groups', name: '代理组', desc: '把节点按策略编组，例如手动选择或自动测速。规则指向的通常是代理组。' },
+  { key: 'rules', name: '规则', desc: '按顺序匹配的分流条件，决定一条连接直连还是交给某个代理组。' },
+  { key: 'dns', name: 'DNS', desc: '域名解析方式，包括上游服务器与是否使用 fake-IP。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    url: absoluteUrl(path),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: pageUpdated(path),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    name: 'FlClash 术语表',
+    url: absoluteUrl(`${path}#glossary`),
+    inLanguage: 'zh-CN',
+    hasDefinedTerm: glossaryData.map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.term,
+      description: t.summary,
+      url: absoluteUrl(`${path}#term-${t.id}`),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '技术百科', item: absoluteUrl(path) },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath={path} jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '技术百科' }]} light={true} />
+      <h1>FlClash 技术百科：术语、内核与配置概念</h1>
+      <p>
+        教程告诉你怎么做，这一页解释为什么。遇到看不懂的名词先来这里查，每个词条都链接到展开讲解的文章。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="wiki-nav" aria-label="本页目录">
+        <a href="#concepts">专题文章</a>
+        <a href="#layers">客户端与内核</a>
+        <a href="#config">配置文件的基本结构</a>
+        <a href="#glossary">术语表</a>
+      </nav>
+
+      <h2 class="section-title" id="concepts">专题文章</h2>
+      <div class="grid-2 block-gap">
+        {topics.map((topic) => (
+          <a href={topic.href} class="card card-interactive topic-card">
+            <h3 class="card-title">{topic.title}</h3>
+            <p class="card-text">{topic.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="section-title" id="layers">客户端与内核：谁在做什么</h2>
+      <p class="wiki-text">
+        FlClash 是客户端，负责界面和配置管理；真正解析规则、建立连接的是内核。上游 README 当前标明的内核是 Concord。更新日志显示，v0.9.6（2026-12-15）之前的版本使用并跟随升级 mihomo 内核，v0.9.6 起改用 Concord。两个时期的教程不能直接混用，尤其是涉及配置细节的部分。
+      </p>
+      <div class="table-scroll block-gap">
+        <table class="data-table">
+          <caption class="sr-only">FlClash、Clash、Mihomo 与 Concord 的角色对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">名称</th>
+              <th scope="col">是什么</th>
+              <th scope="col">和 FlClash 的关系</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FlClash</strong></td>
+              <td>图形界面的代理客户端</td>
+              <td>本站介绍的对象</td>
+            </tr>
+            <tr>
+              <td><strong>Clash</strong></td>
+              <td>早期的规则代理内核项目，也是一类配置写法与工具生态的统称</td>
+              <td>名称和配置写法的来源；不等于任何一个名字带 Clash 的软件</td>
+            </tr>
+            <tr>
+              <td><strong>Mihomo（Clash.Meta）</strong></td>
+              <td>Clash 生态中的代理内核项目</td>
+              <td>FlClash 旧版本使用的内核</td>
+            </tr>
+            <tr>
+              <td><strong>Concord</strong></td>
+              <td>上游 README 当前标明的 FlClash 内核</td>
+              <td>v0.9.6 起使用；少数旧配置项不再支持，以发布说明为准</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" id="config">配置文件的基本结构</h2>
+      <p class="wiki-text">
+        一份配置是一个 YAML 文本文件。不管它来自订阅链接还是本地文件，日常最常碰到的是下面四个部分。看懂它们的关系，就能读懂大多数报错在说什么。
+      </p>
+      <div class="grid-4 block-gap">
+        {configParts.map((part) => (
+          <div class="card">
+            <code class="config-key">{part.key}</code>
+            <h3 class="card-title config-title">{part.name}</h3>
+            <p class="card-text">{part.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="wiki-text">
+        兼容性要按版本看。v0.9.6 的发布说明列出了改用 Concord 后不再支持的项目：relay 代理组（建议改用 dialer-proxy）、部分 Shadowsocks 加密方式、smart 组的 LightGBM 选项，这些条目会被跳过并给出警告。v0.9.7 起，规则或出口引用了不存在的代理时，整份配置会被拒绝；读取配置时也会一次列出所有类型写错的键。带示例的讲解见
+        <a href="/guides/subscription/">订阅导入与更新教程</a>。
+      </p>
+
+      <h2 class="section-title" id="glossary">术语表</h2>
+      {grouped.map((group) => (
+        <div class="glossary-group">
+          <h3 class="glossary-cat">{group.category}</h3>
+          <dl class="glossary-list">
+            {group.terms.map((t) => (
+              <div class="glossary-item" id={`term-${t.id}`}>
+                <dt>
+                  {t.term}
+                  {t.en && <span class="glossary-en">{t.en}</span>}
+                </dt>
+                <dd>
+                  {t.summary}
+                  {t.guideSlug && (
+                    <a href={`/guides/${t.guideSlug}/`} class="glossary-more">展开阅读 →</a>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+
+      <p class="wiki-text wiki-foot">
+        内核与版本信息核对自上游 README 与 CHANGELOG（{SITE.upstreamVerifiedDate}）。发现词条有误或过时，修正会记录在 <a href="/changelog/">更新记录</a> 中。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wiki-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+  .wiki-nav a {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  html[data-theme="dark"] .wiki-nav a {
+    color: var(--sn-ice);
+  }
+  .section-title[id] {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+    margin-bottom: 14px;
+  }
+  .block-gap {
+    margin-bottom: 44px;
+  }
+  .wiki-text {
+    max-width: 780px;
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    line-height: 1.85;
+    margin: 0 0 20px;
+  }
+  .topic-card {
+    color: inherit;
+  }
+  .config-key {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--sn-purple-soft);
+    color: var(--sn-purple-deep);
+    font-size: 0.86rem;
+  }
+  html[data-theme="dark"] .config-key {
+    color: var(--sn-ice);
+  }
+  .config-title {
+    margin-top: 10px;
+  }
+  .glossary-group {
+    margin-bottom: 26px;
+  }
+  .glossary-cat {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+  .glossary-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .glossary-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    scroll-margin-top: calc(var(--header-height) + 20px);
+  }
+  .glossary-item dt {
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .glossary-en {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .glossary-item dd {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+  .glossary-more {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .wiki-foot {
+    margin-top: 30px;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 760px) {
+    .glossary-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

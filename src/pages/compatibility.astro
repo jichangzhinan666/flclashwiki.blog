@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AirportWizard from '../components/AirportWizard.astro';
+import brandsData from '../data/normalized/brands.json';
+import glossaryData from '../data/normalized/glossary.json';
+import { SITE, absoluteUrl } from '../lib/site';
+import type { Brand } from '../lib/types';
+
+const brands = brandsData as Brand[];
+const title = 'FlClash 机场兼容性查询｜客户端与协议适配 - FlClashWiki';
+const description = '使用星语选购向导按系统、预算、流量与协议筛选匹配项，了解常见 Clash/Mihomo 订阅协议、配置校验规则与核验状态说明。';
+
+const compatRows = [
+  { protocol: 'Shadowsocks (SS)', status: '常见兼容', note: '需核对加密方式是否仍被当前内核支持，避免使用已淘汰弱加密。' },
+  { protocol: 'Trojan', status: '常见兼容', note: '注意 TLS 证书校验、SNI 与 WebSocket/gRPC 传输参数完整性。' },
+  { protocol: 'VMess', status: '常见兼容', note: '对系统时间同步敏感，时间偏差过大容易导致握手失败。' },
+  { protocol: 'VLESS (含 REALITY / XHTTP)', status: '按版本核实', note: 'FlClash v0.9.7 修复了部分 ws REALITY 与复用 XHTTP 切换网络后不可达问题。' },
+  { protocol: 'Hysteria2 / TUIC', status: '按版本核实', note: '基于 UDP/QUIC，实际体验受本地宽带运营商对 UDP 限速与 QoS 策略影响。' },
+  { protocol: 'MRS 域名规则集', status: '按版本核实', note: 'v0.9.7 拒绝损坏的 MRS 集合，同时保留加载旧版 Mihomo 生成集合的能力。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: absoluteUrl('/compatibility/'),
+    inLanguage: 'zh-CN',
+    description,
+    dateModified: SITE.lastVerifiedDate,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: '兼容性查询', item: absoluteUrl('/compatibility/') },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/compatibility/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '兼容性查询' }]} light={true} />
+      <h1>FlClash 机场兼容性查询与选购向导</h1>
+      <p>确定性规则筛选与协议适配参考。不编造兼容结论，缺失项一律标注「待核实」。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <AirportWizard brands={brands} />
+
+      <h2 class="section-title" style="margin:44px 0 14px;">常见协议与配置格式兼容说明</h2>
+      <div class="table-scroll" style="margin-bottom:44px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>协议 / 格式</th>
+              <th>一般适配状态</th>
+              <th>核查重点与局限</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compatRows.map((row) => (
+              <tr>
+                <td><strong>{row.protocol}</strong></td>
+                <td><span class="badge badge-info">{row.status}</span></td>
+                <td>{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">核心术语速查</h2>
+      <div class="grid-3">
+        {glossaryData.map((term) => (
+          <div class="card">
+            <span class="badge badge-sakura">{term.category}</span>
+            <h3 class="card-title" style="margin-top:8px;">{term.term}</h3>
+            {term.en && <p style="margin:-4px 0 8px;font-size:0.8rem;color:var(--text-muted);font-family:var(--font-mono);">{term.en}</p>}
+            <p class="card-text" style="font-size:0.9rem;">{term.summary}</p>
+            {term.guideSlug && (
+              <a href={`/guides/${term.guideSlug}/`} style="display:inline-block;margin-top:10px;font-size:0.84rem;font-weight:700;">
+                相关指南 →
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

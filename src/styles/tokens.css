@@ -1,0 +1,95 @@
+:root {
+  /* Sakura Nebula Core Brand Colors */
+  --sn-purple: #7658e8;
+  --sn-purple-deep: #5b3fd1;
+  --sn-purple-soft: #ebe6ff;
+  --sn-night: #17152f;
+  --sn-night-mid: #241f48;
+  --sn-sakura: #f5a9d2;
+  --sn-sakura-soft: #fff0f8;
+  --sn-ice: #7ad9f1;
+  --sn-ice-soft: #e8f8fd;
+  --sn-pearl: #faf9ff;
+  --sn-ink: #24243c;
+
+  /* Light Theme Surfaces (default for body readability) */
+  --bg-page: #faf9ff;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f4f1ff;
+  --bg-surface-muted: #f7f5fc;
+  --bg-header: rgba(250, 249, 255, 0.86);
+  --bg-header-solid: #faf9ff;
+  --text-primary: #24243c;
+  --text-secondary: #4e4d6d;
+  --text-muted: #6c6a8a;
+  --border-soft: rgba(118, 88, 232, 0.16);
+  --border-strong: rgba(118, 88, 232, 0.34);
+  --shadow-card: 0 10px 30px rgba(23, 21, 47, 0.06);
+  --shadow-card-hover: 0 16px 38px rgba(118, 88, 232, 0.13);
+  --link-color: #5b3fd1;
+  --link-hover: #7658e8;
+
+  /* Semantic Status Colors (always paired with text labels) */
+  --status-verified-bg: #e7f8f1;
+  --status-verified-fg: #136247;
+  --status-verified-bd: #b1e4d0;
+  --status-warn-bg: #fff5e5;
+  --status-warn-fg: #8c5206;
+  --status-warn-bd: #f5d39b;
+  --status-info-bg: #e9f5ff;
+  --status-info-fg: #1a5480;
+  --status-info-bd: #b9ddf7;
+  --status-danger-bg: #ffedf2;
+  --status-danger-fg: #942646;
+  --status-danger-bd: #f4b8c9;
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Radii */
+  --container-max: 1240px;
+  --container-narrow: 880px;
+  --header-height: 68px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Hero fade color matches page body */
+  --hero-fade-to: var(--bg-page);
+}
+
+html[data-theme="dark"] {
+  --bg-page: #110f24;
+  --bg-surface: #1b1836;
+  --bg-surface-soft: #231f44;
+  --bg-surface-muted: #17142e;
+  --bg-header: rgba(17, 15, 36, 0.88);
+  --bg-header-solid: #110f24;
+  --text-primary: #f4f2ff;
+  --text-secondary: #cdc9e8;
+  --text-muted: #9f99c4;
+  --border-soft: rgba(172, 156, 255, 0.22);
+  --border-strong: rgba(122, 217, 241, 0.42);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --shadow-card-hover: 0 18px 42px rgba(118, 88, 232, 0.24);
+  --link-color: #a9e4f7;
+  --link-hover: #f5a9d2;
+  --sn-purple-soft: rgba(118, 88, 232, 0.2);
+  --sn-sakura-soft: rgba(245, 169, 210, 0.14);
+  --sn-ice-soft: rgba(122, 217, 241, 0.14);
+  --status-verified-bg: rgba(25, 135, 96, 0.2);
+  --status-verified-fg: #8ce5c1;
+  --status-verified-bd: rgba(140, 229, 193, 0.34);
+  --status-warn-bg: rgba(201, 130, 24, 0.2);
+  --status-warn-fg: #ffd591;
+  --status-warn-bd: rgba(255, 213, 145, 0.34);
+  --status-info-bg: rgba(43, 130, 196, 0.2);
+  --status-info-fg: #9cd6ff;
+  --status-info-bd: rgba(156, 214, 255, 0.34);
+  --status-danger-bg: rgba(204, 62, 102, 0.22);
+  --status-danger-fg: #ffb3c7;
+  --status-danger-bd: rgba(255, 179, 199, 0.36);
+  --hero-fade-to: #110f24;
+}

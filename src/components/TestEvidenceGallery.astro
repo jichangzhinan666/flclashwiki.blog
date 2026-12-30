@@ -1,0 +1,119 @@
+---
+import type { TestEvidence } from '../lib/types';
+
+interface Props {
+  tests: TestEvidence[];
+}
+const { tests } = Astro.props;
+---
+{tests.length === 0 ? (
+  <div class="empty-state">
+    <span class="badge badge-warn">待补 · 暂无已脱敏测速图片</span>
+    <h3 style="margin-top:10px;">测速证据库当前为空</h3>
+    <p>
+      当前尚未收到用户提供的原始测速截图与测试环境记录。我们不会从其它网站搬运图片冒充「本站亲测」，也不会根据单次截图推导全年稳定性结论。
+    </p>
+    <div class="grid-3">
+      <div class="callout">
+        <strong>Mbps ≠ MB/s</strong>
+        <p style="margin:6px 0 0;font-size:0.88rem;">理论换算为 <code>1 MB/s = 8 Mbps</code>。例如 100 Mbps 理论下载上限约 12.5 MB/s。</p>
+      </div>
+      <div class="callout">
+        <strong>GB ≠ GiB</strong>
+        <p style="margin:6px 0 0;font-size:0.88rem;">100 GiB ≈ 107.4 GB。套餐流量与测速消耗应保留原始计费单位。</p>
+      </div>
+      <div class="callout">
+        <strong>必须脱敏</strong>
+        <p style="margin:6px 0 0;font-size:0.88rem;">上传前需隐藏订阅 URL、账号邮箱、个人公网 IP 与任何鉴权令牌。</p>
+      </div>
+    </div>
+  </div>
+) : (
+  <div class="grid-2" data-evidence-gallery>
+    {tests.map((t) => (
+      <figure class="card evidence-card">
+        <button type="button" class="evidence-img-btn" data-lightbox-src={t.image} data-lightbox-caption={t.caption}>
+          <img src={t.image} alt={t.caption} loading="lazy" />
+        </button>
+        <figcaption class="evidence-meta">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="badge badge-info">{t.sourceType}</span>
+            <span class="badge badge-verified">{t.verificationStatus}</span>
+          </div>
+          <strong>{t.caption}</strong>
+          <p class="evidence-line">日期：{t.testedAt}（{t.timezone}） · 地区：{t.location} · 运营商：{t.isp} · 带宽：{t.localBandwidth}</p>
+          <p class="evidence-line">局限：{t.limitations}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+
+<dialog class="evidence-dialog" id="evidence-lightbox" aria-label="查看测速图大图">
+  <div class="dialog-inner">
+    <button type="button" class="btn btn-secondary btn-sm dialog-close" data-lightbox-close>关闭 ×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+</dialog>
+
+<style>
+  .evidence-card {
+    margin: 0;
+    padding: 16px;
+  }
+  .evidence-img-btn {
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .evidence-meta {
+    margin-top: 12px;
+    font-size: 0.9rem;
+  }
+  .evidence-line {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+  }
+  .evidence-dialog {
+    max-width: min(94vw, 1100px);
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .evidence-dialog::backdrop {
+    background: rgba(17, 15, 36, 0.78);
+  }
+  .dialog-inner {
+    padding: 16px;
+  }
+  .dialog-close {
+    margin-bottom: 10px;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('evidence-lightbox');
+    var img = document.getElementById('lightbox-img');
+    var cap = document.getElementById('lightbox-caption');
+    if (!dialog || !img || !cap) return;
+    document.querySelectorAll('[data-lightbox-src]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        img.src = btn.getAttribute('data-lightbox-src') || '';
+        img.alt = btn.getAttribute('data-lightbox-caption') || '';
+        cap.textContent = btn.getAttribute('data-lightbox-caption') || '';
+        dialog.showModal();
+      });
+    });
+    var closeBtn = dialog.querySelector('[data-lightbox-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+  })();
+</script>

@@ -15,6 +15,7 @@
     "test": "node --test scripts/test-logic.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
+    "readme": "node scripts/build-readme.mjs",
     "verify:ui": "node scripts/verify-site.mjs"
   },
   "dependencies": {
